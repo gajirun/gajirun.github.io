@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>심박 존 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="심박 존 — 가지런하다 계산기"><meta property="og:description" content="최대·안정 심박으로 존 1~5"><meta property="og:url" content="https://gajirun.net/calc/hr/"><meta property="og:image" content="https://gajirun.net/img/og/calc-hr.jpg"><meta name="description" content="최대 심박과 아침 안정 심박으로 존 1~5를 나눠요. 안정 심박을 넣으면 여유 심박(Karvonen) 식, 비우면 최대 심박 % 식이에요. 가지런 앱과 같은 식이에요.">
+<link rel="stylesheet" href="/assets/sub.css"></head><body>
+<div id="page" hidden>
+<div class="upd">2026년 12월 14일 확인 · 가지런 앱 v23.72와 같은 식</div>
+<div class="chero"><div><h2>심박 존</h2><p>최대 심박과 아침 안정 심박으로 존 1~5를 나눠요. 안정 심박을 넣으면 여유 심박(Karvonen) 식, 비우면 최대 심박 % 식이에요. 가지런 앱과 같은 식이에요.</p></div><div id="shot"></div></div>
+<div id="cin-w"></div>
+<div class="ccard" style="margin-top:14px" id="res"></div>
+</div>
+<script src="/assets/data.js"></script><script src="/assets/dict.js"></script><script src="/assets/calc.js"></script>
+<script>
+GJ.sub({cur:'/calc/',title:'계산기',desc:'내 TT·대회 기록으로 훈련 페이스와 기록 예측',menu:[["내 훈련 페이스","/calc/"],["심박 존","/calc/hr/"],["대회 기록 예측","/calc/pred/"],["페이스·속도","/calc/pace/"],["구간 기록표","/calc/split/"]],on:1});
+GJ.calcPage({kind:'hr',fields:['chm', 'chr'],shot:['h_basis','앱 훈련 기준 — 심박 존 막대'],cur:'/calc/hr/'});
+</script></body></html>

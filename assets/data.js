@@ -7,7 +7,7 @@ const GJ={
   KAKAO:'http://pf.kakao.com/_xhxkxixmX',
   CAP:['서울','경기','인천'],
   AORD:['서울','경기','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','대구','경남','부산','울산','제주','해외','기타'],
-  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/']]
+  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/'],['계산기','/calc/']]
 };
 GJ.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 GJ.today=()=>{ const d=new Date(Date.now()+9*36e5); return d.toISOString().slice(0,10); };   /* 한국 날짜 */
@@ -28,9 +28,9 @@ GJ.loadRaces=async()=>{ const r=await fetch(GJ.RACES+'?t='+Math.floor(Date.now()
 /* 이번 주말 = 오늘부터 다가오는 일요일까지(오늘이 일요일이면 오늘) */
 GJ.weekend=()=>{ const t=GJ.today(), d=new Date(t+'T12:00:00+09:00'), add=(7-d.getDay())%7; const e=new Date(d.getTime()+add*864e5); return [t,e.toISOString().slice(0,10)]; };
 /* 일부만 공개 — GJ.OPEN이 있으면 그 주소로 시작하는 곳만 열림. 미리보기: ?nv=A|B|C */
-/* 공개판은 아래 GJ_PUBLIC을 true로 — 열린 곳: 대회 일정 · 러닝 사전 · 공지사항 · 운영자 소개, 닫힌 메뉴는 나안(흐리게+준비 중) */
+/* 공개판은 아래 GJ_PUBLIC을 true로 — 열린 곳: 대회 일정 · 러닝 사전 · 공지사항 · 운영자 소개 · 계산기, 닫힌 메뉴는 나안(흐리게+준비 중) */
 GJ.PUBLIC=true;
-(()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/']; GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
+(()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/','/calc/']; GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
 GJ.isOpen=u=>!GJ.OPEN||u==='/'||!/^\/(?!img\/|assets\/)/.test(u)||GJ.OPEN.some(p=>u.startsWith(p));
 GJ.navHTML=(cur,ft)=>GJ.NAV.map(([n,u])=>{ if(GJ.isOpen(u))return `<a href="${u}${GJ.NVQ?'?nv='+GJ.NV:''}"${cur===u?' class="cur"':''}>${n}</a>`; if(GJ.NV==='B'&&ft)return `<span style="opacity:.5">${n}</span>`; if(GJ.NV==='B')return `<a href="/${GJ.NVQ?'?nv=B':''}" class="soon" title="앱 출시와 함께 열려요">${n}<small>준비 중</small></a>`; return ''; }).filter(Boolean).join(ft||'')+(GJ.NV==='C'&&!ft?'<span class="soonb">앱 출시와 함께 더 열려요</span>':'');
 GJ.sweep=()=>{ if(!GJ.OPEN)return; document.querySelectorAll('a[href^="/"]').forEach(a=>{ const u=a.getAttribute('href').split(/[?#]/)[0]; if(GJ.isOpen(u)||a.closest('.hd,.ftA'))return; if(GJ.NV==='B'){ a.setAttribute('href','/'); a.title='앱 출시와 함께 열려요'; if(!a.dataset.sn){ a.dataset.sn=1; a.insertAdjacentHTML('beforeend','<small class="sntag">준비 중</small>'); } } else { const sp=document.createElement('span'); sp.innerHTML=a.innerHTML; sp.className=a.className; a.replaceWith(sp); } }); };
@@ -52,20 +52,21 @@ GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
   pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false;
   if(o.share!==false)GJ.shareEnd(ct,o); GJ.listBelow(ct); };
 /* 목록에 속한 글은 본문 아래에 그 목록(개수·찾기·쪽 나누기, 지금 글 표시)을 둔다 — 모든 쪽 공통 (2026-12-14 사용자 지침) */
-GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/); if(!m)return;
+GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/)||location.pathname.match(/^\/(calc)\/(?:([^\/]+)\/)?$/); if(!m)return;
   const go=()=>{ let L,ttl,url,ph;
     if(m[1]==='dict'){ if(GJ.dictIndex){ const sec=document.createElement('section'); sec.className='lbw'; sec.innerHTML='<h3>가나다 색인 <small style="font-weight:600;color:var(--ink3);font-size:12px">다른 낱말도 찾아보세요</small></h3><div></div>'; ct.appendChild(sec); GJ.dictIndex(sec.querySelector('div'),m[2]); return; } const me=(GJ.DICT||[]).find(d=>d[0]===m[2]); if(!me)return; const g=(GJ.DICT_G||[]).find(x=>x[0]===me[2])||[me[2],me[2]]; L=GJ.DICT.filter(d=>d[2]===me[2]).map(d=>[d[0],d[1],d[4]]); ttl=g[1]; url='/dict/'; }
+    else if(m[1]==='calc'){ if(!GJ.CPAGES)return; L=GJ.CPAGES.map(c=>[c[0].replace(/^\/calc\/|\/$/g,''),c[1],c[2]]); m[2]=m[2]||''; ttl='계산기'; url='/calc/'; }
     else { if(!GJ.GUIDE||!GJ.GUIDE.find(d=>d[0]===m[2]))return; L=GJ.GUIDE.map(d=>[d[0],d[1],(GJ.GDESC&&GJ.GDESC[d[0]])||d[2]]); ttl='가지런 사용법'; url='/guide/'; }
     const per=20, cur=L.findIndex(d=>d[0]===m[2]); let q='', pg=Math.floor(cur/per)+1;
     const box=document.createElement('section'); box.className='lbw'; box.innerHTML=`<h3>${ttl} 목록</h3><div class="lhd"><span></span><input class="lq" type="search" placeholder="${ttl}에서 찾기" aria-label="${ttl}에서 찾기"></div><div class="lbl"></div><div class="lpgw"></div>`; ct.appendChild(box);
     const draw=()=>{ const F=L.filter(d=>!q||(d[1]+d[2]).includes(q)), pages=Math.max(1,Math.ceil(F.length/per)); if(pg>pages)pg=pages; const S=F.slice((pg-1)*per,pg*per);
       box.querySelector('.lhd span').innerHTML=`전체 <b>${F.length}개</b> · ${pg}/${pages}쪽`;
-      box.querySelector('.lbl').innerHTML=S.length?S.map(d=>{ const n=L.indexOf(d)+1, on=d[0]===m[2]; return `<a class="gi${on?' on':''}" href="${url}${d[0]}/"${on?' aria-current="page"':''}><em class="lno">${n}</em><div><b>${GJ.esc(d[1])}</b>${on?'<small class="now">지금 보는 글</small>':''}<span>${GJ.esc(d[2]||'')}</span></div></a>`; }).join(''):'<div class="note">찾는 글이 없어요 · 다른 낱말로 찾아보세요</div>';
+      box.querySelector('.lbl').innerHTML=S.length?S.map(d=>{ const n=L.indexOf(d)+1, on=d[0]===m[2]; return `<a class="gi${on?' on':''}" href="${url}${d[0]?d[0]+'/':''}"${on?' aria-current="page"':''}><em class="lno">${n}</em><div><b>${GJ.esc(d[1])}</b>${on?'<small class="now">지금 보는 글</small>':''}<span>${GJ.esc(d[2]||'')}</span></div></a>`; }).join(''):'<div class="note">찾는 글이 없어요 · 다른 낱말로 찾아보세요</div>';
       box.querySelector('.lpgw').innerHTML=pages>1?'<div class="lpg">'+(pg>1?`<button type="button" data-pg="${pg-1}">‹</button>`:'')+Array.from({length:pages},(_,i)=>`<button type="button" data-pg="${i+1}" class="${i+1===pg?'on':''}">${i+1}</button>`).join('')+(pg<pages?`<button type="button" data-pg="${pg+1}">›</button>`:'')+'</div>':''; };
     box.querySelector('.lq').addEventListener('input',e=>{ q=e.target.value.trim(); pg=1; draw(); });
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
-  const need=m[1]==='dict'?GJ.DICT:GJ.GUIDE; if(need)return go();
+  const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
   const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
