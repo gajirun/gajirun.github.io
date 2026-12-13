@@ -1,0 +1,29 @@
+# 사이트 묶음(site_*.zip)이 올라오면 풀어서 저장소에 넣고 지운다 — 열쇠·비밀값 없이 저장소 기본 권한만 씀
+name: unzip-site
+on:
+  push:
+    paths: ['site_*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 풀기
+        run: |
+          ls site_*.zip
+          for z in site_*.zip; do unzip -o -q "$z"; done
+          git rm -q site_*.zip
+          touch .nojekyll
+          git config user.name "gajirun-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "사이트 풀기: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "바뀐 것 없음"
+          git push
+      - name: Pages 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
