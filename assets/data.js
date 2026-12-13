@@ -1,0 +1,78 @@
+/* 가지런하다 홈페이지 — 공통 자료·머리·바닥
+   대회 목록: 앱과 같은 races.json + 관리자 대회 목록(catalog/races 숨김·추가) + 취소·연기 빼기 — 앱 racesLoad와 같은 규칙(같은 데이터 = 같은 숫자) */
+const GJ={
+  APP:'https://krudans.github.io/runcoach/',
+  RACES:'https://krudans.github.io/runcoach/races.json',
+  FS:'https://firestore.googleapis.com/v1/projects/runcoach-120ff/databases/(default)/documents/',
+  KAKAO:'http://pf.kakao.com/_xhxkxixmX',
+  CAP:['서울','경기','인천'],
+  AORD:['서울','경기','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','대구','경남','부산','울산','제주','해외','기타'],
+  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/']]
+};
+GJ.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+GJ.today=()=>{ const d=new Date(Date.now()+9*36e5); return d.toISOString().slice(0,10); };   /* 한국 날짜 */
+GJ.dow=s=>'일월화수목금토'[new Date(s+'T12:00:00+09:00').getDay()];
+GJ.md=s=>(+s.slice(5,7))+'.'+s.slice(8,10);
+GJ.dead=r=>{ const s=[r.name,r.place,r.host].join(' '); return /취소/.test(s)||/대회\s*연기|\(\s*연기\s*\)|\[\s*연기\s*\]|연기\s*됨/.test(s); };
+GJ.closed=(r,t)=>{ if(!r||r.open)return false; if(r.closed)return true; return Math.round((Date.parse(r.date)-Date.parse(t))/864e5)<=21; };
+GJ.st=(r,t)=>r.open?'open':GJ.closed(r,t)?'closed':'none';
+GJ.dist=r=>{ const out=[]; (r.courses||[]).forEach(c=>{ if(/^풀/.test(c)||c==='42.195km')out.push('풀'); else if(/^하프/.test(c))out.push('하프'); else if(/^10\s*km$/i.test(c))out.push('10km'); else if(/^5\s*km$/i.test(c))out.push('5km'); }); return [...new Set(out)]; };
+/* Firestore REST 값 풀기 */
+GJ.dec=v=>{ if(!v)return null; if('stringValue'in v)return v.stringValue; if('integerValue'in v)return +v.integerValue; if('doubleValue'in v)return v.doubleValue; if('booleanValue'in v)return v.booleanValue; if('nullValue'in v)return null; if('timestampValue'in v)return v.timestampValue;
+  if('arrayValue'in v)return (v.arrayValue.values||[]).map(GJ.dec); if('mapValue'in v){ const o={}; const f=v.mapValue.fields||{}; for(const k in f)o[k]=GJ.dec(f[k]); return o; } if('geoPointValue'in v)return v.geoPointValue; return null; };
+GJ.doc=async p=>{ const r=await fetch(GJ.FS+p); if(!r.ok)throw new Error(r.status); const d=await r.json(); return GJ.dec({mapValue:{fields:d.fields||{}}}); };
+GJ.col=async p=>{ let out=[], tok=''; do{ const r=await fetch(GJ.FS+p+'?pageSize=300'+(tok?'&pageToken='+tok:'')); if(!r.ok)throw new Error(r.status); const d=await r.json(); (d.documents||[]).forEach(x=>out.push(Object.assign({_id:x.name.split('/').pop()},GJ.dec({mapValue:{fields:x.fields||{}}})))); tok=d.nextPageToken||''; }while(tok); return out; };
+GJ.loadRaces=async()=>{ const r=await fetch(GJ.RACES+'?t='+Math.floor(Date.now()/6e5)); const J=await r.json(); let L=(J.races||[]).filter(x=>!GJ.dead(x));
+  try{ const c=await GJ.doc('catalog/races'); const hide=new Set(c.hide||[]); const add=(c.add||[]).filter(x=>x&&x.date&&x.name).map(x=>Object.assign({courses:[],place:'',host:'',area:x.area||''},x)); L=L.filter(x=>!hide.has(x.id)).concat(add).filter(x=>!GJ.dead(x)).sort((a,b)=>a.date.localeCompare(b.date)); }catch(e){}
+  const t=GJ.today(); return {updated:J.updated, source:J.source, sourceUrl:J.sourceUrl, all:L.filter(x=>x.date>=t)}; };
+/* 이번 주말 = 오늘부터 다가오는 일요일까지(오늘이 일요일이면 오늘) */
+GJ.weekend=()=>{ const t=GJ.today(), d=new Date(t+'T12:00:00+09:00'), add=(7-d.getDay())%7; const e=new Date(d.getTime()+add*864e5); return [t,e.toISOString().slice(0,10)]; };
+/* 일부만 공개 — GJ.OPEN이 있으면 그 주소로 시작하는 곳만 열림. 미리보기: ?nv=A|B|C */
+/* 공개판은 아래 GJ_PUBLIC을 true로 — 열린 곳: 대회 일정 · 러닝 사전 · 공지사항 · 운영자 소개, 닫힌 메뉴는 나안(흐리게+준비 중) */
+GJ.PUBLIC=true;
+(()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/']; GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
+GJ.isOpen=u=>!GJ.OPEN||u==='/'||!/^\/(?!img\/|assets\/)/.test(u)||GJ.OPEN.some(p=>u.startsWith(p));
+GJ.navHTML=(cur,ft)=>GJ.NAV.map(([n,u])=>{ if(GJ.isOpen(u))return `<a href="${u}${GJ.NVQ?'?nv='+GJ.NV:''}"${cur===u?' class="cur"':''}>${n}</a>`; if(GJ.NV==='B'&&ft)return `<span style="opacity:.5">${n}</span>`; if(GJ.NV==='B')return `<a href="/${GJ.NVQ?'?nv=B':''}" class="soon" title="앱 출시와 함께 열려요">${n}<small>준비 중</small></a>`; return ''; }).filter(Boolean).join(ft||'')+(GJ.NV==='C'&&!ft?'<span class="soonb">앱 출시와 함께 더 열려요</span>':'');
+GJ.sweep=()=>{ if(!GJ.OPEN)return; document.querySelectorAll('a[href^="/"]').forEach(a=>{ const u=a.getAttribute('href').split(/[?#]/)[0]; if(GJ.isOpen(u)||a.closest('.hd,.ftA'))return; if(GJ.NV==='B'){ a.setAttribute('href','/'); a.title='앱 출시와 함께 열려요'; if(!a.dataset.sn){ a.dataset.sn=1; a.insertAdjacentHTML('beforeend','<small class="sntag">준비 중</small>'); } } else { const sp=document.createElement('span'); sp.innerHTML=a.innerHTML; sp.className=a.className; a.replaceWith(sp); } }); };
+document.addEventListener('DOMContentLoaded',()=>{ if(!GJ.OPEN)return; GJ.sweep(); new MutationObserver(()=>{ clearTimeout(GJ._sw); GJ._sw=setTimeout(GJ.sweep,30); }).observe(document.body,{childList:true,subtree:true}); });
+GJ.head=(cur)=>{ const nav=GJ.navHTML(cur);
+  return `<div class="hd"><div class="w"><a class="logo" href="/"><img src="/img/brand/gaji-icon-192.png" alt="가지런 로고" width="30" height="30">가지런하다</a><nav class="nav">${nav}</nav><a class="kk kkhd" href="${GJ.KAKAO}">채널 추가</a><button type="button" class="burger" aria-label="메뉴" aria-expanded="false"></button></div><nav class="mnav" hidden>${nav}<a class="kk" href="${GJ.KAKAO}">카카오톡 채널 추가</a></nav></div>`; };
+GJ.mount=(cur)=>{ document.body.insertAdjacentHTML('afterbegin',GJ.head(cur)); const b=document.querySelector('.burger'), m=document.querySelector('.mnav');
+  b.addEventListener('click',()=>{ m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); }); };
+/* 코스 목록 — 앱 crsLoad와 같은 규칙(숨김 on===false 빼기, 좌표 2개 미만·거리 없음 빼기) */
+GJ.ptsDec=s=>String(s||'').split(';').map(x=>{ const [a,b]=x.split(','); return {lat:+a,lon:+b}; }).filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&p.lat);
+GJ.courses=async()=>(await GJ.col('courses')).filter(o=>o.on!==false).map(o=>({id:o._id,name:String(o.name||'이름 없는 코스'),kind:o.kind==='path'?'path':'loop',km:+o.km,pts:GJ.ptsDec(o.pts),users:String(o.users||''),likes:Math.max(0,+o.likes||0),runs:Math.max(0,+o.runs||0),tags:o.tags})).filter(c=>c.pts.length>=2&&c.km>0);
+
+/* ══ 서브 페이지 공통 틀: 머리 · 띠 배너 · 왼쪽 메뉴 · 본문(#page) · 풋터 ══ */
+GJ.BNR='<svg viewBox="0 0 360 130" aria-hidden="true"><path d="M0 100 Q90 70 180 92 T360 84 V130 H0Z" fill="#ffffff22"/><line x1="0" y1="112" x2="360" y2="112" stroke="#F2C94C" stroke-dasharray="10 8" stroke-width="3"/>'+[90,200,300].map(x=>`<g fill="#fff"><circle cx="${x}" cy="62" r="7"/><path d="M${x-4} 70 l-10 20 M${x+2} 70 l8 22 M${x-1} 70 l0 14 l-12 6 M${x-1} 76 l12 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('')+'</svg>';
+GJ.foot=(extra)=>`<div class="ftA"><div class="w"><b>가지런하다</b> · ${GJ.navHTML('',' · ')}<br>${extra?extra+' · ':''}<a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영합니다</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>`;
+GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
+  const menu=(o.menu||[]).map(([n,u],i)=>`<a href="${u}"${i===o.on?' class="on" aria-current="page"':''}>${n}</a>`).join('');
+  const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.title}</h1><p>${o.desc||''}</p></div>${GJ.BNR}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
+  pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false;
+  if(o.share!==false)GJ.shareEnd(ct,o); };
+/* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
+GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
+GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
+  const img=o.storyImg||GJ.storyImg(), ds=(document.querySelector('meta[name="description"]')||{}).content||'';
+  const w=document.createElement('div'); w.className='shend2';
+  w.innerHTML=`<button type="button" class="shbtn" aria-expanded="false">퍼가기</button><div class="shbar" hidden><div class="ogc st"><img src="${img}" alt="퍼갈 때 붙는 그림"><div><b>${GJ.esc(t.replace(/ — 가지런하다$/,''))}</b><span>${GJ.esc(ds)} · gajirun.net</span><a class="shsave" href="${img}" download>그림 저장</a></div></div>${GJ.shareRow(u,t)}</div>`;
+  ct.appendChild(w); const b=w.querySelector('.shbtn'), bar=w.querySelector('.shbar'); b.onclick=()=>{ bar.hidden=!bar.hidden; b.setAttribute('aria-expanded',String(!bar.hidden)); }; GJ.shareBind(w,u,t,img); };
+GJ.MENU={
+  races:[['전체 일정','/races/'],['이번 주말','/races/?d=wk'],['접수 중','/races/?d=open'],['카톡으로 소식 받기','/races/kakao/']]
+};
+GJ.MENU.start=[['8주 과정','/start/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/']];
+GJ.MENU.dict=[['사전 첫 화면','/dict/'],['용어집','/dict/terms/'],['계산법','/dict/calc/'],['훈련법','/dict/train/'],['운동법','/dict/ex/'],['용품 고르는 법','/dict/gear/']];
+GJ.MENU.course=[['코스 지도','/course/'],['코스 목록','/course/list/'],['코스 올리는 법','/course/how/']];
+GJ.MENU.guide=[['나는 어떤 경우인가요','/guide/'],['기능별 '+(GJ.GUIDE?GJ.GUIDE.length:68)+'가지','/guide/?tab=feat'],['앱 설치','/guide/install/']];
+/* ══ 퍼가기 — 카카오톡 · 네이버 블로그 · 밴드 · 페이스북 · X · 링크 복사 · (휴대폰) 다른 앱 ══ */
+GJ.SHARE=[['k','카카오톡','K'],['n','네이버 블로그','N'],['b','밴드','B'],['f','페이스북','f'],['x','X','X'],['l','링크 복사','⧉'],['m','다른 앱','⋯']];
+GJ.shareHref=(k,u,t)=>{ const U=encodeURIComponent(u), T=encodeURIComponent(t);
+  return k==='n'?`https://share.naver.com/web/shareView?url=${U}&title=${T}`:k==='b'?`https://band.us/plugin/share?body=${T}%0A${U}&route=${encodeURIComponent(location.host)}`:k==='f'?`https://www.facebook.com/sharer/sharer.php?u=${U}`:k==='x'?`https://twitter.com/intent/tweet?text=${T}&url=${U}`:'#'; };
+GJ.shareRow=(u,t,cls)=>`<div class="shrow ${cls||''}">${GJ.SHARE.map(([k,n,ic])=>k==='l'||k==='m'||k==='k'?`<button type="button" class="sh-${k}" data-sh="${k}"><i>${ic}</i>${n}</button>`:`<a class="sh-${k}" href="${GJ.shareHref(k,u,t)}"><i>${ic}</i>${n}</a>`).join('')}</div>`;
+GJ.shareBind=(root,u,t,img)=>{ root.addEventListener('click',async e=>{ const b=e.target.closest('[data-sh]'); if(!b)return; const k=b.dataset.sh;
+  if(k==='l'){ try{ await navigator.clipboard.writeText(u); b.lastChild.textContent='복사했어요'; }catch(x){ prompt('주소를 복사하세요',u); } }
+  else if(k==='m'){ if(navigator.share){ try{ let d={title:t,text:t+' — 가지런하다',url:u}; if(img&&navigator.canShare){ const r=await fetch(img), f=new File([await r.blob()],'gajirun.jpg',{type:'image/jpeg'}); if(navigator.canShare({files:[f]})) d.files=[f]; } await navigator.share(d); }catch(x){} } else { try{ await navigator.clipboard.writeText(u); b.lastChild.textContent='주소 복사함'; }catch(x){} } }
+  else if(k==='k'){ if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){ Kakao.Share.sendScrap({requestUrl:u}); } else { location.href=GJ.KAKAO; } } }); };
+GJ.MENU.qa=[['자주 묻는 질문','/qa/'],['답한 질문','/qa/answered/'],['질문하는 법','/qa/how/']];
+GJ.MENU.review=[['제안 처리 상태','/review/'],['후기','/review/list/'],['리뷰 운영 기준','/review/rule/'],['내 제안 확인하기','/review/mine/']];

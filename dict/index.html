@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>러닝 사전 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="러닝 사전 — 가지런하다"><meta property="og:description" content="달리기 낱말, 계산법, 훈련법, 운동법, 용품 고르는 법. 페이스·여유 심박 존·대회 기록 계산기도 바로 써 보세요."><meta property="og:url" content="https://gajirun.net/dict/"><meta property="og:image" content="https://gajirun.net/img/og/dict.jpg"><meta name="description" content="달리기 낱말, 계산법, 훈련법, 운동법, 용품 고르는 법. 페이스·여유 심박 존·대회 기록 계산기도 바로 써 보세요.">
+<link rel="stylesheet" href="/assets/sub.css">
+<style>
+.gc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gc a{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}.gc i{height:54px;display:block}.gc div{padding:10px 12px}.gc b{display:block;font-size:15px}.gc span{font-size:12px;color:var(--ink3)}.gc em{font-style:normal;font-size:12px;color:var(--pur);font-weight:800}
+h2.st{font-size:18px;margin:26px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.cb b{display:block;margin-bottom:8px}.cb label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin:6px 0}.cb input,.cb select{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;width:6em}.cb .out{margin-top:8px;font-size:14px;line-height:1.8}.cb .out strong{color:var(--pur);font-size:18px}.cb .nt{font-size:11.5px;color:var(--ink3);margin-top:6px}
+.ix{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}.ixt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ixt button{border:none;background:#F1EAF8;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2)}.ixt button.on{background:var(--pur);color:#fff}
+.ixl{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--ink3);margin-bottom:10px}.ixl a{padding:2px 6px;border-radius:6px}.ixl a.on{background:var(--pur);color:#fff}
+.ixr{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}.ixr a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.ixr a span{font-size:11.5px;color:var(--pur);font-weight:700;white-space:nowrap}
+@media(max-width:720px){.gc{grid-template-columns:1fr 1fr}.cal{grid-template-columns:1fr}.ixr{grid-template-columns:1fr}}
+</style></head><body>
+<div id="page" hidden>
+<div class="gc" id="gc"></div>
+<h2 class="st" id="calc">계산기</h2>
+<div class="cal">
+<div class="cb"><b>페이스 계산기</b><label>거리 <input id="p1" value="10" inputmode="decimal">km</label><label>시간 <input id="p2" value="55:00">(분:초)</label><div class="out" id="po"></div></div>
+<div class="cb"><b>여유 심박 존</b><label>최대 심박 <input id="h1" value="190" inputmode="numeric">회</label><label>안정 심박 <input id="h2" value="60" inputmode="numeric">회</label><div class="out" id="ho"></div><div class="nt">경계 = 안정 + (최대 − 안정) × 60·70·80·90% (Karvonen) · 가지런 앱과 같은 식</div></div>
+<div class="cb"><b>대회 기록 예측</b><label>거리 <select id="r1"><option value="5000">5km</option><option value="10000" selected>10km</option><option value="21097.5">하프</option><option value="42195">풀코스</option></select></label><label>기록 <input id="r2" value="55:00">(시:분:초)</label><div class="out" id="ro"></div><div class="nt">VDOT 식(Daniels·Gilbert)으로 바꾼 값 · 그 거리를 위한 훈련을 했다는 가정</div></div>
+</div>
+<h2 class="st">가나다 색인</h2>
+<div class="ix"><div class="ixt" id="ixt"></div><div class="ixl" id="ixl"></div><div class="ixr" id="ixr"></div></div>
+</div>
+<script src="/assets/data.js"></script><script src="/assets/dict.js"></script>
+<script>
+GJ.sub({cur:'/dict/',title:'러닝 사전',desc:'낱말 · 계산법 · 훈련법 · 운동법 · 용품 고르는 법',menu:GJ.MENU.dict,on:0,foot:'글마다 근거(출처)를 함께 달아요'});
+document.getElementById('gc').innerHTML=GJ.DICT_G.map(g=>{ const n=GJ.DICT.filter(d=>d[2]===g[0]).length; return `<a href="/dict/${g[0]==='용어'?'terms':g[0]==='계산법'?'calc':g[0]==='훈련법'?'train':g[0]==='운동법'?'ex':'gear'}/"><i style="background:${g[3]}"></i><div><b>${g[1]}</b><span>${g[2]}</span><br><em>${n}개</em></div></a>`; }).join('');
+function pace(){ const d=parseFloat(document.getElementById('p1').value.replace(',','.')), s=GJ.tsec(document.getElementById('p2').value); const o=document.getElementById('po'); if(!(d>0)||!(s>0)){ o.textContent='거리와 시간을 넣어 주세요'; return; } const p=Math.round(s/d); o.innerHTML=`1km마다 <strong>${Math.floor(p/60)}'${String(p%60).padStart(2,'0')}"</strong>`; }
+function hrr(){ const M=+document.getElementById('h1').value, R=+document.getElementById('h2').value, o=document.getElementById('ho'); if(!(M>R&&R>30&&M<230)){ o.textContent='최대 심박이 안정 심박보다 커야 해요'; return; } const b=[.6,.7,.8,.9].map(f=>Math.round(R+(M-R)*f)); o.innerHTML=`존1 ${b[0]}회 아래<br>존2 ${b[0]}~${b[1]}회 · 쉬운 달리기<br>존3 ${b[1]}~${b[2]}회<br>존4 ${b[2]}~${b[3]}회<br>존5 ${b[3]}회 위`; }
+function pred(){ const m=+document.getElementById('r1').value, s=GJ.tsec(document.getElementById('r2').value), o=document.getElementById('ro'); if(!(s>0)){ o.textContent='기록을 넣어 주세요'; return; } const vd=GJ.vdot(m,s/60); if(!(vd>10&&vd<90)){ o.textContent='기록을 다시 확인해 주세요'; return; } o.innerHTML=`VDOT <strong>${vd.toFixed(1)}</strong><br>`+[[5000,'5km'],[10000,'10km'],[21097.5,'하프'],[42195,'풀코스']].map(([d,n])=>`${n} ${GJ.clock(GJ.raceT(vd,d)*60)}`).join('<br>'); }
+['p1','p2'].forEach(i=>document.getElementById(i).addEventListener('input',pace)); ['h1','h2'].forEach(i=>document.getElementById(i).addEventListener('input',hrr)); ['r1','r2'].forEach(i=>document.getElementById(i).addEventListener('input',pred)); pace(); hrr(); pred();
+let ig='', il='';
+function ix(){ const L=GJ.DICT.filter(d=>(!ig||d[2]===ig)), CH=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','A–Z'];
+  document.getElementById('ixt').innerHTML=[['','전체']].concat(GJ.DICT_G.map(g=>[g[0],g[1]])).map(([v,n])=>`<button type="button" data-g="${v}" class="${ig===v?'on':''}">${n}</button>`).join('');
+  document.getElementById('ixl').innerHTML=CH.map(c=>{ const has=L.some(d=>GJ.cho(d[3])===c); return has?`<a href="#" data-l="${c}" class="${il===c?'on':''}">${c}</a>`:`<span>${c}</span>`; }).join('');
+  const R=L.filter(d=>!il||GJ.cho(d[3])===il).sort((a,b)=>a[3].localeCompare(b[3],'ko'));
+  document.getElementById('ixr').innerHTML=R.map(d=>`<a href="/dict/${d[0]}/"><b style="font-weight:600">${GJ.esc(d[1])}</b><span>${d[2]}</span></a>`).join(''); }
+document.getElementById('ixt').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ ig=b.dataset.g; il=''; ix(); } });
+document.getElementById('ixl').addEventListener('click',e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); il=il===a.dataset.l?'':a.dataset.l; ix(); } });
+ix();
+</script></body></html>
