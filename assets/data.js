@@ -54,7 +54,7 @@ GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
 /* 목록에 속한 글은 본문 아래에 그 목록(개수·찾기·쪽 나누기, 지금 글 표시)을 둔다 — 모든 쪽 공통 (2026-12-14 사용자 지침) */
 GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/); if(!m)return;
   const go=()=>{ let L,ttl,url,ph;
-    if(m[1]==='dict'){ const me=(GJ.DICT||[]).find(d=>d[0]===m[2]); if(!me)return; const g=(GJ.DICT_G||[]).find(x=>x[0]===me[2])||[me[2],me[2]]; L=GJ.DICT.filter(d=>d[2]===me[2]).map(d=>[d[0],d[1],d[4]]); ttl=g[1]; url='/dict/'; }
+    if(m[1]==='dict'){ if(GJ.dictIndex){ const sec=document.createElement('section'); sec.className='lbw'; sec.innerHTML='<h3>가나다 색인 <small style="font-weight:600;color:var(--ink3);font-size:12px">다른 낱말도 찾아보세요</small></h3><div></div>'; ct.appendChild(sec); GJ.dictIndex(sec.querySelector('div'),m[2]); return; } const me=(GJ.DICT||[]).find(d=>d[0]===m[2]); if(!me)return; const g=(GJ.DICT_G||[]).find(x=>x[0]===me[2])||[me[2],me[2]]; L=GJ.DICT.filter(d=>d[2]===me[2]).map(d=>[d[0],d[1],d[4]]); ttl=g[1]; url='/dict/'; }
     else { if(!GJ.GUIDE||!GJ.GUIDE.find(d=>d[0]===m[2]))return; L=GJ.GUIDE.map(d=>[d[0],d[1],(GJ.GDESC&&GJ.GDESC[d[0]])||d[2]]); ttl='가지런 사용법'; url='/guide/'; }
     const per=20, cur=L.findIndex(d=>d[0]===m[2]); let q='', pg=Math.floor(cur/per)+1;
     const box=document.createElement('section'); box.className='lbw'; box.innerHTML=`<h3>${ttl} 목록</h3><div class="lhd"><span></span><input class="lq" type="search" placeholder="${ttl}에서 찾기" aria-label="${ttl}에서 찾기"></div><div class="lbl"></div><div class="lpgw"></div>`; ct.appendChild(box);

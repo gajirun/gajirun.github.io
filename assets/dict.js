@@ -32,3 +32,24 @@ GJ.bis=(f,lo,hi)=>{ let a=lo,b=hi; const fa=f(a),fb=f(b); if(fa*fb>0)return Math
 GJ.raceT=(vd,m)=>GJ.bis(t=>GJ.vo2(m/t)-vd*GJ.pct(t),0.5,1200); GJ.vdot=(m,tmin)=>GJ.bis(vd=>GJ.raceT(vd,m)-tmin,10,90);
 GJ.clock=s=>{ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); };
 GJ.tsec=t=>{ const m=String(t).trim().split(':').map(Number); if(m.some(isNaN))return NaN; return m.length===3?m[0]*3600+m[1]*60+m[2]:m.length===2?m[0]*60+m[1]:m[0]*60; };
+
+/* 가나다 색인 — 러닝 사전 모든 쪽 아래에 같은 것 (2026-12-14 사용자 지정: 탭 줄 오른쪽에 찾기) */
+GJ.dictIndex=(box,cur)=>{ let ig='', il='', q=''; const CH=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','A–Z'];
+  box.classList.add('ix'); box.innerHTML='<div class="ixt"><div class="ixg"></div><input class="lq ixq" type="search" placeholder="낱말 찾기" aria-label="러닝 사전에서 낱말 찾기"></div><div class="ixl"></div><div class="ixn"></div><div class="ixr"></div>';
+  const $=c=>box.querySelector(c);
+  const draw=()=>{ const L=GJ.DICT.filter(d=>(!ig||d[2]===ig)&&(!q||(d[1]+d[3]+d[4]).toLowerCase().includes(q.toLowerCase())||(q.length===1&&GJ.cho(d[3])===q)));
+    $('.ixg').innerHTML=[['','전체']].concat(GJ.DICT_G.map(g=>[g[0],g[1]])).map(([v,n])=>`<button type="button" data-g="${v}" class="${ig===v?'on':''}">${n}</button>`).join('');
+    $('.ixl').innerHTML=CH.map(c=>L.some(d=>GJ.cho(d[3])===c)?`<a href="#" data-l="${c}" class="${il===c?'on':''}">${c}</a>`:`<span>${c}</span>`).join('');
+    const R=L.filter(d=>!il||GJ.cho(d[3])===il).sort((a,b)=>a[3].localeCompare(b[3],'ko'));
+    $('.ixn').innerHTML=`전체 <b>${R.length}개</b>${q?` · '${GJ.esc(q)}' 찾음`:''}`;
+    $('.ixr').innerHTML=R.length?R.map(d=>`<a href="/dict/${d[0]}/"${d[0]===cur?' class="on" aria-current="page"':''}><b style="font-weight:600">${GJ.esc(d[1])}${d[0]===cur?'<small class="now">지금 보는 글</small>':''}</b><span>${d[2]}</span></a>`).join(''):'<div class="note" style="grid-column:1/-1">찾는 낱말이 없어요 · 다른 낱말로 찾아보세요</div>'; };
+  $('.ixg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ ig=b.dataset.g; il=''; draw(); } });
+  $('.ixl').addEventListener('click',e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); il=il===a.dataset.l?'':a.dataset.l; draw(); } });
+  $('.ixq').addEventListener('input',e=>{ q=e.target.value.trim(); il=''; draw(); });
+  draw(); };
+/* 개인 훈련 페이스 — 가지런 앱과 같은 식 (Daniels 4판 표 5.2): E = VO₂max 59~74% 속도, M = 풀코스 예측 속도, T = 88%, I = 97.5%, R = I − 15초/km.
+   리커버리런 = E 범위의 느린 절반, LSD = 목표가 없을 때 앱처럼 E 범위 그대로, 템포·인터벌 ±3초 */
+GJ.vFromVo2=x=>GJ.bis(v=>GJ.vo2(v)-x,40,700);
+GJ.trainPaces=vd=>{ const P=f=>60000/GJ.vFromVo2(vd*f), E0=P(0.74), E1=P(0.59), Em=(E0+E1)/2, T=P(0.88), I=P(0.975);
+  return {rec:[Em,E1], easy:[E0,E1], long:[E0,E1], M:GJ.raceT(vd,42195)*60/42.195, T:[T-3,T+3], I:[I-3,I+3], R:I-15}; };
+GJ.mmss=s=>{ s=Math.round(s); return Math.floor(s/60)+"'"+String(s%60).padStart(2,'0')+'"'; };
