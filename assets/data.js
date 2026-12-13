@@ -7,7 +7,7 @@ const GJ={
   KAKAO:'http://pf.kakao.com/_xhxkxixmX',
   CAP:['서울','경기','인천'],
   AORD:['서울','경기','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','대구','경남','부산','울산','제주','해외','기타'],
-  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/'],['계산기','/calc/']]
+  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/'],['러닝 계산기','/calc/']]
 };
 GJ.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 GJ.today=()=>{ const d=new Date(Date.now()+9*36e5); return d.toISOString().slice(0,10); };   /* 한국 날짜 */
@@ -55,7 +55,7 @@ GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
 GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/)||location.pathname.match(/^\/(calc)\/(?:([^\/]+)\/)?$/); if(!m)return;
   const go=()=>{ let L,ttl,url,ph;
     if(m[1]==='dict'){ if(GJ.dictIndex){ const sec=document.createElement('section'); sec.className='lbw'; sec.innerHTML='<h3>가나다 색인 <small style="font-weight:600;color:var(--ink3);font-size:12px">다른 낱말도 찾아보세요</small></h3><div></div>'; ct.appendChild(sec); GJ.dictIndex(sec.querySelector('div'),m[2]); return; } const me=(GJ.DICT||[]).find(d=>d[0]===m[2]); if(!me)return; const g=(GJ.DICT_G||[]).find(x=>x[0]===me[2])||[me[2],me[2]]; L=GJ.DICT.filter(d=>d[2]===me[2]).map(d=>[d[0],d[1],d[4]]); ttl=g[1]; url='/dict/'; }
-    else if(m[1]==='calc'){ if(!GJ.CPAGES)return; L=GJ.CPAGES.map(c=>[c[0].replace(/^\/calc\/|\/$/g,''),c[1],c[2]]); m[2]=m[2]||''; ttl='계산기'; url='/calc/'; }
+    else if(m[1]==='calc'){ if(!GJ.CPAGES)return; L=GJ.CPAGES.map(c=>[c[0].replace(/^\/calc\/|\/$/g,''),c[1],c[2]]); m[2]=m[2]||''; ttl='러닝 계산기'; url='/calc/'; }
     else { if(!GJ.GUIDE||!GJ.GUIDE.find(d=>d[0]===m[2]))return; L=GJ.GUIDE.map(d=>[d[0],d[1],(GJ.GDESC&&GJ.GDESC[d[0]])||d[2]]); ttl='가지런 사용법'; url='/guide/'; }
     const per=20, cur=L.findIndex(d=>d[0]===m[2]); let q='', pg=Math.floor(cur/per)+1;
     const box=document.createElement('section'); box.className='lbw'; box.innerHTML=`<h3>${ttl} 목록</h3><div class="lhd"><span></span><input class="lq" type="search" placeholder="${ttl}에서 찾기" aria-label="${ttl}에서 찾기"></div><div class="lbl"></div><div class="lpgw"></div>`; ct.appendChild(box);
@@ -67,7 +67,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214a'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
