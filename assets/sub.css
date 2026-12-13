@@ -122,3 +122,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .nav a.soon,.mnav a.soon{color:#B3A6C0}.nav a.soon small,.mnav a.soon small,.sntag{font-size:10.5px;font-weight:700;background:#EDE5F5;color:#8A7898;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
 .soonb{font-size:12px;font-weight:700;color:#8A7898;background:#F1EAF8;border-radius:999px;padding:5px 10px;margin-left:6px;white-space:nowrap}
 .nav a,.logo{white-space:nowrap}.nav a.soon small{display:none}.nav a.soon{color:#C2B6CE}
+
+/* 글 아래 목록 (2026-12-14) */.lbw{margin-top:22px}.lbw h3{font-size:16px;margin:0 0 8px}.lbl .gi{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;color:inherit;text-decoration:none}.lbl .gi b{display:inline}.lbl .gi span{display:block;font-size:13px;color:var(--ink3)}.lbl .gi.on{border-color:var(--pur);background:#F6F0FB}.lbl .now{font-size:11px;font-weight:800;color:#fff;background:var(--pur);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}.lpg button.on{background:var(--pur);color:#fff;border-color:var(--pur)}

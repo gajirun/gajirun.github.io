@@ -50,7 +50,23 @@ GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
   const menu=(o.menu||[]).map(([n,u],i)=>`<a href="${u}"${i===o.on?' class="on" aria-current="page"':''}>${n}</a>`).join('');
   const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.title}</h1><p>${o.desc||''}</p></div>${GJ.BNR}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
   pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false;
-  if(o.share!==false)GJ.shareEnd(ct,o); };
+  if(o.share!==false)GJ.shareEnd(ct,o); GJ.listBelow(ct); };
+/* 목록에 속한 글은 본문 아래에 그 목록(개수·찾기·쪽 나누기, 지금 글 표시)을 둔다 — 모든 쪽 공통 (2026-12-14 사용자 지침) */
+GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/); if(!m)return;
+  const go=()=>{ let L,ttl,url,ph;
+    if(m[1]==='dict'){ const me=(GJ.DICT||[]).find(d=>d[0]===m[2]); if(!me)return; const g=(GJ.DICT_G||[]).find(x=>x[0]===me[2])||[me[2],me[2]]; L=GJ.DICT.filter(d=>d[2]===me[2]).map(d=>[d[0],d[1],d[4]]); ttl=g[1]; url='/dict/'; }
+    else { if(!GJ.GUIDE||!GJ.GUIDE.find(d=>d[0]===m[2]))return; L=GJ.GUIDE.map(d=>[d[0],d[1],(GJ.GDESC&&GJ.GDESC[d[0]])||d[2]]); ttl='가지런 사용법'; url='/guide/'; }
+    const per=20, cur=L.findIndex(d=>d[0]===m[2]); let q='', pg=Math.floor(cur/per)+1;
+    const box=document.createElement('section'); box.className='lbw'; box.innerHTML=`<h3>${ttl} 목록</h3><div class="lhd"><span></span><input class="lq" type="search" placeholder="${ttl}에서 찾기" aria-label="${ttl}에서 찾기"></div><div class="lbl"></div><div class="lpgw"></div>`; ct.appendChild(box);
+    const draw=()=>{ const F=L.filter(d=>!q||(d[1]+d[2]).includes(q)), pages=Math.max(1,Math.ceil(F.length/per)); if(pg>pages)pg=pages; const S=F.slice((pg-1)*per,pg*per);
+      box.querySelector('.lhd span').innerHTML=`전체 <b>${F.length}개</b> · ${pg}/${pages}쪽`;
+      box.querySelector('.lbl').innerHTML=S.length?S.map(d=>{ const n=L.indexOf(d)+1, on=d[0]===m[2]; return `<a class="gi${on?' on':''}" href="${url}${d[0]}/"${on?' aria-current="page"':''}><em class="lno">${n}</em><div><b>${GJ.esc(d[1])}</b>${on?'<small class="now">지금 보는 글</small>':''}<span>${GJ.esc(d[2]||'')}</span></div></a>`; }).join(''):'<div class="note">찾는 글이 없어요 · 다른 낱말로 찾아보세요</div>';
+      box.querySelector('.lpgw').innerHTML=pages>1?'<div class="lpg">'+(pg>1?`<button type="button" data-pg="${pg-1}">‹</button>`:'')+Array.from({length:pages},(_,i)=>`<button type="button" data-pg="${i+1}" class="${i+1===pg?'on':''}">${i+1}</button>`).join('')+(pg<pages?`<button type="button" data-pg="${pg+1}">›</button>`:'')+'</div>':''; };
+    box.querySelector('.lq').addEventListener('input',e=>{ q=e.target.value.trim(); pg=1; draw(); });
+    box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
+    draw(); };
+  const need=m[1]==='dict'?GJ.DICT:GJ.GUIDE; if(need)return go();
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
