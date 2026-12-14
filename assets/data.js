@@ -63,7 +63,8 @@ GJ.foot=(extra)=>`<div class="ftA"><div class="w"><b>가지런하다</b> · ${GJ
 GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
   const menu=(o.menu||[]).map(([n,u],i)=>`<a href="${u}"${i===o.on?' class="on" aria-current="page"':''}>${n}</a>`).join('');
   const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.title}</h1><p>${o.desc||''}</p></div>${GJ.BNR}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
-  pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false;
+  { const sh=pg.querySelector(':scope > h1.sh1'); if(sh)sh.remove(); }   /* 2026-12-14 SEO: HTML에 미리 넣은 h1(스크립트 없이 읽는 검색 로봇용)은 띠의 h1과 겹치지 않게 지움 */
+  pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false; pg.classList.add('on');
   if(o.share!==false)GJ.shareEnd(ct,o); GJ.listBelow(ct); };
 /* 목록에 속한 글은 본문 아래에 그 목록(개수·찾기·쪽 나누기, 지금 글 표시)을 둔다 — 모든 쪽 공통 (2026-12-14 사용자 지침) */
 GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$/)||location.pathname.match(/^\/(calc)\/(?:([^\/]+)\/)?$/); if(!m)return;

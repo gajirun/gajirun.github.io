@@ -1,5 +1,5 @@
 
-:root{--bg:#F4EFF9;--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55;--dark:#22102F}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans KR',system-ui,sans-serif}
 .w{max-width:1040px;margin:0 auto;padding:0 24px}
 .hd{background:#fff;border-bottom:1px solid var(--line)}.hd .w{display:flex;align-items:center;gap:26px;height:64px}
@@ -231,3 +231,13 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .sbr{display:flex;align-items:center;gap:10px}.sbr img{border-radius:12px;background:#2A1440}.sbr span{font-size:24px;font-weight:900;letter-spacing:-.02em}.sslg{font-style:normal;font-weight:800;color:#FFE14D;font-size:14px;margin-bottom:4px}
 /* 2026-12-14 인쇄: 브라우저가 바탕색을 빼서 요약(보라 바탕·흰 글씨)이 흐려지고 주별 막대가 사라짐 → 화면 색 그대로 찍기 */
 @media print{html,body,#pres,#pres *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.swk,.sday,.ssum{break-inside:avoid}.lay,.lay2,.lay3{display:block!important}.vside{display:none!important}}
+/* 2026-12-14 사용법 쪽 공통 클래스 — 칸마다 직접 적던 스타일을 옮김(값 그대로) */
+.gfg{margin:0;text-align:center}.gfg img{width:150px;max-width:100%;border-radius:18px;border:1px solid var(--line)}.gfg.w2 img{width:200px}.gfg figcaption{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.gfl{display:grid;gap:14px;align-items:start}.gfl.n1{grid-template-columns:repeat(1,minmax(0,1fr));max-width:190px}.gfl.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px}.gfl.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:570px}
+.bx .gone{font-size:16px;font-weight:700;margin:0 0 12px}.bx .gst{padding-left:0;list-style:none;margin:12px 0 0}.bx .gst li{margin:8px 0}
+.gtip{font-size:13.5px;background:#F7F2FB;border-radius:12px;padding:10px 12px;color:var(--ink2);margin-top:12px}
+.gh{font-size:16px}.gch{margin-top:10px}.gex{margin-top:8px}.gnt{font-size:12.5px;color:var(--ink3)}.gnt2{margin-top:6px}
+.gtw{overflow-x:auto}.gtb{width:100%;border-collapse:collapse;font-size:14.5px}.gtb th{text-align:left;padding:8px;background:#F7F2FB;font-size:13.5px}.gtb tr{border-top:1px solid var(--line)}.gtb tr:first-child:has(th){border-top:0}.gtb td{padding:8px;vertical-align:top}.gtb td.v{text-align:right;font-weight:800;white-space:nowrap}
+.gsrc{font-size:13.5px;color:var(--ink2);line-height:1.7}.gsrc>b{color:var(--ink)}
+.gnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gnav a,.ggrp a{color:var(--pur);font-weight:800}.bx .ggrp{margin:0}
+.sh1{font-size:24px;margin:0 0 12px}

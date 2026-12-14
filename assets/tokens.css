@@ -1,0 +1,2 @@
+/* 2026-12-14 공통 색 변수 — 모든 쪽이 맨 먼저 불러옴(메인 main.css · 하위 sub.css가 같은 값) */
+:root{--bg:#F4EFF9;--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55;--dark:#22102F}
