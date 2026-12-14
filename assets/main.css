@@ -145,3 +145,10 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 @media (prefers-reduced-motion:reduce){.arig,.ahl,.apt,.acry,.acry video,.asct,.abub,.awarn{transition:none;animation:none}.aglow{animation:none}}
 
 @media(max-width:720px){.bnapp.ad .atag{display:none}.bnapp.ad .astage{inset:360px 0 0 0}.bnapp.ad .abub{bottom:150px}}
+
+/* 2026-12-14 휴대폰 화면 칸을 앱 화면 비율(9:16)에 정확히 맞춤 — 그림이 양옆 잘려 확대돼 보이던 문제(원인: 칸 비율 0.47 ≠ 그림 0.5625) */
+.arig{height:518px}.afilm .arig{height:571px}
+.ascr img{object-fit:contain;background:#F4EEF9}
+@media(max-width:720px){.arig{height:393px}.afilm .arig{width:200px;height:340px}}
+.ascr img.tall{height:auto;bottom:auto;object-fit:initial;will-change:transform}
+.ascr img.i2{opacity:0;transition:opacity 1s ease}.ascr img.i2.on{opacity:1}
