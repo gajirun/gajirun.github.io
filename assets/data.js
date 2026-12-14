@@ -7,7 +7,7 @@ const GJ={
   KAKAO:'http://pf.kakao.com/_xhxkxixmX',
   CAP:['서울','경기','인천'],
   AORD:['서울','경기','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','대구','경남','부산','울산','제주','해외','기타'],
-  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/'],['러닝 계산기','/calc/']]
+  NAV:[['러닝 시작하기','/start/'],['러닝 사전','/dict/'],['대회 일정','/races/'],['코스 추천','/course/'],['가지런 랭킹','/runners/'],['가지런 사용법','/guide/'],['묻고 답하기','/qa/'],['후기·제안','/review/'],['러닝 계산기','/calc/']]
 };
 GJ.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 GJ.today=()=>{ const d=new Date(Date.now()+9*36e5); return d.toISOString().slice(0,10); };   /* 한국 날짜 */
@@ -34,7 +34,8 @@ GJ.PUBLIC=true;
 /* 관리자 미리보기 (2026-12-14 사용자 요청: 비공개 페이지는 관리자가 모두 보고 고칠 수 있게) — /preview/ 에서 krudans@gmail.com 로그인한 브라우저만 */
 GJ.ADMIN_EMAIL='krudans@gmail.com';
 GJ.ADM=(()=>{ try{ return localStorage.getItem('gj_adm')==='1'; }catch(e){ return false; } })();
-/* 미리보기에서도 공개 화면과 같은 모양(흐린 메뉴·준비 중 표시)을 그대로 두고, 링크만 실제로 열리게 */
+/* 관리자 미리보기 = 모두 열린 모양(2026-12-14 사용자 선택 나안) — 준비 중 표시 없이 전체 사이트 그대로 */
+if(GJ.ADM&&GJ.OPEN){ GJ.OPEN_PUB=GJ.OPEN; GJ.OPEN=null; }
 GJ.fb=cb=>{ const V='10.12.2', L=u=>new Promise((r,j)=>{ const s=document.createElement('script'); s.src='https://www.gstatic.com/firebasejs/'+V+'/'+u; s.onload=r; s.onerror=j; document.head.appendChild(s); });
   (window.firebase&&firebase.auth?Promise.resolve():L('firebase-app-compat.js').then(()=>L('firebase-auth-compat.js'))).then(()=>{ if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyDlSwvduhTI3Locdls_wYFn70OtTkPoK8g",authDomain:"runcoach-120ff.firebaseapp.com",projectId:"runcoach-120ff"}); cb(firebase.auth()); }).catch(()=>{}); };
 GJ.admOff=()=>{ try{ localStorage.removeItem('gj_adm'); }catch(e){} location.href='/'; };
@@ -78,7 +79,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214k'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214l'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
