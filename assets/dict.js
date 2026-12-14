@@ -39,12 +39,12 @@ GJ.dictIndex=(box,cur)=>{ let ig='', il='', q=''; const CH=['ㄱ','ㄴ','ㄷ','�
   const $=c=>box.querySelector(c);
   const draw=()=>{ const L=GJ.DICT.filter(d=>(!ig||d[2]===ig)&&(!q||(d[1]+d[3]+d[4]).toLowerCase().includes(q.toLowerCase())||(q.length===1&&GJ.cho(d[3])===q)));
     $('.ixg').innerHTML=[['','전체']].concat(GJ.DICT_G.map(g=>[g[0],g[1]])).map(([v,n])=>`<button type="button" data-g="${v}" class="${ig===v?'on':''}">${n}</button>`).join('');
-    $('.ixl').innerHTML=CH.map(c=>L.some(d=>GJ.cho(d[3])===c)?`<a href="#" data-l="${c}" class="${il===c?'on':''}">${c}</a>`:`<span>${c}</span>`).join('');
+    $('.ixl').innerHTML=CH.map(c=>L.some(d=>GJ.cho(d[3])===c)?`<button type="button" data-l="${c}" class="${il===c?'on':''}">${c}</button>`:`<span>${c}</span>`).join('');
     const R=L.filter(d=>!il||GJ.cho(d[3])===il).sort((a,b)=>a[3].localeCompare(b[3],'ko'));
     $('.ixn').innerHTML=`전체 <b>${R.length}개</b>${q?` · '${GJ.esc(q)}' 찾음`:''}`;
     $('.ixr').innerHTML=R.length?R.map(d=>`<a href="/dict/${d[0]}/"${d[0]===cur?' class="on" aria-current="page"':''}><b style="font-weight:600">${GJ.esc(d[1])}${d[0]===cur?'<small class="now">지금 보는 글</small>':''}</b><span>${d[2]}</span></a>`).join(''):'<div class="note" style="grid-column:1/-1">찾는 낱말이 없어요 · 다른 낱말로 찾아보세요</div>'; };
   $('.ixg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ ig=b.dataset.g; il=''; draw(); } });
-  $('.ixl').addEventListener('click',e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); il=il===a.dataset.l?'':a.dataset.l; draw(); } });
+  $('.ixl').addEventListener('click',e=>{ const a=e.target.closest('button'); if(a){ il=il===a.dataset.l?'':a.dataset.l; draw(); } });
   $('.ixq').addEventListener('input',e=>{ q=e.target.value.trim(); il=''; draw(); });
   draw(); };
 /* 개인 훈련 페이스 — 가지런 앱과 같은 식 (Daniels 4판 표 5.2): E = VO₂max 59~74% 속도, M = 풀코스 예측 속도, T = 88%, I = 97.5%, R = I − 15초/km.

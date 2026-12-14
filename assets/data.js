@@ -67,7 +67,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214c'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214e'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
@@ -78,7 +78,7 @@ GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gaj
 GJ.MENU={
   races:[['전체 일정','/races/'],['이번 주말','/races/?d=wk'],['접수 중','/races/?d=open'],['카톡으로 소식 받기','/races/kakao/']]
 };
-GJ.MENU.start=[['8주 과정','/start/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/']];
+GJ.MENU.start=[['8주 과정','/start/'],['내 훈련 스케줄 만들기','/start/plan/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/']];
 GJ.MENU.dict=[['사전 첫 화면','/dict/'],['용어집','/dict/terms/'],['계산법','/dict/calc/'],['훈련법','/dict/train/'],['운동법','/dict/ex/'],['용품 고르는 법','/dict/gear/']];
 GJ.MENU.course=[['코스 지도','/course/'],['코스 목록','/course/list/'],['코스 올리는 법','/course/how/']];
 GJ.MENU.guide=[['나는 어떤 경우인가요','/guide/'],['기능별 '+(GJ.GUIDE?GJ.GUIDE.length:68)+'가지','/guide/?tab=feat'],['앱 설치','/guide/install/']];
@@ -93,3 +93,8 @@ GJ.shareBind=(root,u,t,img)=>{ root.addEventListener('click',async e=>{ const b=
   else if(k==='k'){ if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){ Kakao.Share.sendScrap({requestUrl:u}); } else { location.href=GJ.KAKAO; } } }); };
 GJ.MENU.qa=[['자주 묻는 질문','/qa/'],['답한 질문','/qa/answered/'],['질문하는 법','/qa/how/']];
 GJ.MENU.review=[['제안 처리 상태','/review/'],['후기','/review/list/'],['리뷰 운영 기준','/review/rule/'],['내 제안 확인하기','/review/mine/']];
+/* 바깥 사이트 링크는 새 창(새 탭)으로 — 카톡 채널·대회 누리집·출처 등 (2026-12-14 사용자 지침). 이 사이트 안 링크는 그대로 */
+GJ.extLinks=root=>{ (root||document).querySelectorAll('a[href]').forEach(a=>{ const h=a.getAttribute('href')||''; if(!/^https?:\/\//i.test(h))return; let u; try{ u=new URL(h,location.href); }catch(e){ return; }
+  if(u.host===location.host||/(^|\.)gajirun\.net$/.test(u.host))return; if(a.target!=='_blank'){ a.target='_blank'; a.rel='noopener'; if(!a.getAttribute('aria-label')&&a.textContent.trim())a.setAttribute('aria-label',a.textContent.trim()+' (새 창)'); } }); };
+(()=>{ const run=()=>{ GJ.extLinks(); try{ new MutationObserver(m=>{ for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1){ if(n.tagName==='A')GJ.extLinks(n.parentNode); else GJ.extLinks(n); } }).observe(document.body,{childList:true,subtree:true}); }catch(e){} };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run(); })();

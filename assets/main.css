@@ -59,3 +59,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .logo img{width:30px;height:30px;border-radius:9px;display:block;flex:none}
 /* 일부 공개 — 닫힌 메뉴(나안) */
 .nav a,.logo{white-space:nowrap}.nav a.soon{color:#C2B6CE}.nav a.soon small{display:none}.mnav a.soon{color:#B3A6C0}.mnav a.soon small{font-size:10.5px;font-weight:700;background:#EDE5F5;color:#8A7898;border-radius:999px;padding:1px 6px;margin-left:4px}.sntag{font-size:10.5px;font-weight:700;background:#EDE5F5;color:#8A7898;border-radius:999px;padding:1px 6px;margin-left:4px}
+
+/* 점검 2026-12-14: 햄버거 단추 누르는 자리 44px(모양은 그대로) · 준비 중 글자 11px */.burger:before{content:"";position:absolute;inset:-14px -10px}.sntag{font-size:11px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
