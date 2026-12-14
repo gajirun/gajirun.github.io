@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>러닝 사전 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="러닝 사전 — 가지런하다"><meta property="og:description" content="달리기 낱말, 계산법, 훈련법, 운동법, 용품 고르는 법. 페이스·여유 심박 존·대회 기록 계산기도 바로 써 보세요."><meta property="og:url" content="https://gajirun.net/dict/"><meta property="og:image" content="https://gajirun.net/img/og/dict.jpg"><meta name="description" content="달리기 낱말, 계산법, 훈련법, 운동법, 용품 고르는 법. 페이스·여유 심박 존·대회 기록 계산기도 바로 써 보세요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214x">
+<link rel="stylesheet" href="/assets/sub.css?v=20261214z">
 <style>
 .gc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gc a{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}.gc i{height:54px;display:block}.gc div{padding:10px 12px}.gc b{display:block;font-size:15px}.gc span{font-size:12px;color:var(--ink3)}.gc em{font-style:normal;font-size:12px;color:var(--pur);font-weight:800}
 h2.st{font-size:18px;margin:26px 0 10px}
@@ -16,7 +16,7 @@ h2.st{font-size:18px;margin:26px 0 10px}
 <h2 class="st">가나다 색인</h2>
 <div id="ixw"></div>
 </div>
-<script src="/assets/data.js?v=20261214x"></script><script src="/assets/dict.js?v=20261214x"></script>
+<script src="/assets/data.js?v=20261214z"></script><script src="/assets/dict.js?v=20261214z"></script>
 <script>
 GJ.sub({cur:'/dict/',title:'러닝 사전',desc:'낱말 · 계산법 · 훈련법 · 운동법 · 용품 고르는 법',menu:GJ.MENU.dict,on:0,foot:'글마다 근거(출처)를 함께 달아요'});
 document.getElementById('gc').innerHTML=GJ.DICT_G.map(g=>{ const n=GJ.DICT.filter(d=>d[2]===g[0]).length; return `<a href="/dict/${g[0]==='용어'?'terms':g[0]==='계산법'?'calc':g[0]==='훈련법'?'train':g[0]==='운동법'?'ex':'gear'}/"><i style="background:${g[3]}"></i><div><b>${g[1]}</b><span>${g[2]}</span><br><em>${n}개</em></div></a>`; }).join('');

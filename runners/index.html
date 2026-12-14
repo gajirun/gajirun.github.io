@@ -1,7 +1,13 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214x">
-<link rel="stylesheet" href="/assets/rank.css?v=20261214x"><style>
+<link rel="stylesheet" href="/assets/sub.css?v=20261214z">
+<link rel="stylesheet" href="/assets/rank.css?v=20261214z"><style>
+.rgp{background:#fff;border:1px solid var(--line,#E4DAEE);border-radius:16px;padding:14px 16px 10px;margin:0 0 14px;scroll-margin-top:80px}
+.rgh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.rgh h3{margin:0;font-size:18px;color:#3E1E5E}.rgh small{font-size:12.5px;color:#8A7898}
+.rgp .rper{margin:4px 0 6px}.rgp .rkl{border:0;padding:0 2px;border-radius:0}
+.rgm{display:block;width:100%;margin:6px 0 2px;padding:10px;border:1px dashed #CDB4E6;border-radius:12px;background:#FBF8FD;color:#5B2D86;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.rgpg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px}.rgpg span{font-size:13px;color:#6E5C7C;font-weight:700}
+.rgpg button{border:1px solid #CDB4E6;background:#fff;color:#5B2D86;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.rgpg button:disabled{opacity:.35;cursor:default}.rgpg .rgc{background:#F6F0FB}
 .rxw{margin-top:18px}.rxh{font-size:18px;margin:6px 0 10px}.rxh small{font-size:13px;color:#8A7898;font-weight:600;margin-left:6px}
 .rxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.rxs div{background:#fff;border:1px solid #E4DAEE;border-radius:14px;padding:12px;text-align:center}.rxs small{display:block;font-size:12.5px;color:#6E5C7C}.rxs b{font-size:22px;color:#5B2D86}.rxs em{font-style:normal;font-size:13px;margin-left:2px}
 .rxg{background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:14px;margin-bottom:12px}.rxc{font-size:12.5px;color:#6E5C7C;margin:6px 0 0}
@@ -14,10 +20,10 @@
 @media(max-width:760px){.rxs{grid-template-columns:1fr 1fr}.rxm{grid-template-columns:1fr}.rxhero{grid-template-columns:1fr}.rxl .r{grid-template-columns:24px minmax(0,1fr) 80px 80px}.rxl .sp{display:none}}
 </style></head><body>
 <div id="page" hidden><div id="rkcr"></div><div id="rk"></div><div id="rx" class="rxw"></div></div>
-<script src="/assets/data.js?v=20261214x"></script><script src="/assets/rank.js?v=20261214x"></script>
+<script src="/assets/data.js?v=20261214z"></script><script src="/assets/rank.js?v=20261214z"></script>
 <script>
-const V=new URLSearchParams(location.search).get('v')||'B';
-GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'순위는 매주 월요일 05:00 기준 · 분야별 1·2·3위와 순위 변동 · 지난주 순위도 넘겨 볼 수 있어요',menu:[['러닝 마일리지','#'],['등급','#'],['코스','#'],['땅 넓이(영역)','#'],['꾸준함','#']],on:0});
+const V=new URLSearchParams(location.search).get('v')||'D';   /* 2026-12-14 사용자 지정: 분야별 목록 양식 · 1·2·3위 카드 없앰 · 자세히 보기 + 페이징 */
+GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'순위는 매주 월요일 05:00 기준 · 분야별 순위와 순위 변동 · 지난주 순위도 넘겨 볼 수 있어요',menu:[['러닝 마일리지','#g-mile'],['등급','#g-lv'],['코스','#g-crs'],['땅 넓이(영역)','#g-land'],['연속 달리기','#g-streak']],on:0});
 
 /* ── 랭킹 세부: 회원별 거리 비교 표 — 회원별 거리·최근 8주·다음 레벨까지 (catalog/ranking.members) ── */
 const RV='c';   /* 2026-12-14 사용자 선택 다안: 회원별 거리 비교 표 */
@@ -29,14 +35,28 @@ function rvDraw(){ const box=document.getElementById('rx'); if(!box||!GJ.RK)retu
     <div class="rxm">${M.map((x,i)=>`<div class="rxc2"><div class="hd"><em>${i+1}</em><b>${GJ.esc(x.n)}</b><span>${GJ.esc(x.lv)}</span></div><div class="nums"><div><small>이번 주</small><b>${x.wk}km</b></div><div><small>이번 달</small><b>${x.mo}km</b></div><div><small>전체</small><b>${x.all}km</b></div></div>${spark(x.w8,260,90)}${prog(x)}<div class="ft2">꾸준함 ${x.streak}주 연속${x.land?` · 땅 ${x.land}km²`:''}</div></div>`).join('')}</div>`;
   if(RV==='b'){ const x=M[0]; box.innerHTML=`<h3 class="rxh">이번 달 마일리지 1위 <small>${GJ.esc(x.n)} · ${GJ.esc(x.lv)}</small></h3><div class="rxhero"><div><div class="big">${x.mo}<em>km</em></div><small>이번 달 거리 · 전체 ${x.all}km · 꾸준함 ${x.streak}주 연속</small>${prog(x)}</div><div>${spark(x.w8,520,160)}<p class="rxc">최근 8주 거리</p></div></div>${sum}
     <div class="rxl">${M.map((y,i)=>`<div class="r"><em>${i+1}</em><b>${GJ.esc(y.n)}<small>${GJ.esc(y.lv)}</small></b><div class="sp">${spark(y.w8,200,60)}</div><span class="v">${y.mo}km<small>이번 달</small></span><span class="v">${y.all}km<small>전체</small></span></div>`).join('')}</div>`; }
-  if(RV==='c') box.innerHTML=`<h3 class="rxh">회원별 거리 한눈에 <small>소개에 동의한 회원 ${M.length}명</small></h3>${sum}<div class="rxt"><table><tr><th>#</th><th>러너</th><th>레벨</th><th>이번 주</th><th>이번 달</th><th>올해</th><th>전체</th><th style="width:170px">최근 8주</th><th>다음 레벨까지</th><th>꾸준함</th></tr>${M.map((x,i)=>`<tr><td>${i+1}</td><td><b>${GJ.esc(x.n)}</b></td><td>${GJ.esc(x.lv)}</td><td>${x.wk}km</td><td>${x.mo}km</td><td>${x.yr}km</td><td><b>${x.all}km</b></td><td>${spark(x.w8,170,48)}</td><td>${x.next?`${GJ.esc(x.next.n)} ${x.next.left}km`:'—'}</td><td>${x.streak}주</td></tr>`).join('')}</table></div>`;
+  if(RV==='c') box.innerHTML=`<h3 class="rxh">회원별 거리 한눈에 <small>소개에 동의한 회원 ${M.length}명</small></h3>${sum}<div class="rxt"><table><tr><th>#</th><th>러너</th><th>레벨</th><th>이번 주</th><th>이번 달</th><th>올해</th><th>전체</th><th style="width:170px">최근 8주</th><th>다음 레벨까지</th><th>연속 달리기</th></tr>${M.map((x,i)=>`<tr><td>${i+1}</td><td><b>${GJ.esc(x.n)}</b></td><td>${GJ.esc(x.lv)}</td><td>${x.wk}km</td><td>${x.mo}km</td><td>${x.yr}km</td><td><b>${x.all}km</b></td><td>${spark(x.w8,170,48)}</td><td>${x.next?`${GJ.esc(x.next.n)} ${x.next.left}km`:'—'}</td><td>${x.runs!=null?x.runs+'회':'—'}</td></tr>`).join('')}</table></div>`;
 }
 let cur=0;
-function draw(){ const c=CAT[cur], el=document.getElementById('rk');
+var draw=function(){ const c=CAT[cur], el=document.getElementById('rk');
   if(V==='A'){ el.innerHTML=rkHead()+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+pod(c)+ups(c)+list(c,3); }
   if(V==='B'){ el.innerHTML=rkHead()+`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}<span>기간 단추는 러닝 마일리지에 적용</span></div><div class="cg4">${CAT.map((x,i)=>`<div class="cc${i===cur?' on':''}" data-i="${i}"><h4>${x[1]}<small>전체 보기</small></h4>${top3(x)}<div style="font-size:11.5px;color:#1E7A43;font-weight:800;margin:6px 0 2px">상승 1·2·3위</div>${ups(x,1)}</div>`).join('')}</div><h3 style="font-size:16px;margin:6px 0 8px">${c[1]} 전체</h3>`+list(c,0); }
   if(V==='C'){ el.innerHTML=rkHead()+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+`<div class="hero1"><div class="h1c"><em>${c[3]?PER[per][1]+' ':''}${c[1]} 1위</em><div class="mdl">1</div><b>${nm(c,0)}</b><div class="v">${fv(c,0)}</div><small>${GJ.esc(lvO(c,0))} · 지난주보다 ${mvH(mvO(c,0))}</small><div class="r23"><div>2위 ${nm(c,1)}<br><b style="font-size:14px">${fv(c,1)}</b></div><div>3위 ${nm(c,2)}<br><b style="font-size:14px">${fv(c,2)}</b></div></div></div><div>${ups(c)}${list(c,3).replace('class="rkl"','class="rkl" style="max-height:260px;overflow:auto"')}</div></div>`; }
-}
-document.getElementById('rk').addEventListener('click',e=>{ const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
-document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; GJ.rankLoad().then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(draw); draw(); rvDraw(); });
+};
+/* 분야별 목록: 처음엔 5명, '자세히 보기'를 누르면 10명씩 페이지로 넘겨 봄 */
+const TOP=5, PG=10, OP={};
+const rowsH=(c,a,b)=>{ const L=rkL(c); return L.slice(a,b).map((e,j)=>{ const i=a+j; return `<div class="rkr"><em>${i+1}</em><b>${nm(c,i)}<small>${GJ.esc(lvO(c,i))}</small></b><span class="v">${fv(c,i)}</span>${mvH(mvO(c,i))}</div>`; }).join(''); };
+function grp(c,k){ const L=rkL(c), n=L.length, o=OP[c[0]];
+  const tabs=c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:perBar(c);
+  let body, foot='';
+  if(!n) body=rkNone;
+  else if(o==null){ body=`<div class="rkl">${rowsH(c,0,TOP)}</div>`; if(n>TOP) foot=`<button type="button" class="rgm" data-more="${c[0]}">자세히 보기 · 전체 ${n.toLocaleString('ko-KR')}${c[0]==='crs'?'곳':'명'}</button>`; }
+  else { const pages=Math.ceil(n/PG), pg=Math.min(o,pages-1); body=`<div class="rkl">${rowsH(c,pg*PG,pg*PG+PG)}</div>`;
+    foot=`<div class="rgpg"><button type="button" data-gp="${c[0]}:${pg-1}" ${pg<=0?'disabled':''}>‹ 이전</button><span>${pg+1} / ${pages}쪽 · ${pg*PG+1}~${Math.min(n,pg*PG+PG)}위</span><button type="button" data-gp="${c[0]}:${pg+1}" ${pg>=pages-1?'disabled':''}>다음 ›</button><button type="button" class="rgc" data-less="${c[0]}">접기</button></div>`; }
+  return `<section class="rgp" id="g-${c[0]}"><div class="rgh"><h3>${c[1]}</h3><small>${n?`${n.toLocaleString('ko-KR')}${c[0]==='crs'?'곳':'명'}`:''}</small></div>${tabs}${body}${foot}</section>`; }
+function drawD(){ document.getElementById('rk').innerHTML=rkHead()+CAT.map(grp).join(''); }
+if(V==='D'){ const d0=draw; draw=()=>drawD(); }
+document.getElementById('rk').addEventListener('click',e=>{ const m=e.target.closest('[data-more]'); if(m){ OP[m.dataset.more]=0; draw(); return; } const l=e.target.closest('[data-less]'); if(l){ delete OP[l.dataset.less]; draw(); document.getElementById('g-'+l.dataset.less)?.scrollIntoView({block:'start'}); return; } const g=e.target.closest('[data-gp]'); if(g&&!g.disabled){ const [k,v]=g.dataset.gp.split(':'); OP[k]=+v; draw(); return; }
+  const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
+document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; GJ.rankLoad().then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(()=>draw()); draw(); rvDraw(); });
 </script></body></html>
