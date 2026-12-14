@@ -50,7 +50,7 @@ const rkHead=()=>GJ.RK?rkPager()+`<div class="rkhd"><span>소개에 동의한 �
 const rkNone='<div class="rkempty">아직 이 분야에 순위가 없어요 · 소개에 동의한 회원의 기록이 쌓이면 보여요</div>';
 function ups(c,compact){ const L=rkL(c).map((e,i)=>({i,m:e.mv||['eq',0]})).filter(x=>x.m[0]==='up').sort((a,b)=>b.m[1]-a.m[1]).slice(0,3);
   if(!L.length)return compact?'<div class="m" style="color:#8A7898">아직 없어요</div>':'';
-  if(compact)return L.map(x=>`<div class="m"><i style="background:#E2F3E7;color:#1E7A43">▲</i>${nm(c,x.i)}<span style="color:#1E7A43">▲${x.m[1]}</span></div>`).join('');
+  if(compact)return L.map(x=>`<div class="m"><i style="background:#E2F3E7;color:#1E7A43">▲</i>${nm(c,x.i)}<span style="color:#1E7A43">▲${x.m[1]} 상승</span></div>`).join('');
   return `<div class="upb"><h4>상승 1·2·3위 — 바로 전 주보다 가장 많이 오른 사람</h4>${L.map((x,k)=>`<div class="ur"><i>${k+1}</i><b style="font-weight:700">${nm(c,x.i)}</b><small>지금 ${x.i+1}위</small><span>▲${x.m[1]} 상승</span></div>`).join('')}</div>`; }
 function pod(c){ const n=rkL(c).length; if(!n)return rkNone; return `<div class="pod">${[1,0,2].filter(i=>i<n).map(i=>`<div class="pd p${i+1}"><div class="md">${i+1}</div><b>${nm(c,i)}</b><small>${GJ.esc(lvO(c,i))}</small><div class="v">${fv(c,i)}</div>${mvH(mvO(c,i))}</div>`).join('')}</div>`; }
 function list(c,from){ const L=rkL(c); if(!L.length)return rkNone; return `<div class="rkl">${L.slice(from).map((e,j)=>{ const i=j+from; return `<div class="rkr"><em>${i+1}</em><b>${nm(c,i)}<small>${GJ.esc(lvO(c,i))}</small></b><span class="v">${fv(c,i)}</span>${mvH(mvO(c,i))}</div>`; }).join('')}</div>`; }
