@@ -1,7 +1,8 @@
 /* 가지런 랭킹 — 실제 자료 (2026-12-14 사용자: '가짜를 가져오지 말고 실제 데이터'· 방식: 관리자가 모아 올림)
    자료: Firestore catalog/ranking — 관리자 페이지를 열 때 '소개(runnerShow)'에 동의한 회원만 모아 씀.
    모양(분야 카드·기간 단추·전체 목록)은 고른 B안 그대로, 숫자만 실제 값. 자료가 없으면 빈 칸 안내(가짜 숫자 없음) */
-const CAT=[['mile','러닝 마일리지','km',1],['lv','등급','',0],['crs','코스','',1],['land','땅 넓이','km²',1],['streak','꾸준함','주 연속',0]];
+/* 2026-12-14 코스·땅 넓이는 기간별로 자르면 비어 보여서(그 주에 새로 올린 코스·새로 넓힌 땅만 셈) 기준 시각까지 쌓인 값으로 순위를 매김 — '있을텐데요' */
+const CAT=[['mile','러닝 마일리지','km',1],['lv','등급','',0],['crs','코스','',0],['land','땅 넓이','km²',0],['streak','꾸준함','주 연속',0]];
 const PER=[['wk','이번 주'],['mo','이번 달'],['yr','올해'],['all','전체']]; let per=0;
 GJ.RK=null;
 /* 2026-12-14 사용자 지정: '순위는 매주 월요일 5시 기준' · 지난주를 볼 수 있는 페이징 · 순위 변동(상승 +3, 하락 1)
@@ -27,16 +28,16 @@ const rkPager=()=>{ const W=rkW(); if(!W)return ''; const b=rkB(), s=rkDt(b,-7),
   return `<div class="rkpg"><button type="button" data-wk="${wk+1}" ${wk>=W.length-1?'disabled':''}>‹ 지난주</button><div class="rkpgm"><b>${rkBasisTxt()}</b><small>${wk===0?'가장 최근 순위 · ':`${wk}주 전 순위 · `}${rkMD(s)}(월)~${rkMD(e)}(일) 기록 반영</small></div><button type="button" data-wk="${wk-1}" ${wk<=0?'disabled':''}>다음 주 ›</button></div>`; };
 /* 집계 기준 — 잘 보이는 곳 */
 const rkCrit=()=>`<div class="rkcr"><h3>순위는 매주 월요일 05:00 기준으로 작성됩니다.</h3><p>월요일 05:00(한국 시각)까지 쌓인 기록으로 순위를 정하고, 한 주 동안 그대로 둡니다. 순위 변동은 바로 전 주 월요일 05:00 순위와 비교한 결과예요.</p><ul>
-<li><b>러닝 마일리지</b> 가지런 앱이 GPS로 기록한 달리기 거리의 합. 직접 입력·가져온 기록은 빼고, 사람이 뛸 수 없을 만큼 빠른 구간도 뺍니다.</li>
+<li><b>러닝 마일리지</b> 가지런 앱이 GPS로 기록한 달리기 거리의 합(주간·월·연·전체 중 골라 보기). 직접 입력·가져온 기록은 빼고, 사람이 뛸 수 없을 만큼 빠른 구간도 뺍니다.</li>
 <li><b>등급</b> 지금까지 달린 전체 거리로 정한 등급 순서.</li>
-<li><b>코스</b> 회원이 올린 코스가 받은 좋아요 수.</li>
-<li><b>땅 넓이</b> 달려서 넓힌 땅의 넓이(km²).</li>
+<li><b>코스</b> 기준 시각까지 회원이 올린 코스가 받은 좋아요 수(전체).</li>
+<li><b>땅 넓이</b> 기준 시각까지 달려서 넓힌 땅 전체의 넓이(km²).</li>
 <li><b>꾸준함</b> 기준 주까지 한 주도 빠지지 않고 달린 주의 수.</li>
 <li><b>대상</b> 앱에서 '러너 소개'에 동의한 회원만 보입니다.</li></ul>
 <div class="rkmvk"><span class="mv up">▲3 상승</span> 지난주보다 3계단 오름 <span class="mv dn">▼1 하락</span> 1계단 내림 <span class="mv nw">새로 진입</span> 지난주엔 순위에 없음 <span class="mv eq">변동 없음</span></div></div>`;
 const rkL=c=>{ const D=rkCats()[c[0]]; if(!D)return []; const a=c[3]?D[PER[per][0]]:(D.all||D); return Array.isArray(a)?a:[]; };
 const rkE=(c,i)=>rkL(c)[i]||null;
-const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${c[0]==='lv'?'지금 등급 기준':'지금까지 이어 온 주 기준'}</span></div>`;
+const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${({lv:'기준 시각의 등급',crs:'기준 시각까지 받은 좋아요 전체',land:'기준 시각까지 넓힌 땅 전체',streak:'기준 주까지 이어 온 주'})[c[0]]}</span></div>`;
 const mvH=m=>!m?'<span class="mv eq">변동 없음</span>':m[0]==='up'?`<span class="mv up">▲${m[1]} 상승</span>`:m[0]==='dn'?`<span class="mv dn">▼${m[1]} 하락</span>`:m[0]==='nw'?'<span class="mv nw">새로 진입</span>':'<span class="mv eq">변동 없음</span>';
 const mvO=(c,i)=>{ const e=rkE(c,i); return e&&e.mv||['eq',0]; };
 const lvO=(c,i)=>{ const e=rkE(c,i); return e&&e.lv||''; };
