@@ -1,13 +1,20 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214z">
-<link rel="stylesheet" href="/assets/rank.css?v=20261214z"><style>
+<link rel="stylesheet" href="/assets/sub.css?v=20261215a">
+<link rel="stylesheet" href="/assets/rank.css?v=20261215a"><style>
 .rgp{background:#fff;border:1px solid var(--line,#E4DAEE);border-radius:16px;padding:14px 16px 10px;margin:0 0 14px;scroll-margin-top:80px}
 .rgh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.rgh h3{margin:0;font-size:18px;color:#3E1E5E}.rgh small{font-size:12.5px;color:#8A7898}
 .rgp .rper{margin:4px 0 6px}.rgp .rkl{border:0;padding:0 2px;border-radius:0}
 .rgm{display:block;width:100%;margin:6px 0 2px;padding:10px;border:1px dashed #CDB4E6;border-radius:12px;background:#FBF8FD;color:#5B2D86;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
 .rgpg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px}.rgpg span{font-size:13px;color:#6E5C7C;font-weight:700}
 .rgpg button{border:1px solid #CDB4E6;background:#fff;color:#5B2D86;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.rgpg button:disabled{opacity:.35;cursor:default}.rgpg .rgc{background:#F6F0FB}
+.rgp .rkr.rkr5{grid-template-columns:34px minmax(110px,200px) minmax(0,1fr) auto 84px}
+.mid{min-width:0}.mspk{display:flex;align-items:flex-end;gap:4px;height:30px;max-width:220px}.mspk span{flex:1;max-width:22px;background:#8E6BB0;border-radius:3px 3px 0 0;min-height:2px}.mspk span.l{background:#F5C400}
+.mcap{display:block;font-size:11px;color:#8A7898;margin-top:2px}.mtx{font-size:12.5px;color:#4B3A5A}.mtx b{color:#3E1E5E}
+.mlv{height:8px;background:#EFE8F5;border-radius:999px;overflow:hidden;margin-bottom:4px;max-width:320px}.mlv i{display:block;height:100%;background:linear-gradient(90deg,#5B2D86,#9B6BC8)}
+.mch{display:inline-block;background:#F1EAF8;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#4B3A5A;margin:0 4px 2px 0}
+.mfl{display:flex;flex-wrap:wrap;gap:2px;max-width:320px;margin-bottom:3px}.mfl i{width:9px;height:6px;background:#5FA463;border-radius:1px;display:block}
+@media(max-width:760px){.rgp .rkr.rkr5{grid-template-columns:28px minmax(0,1fr) auto 70px;row-gap:6px}.rgp .rkr.rkr5 .mid{grid-column:2/5;grid-row:2}}
 .rxw{margin-top:18px}.rxh{font-size:18px;margin:6px 0 10px}.rxh small{font-size:13px;color:#8A7898;font-weight:600;margin-left:6px}
 .rxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.rxs div{background:#fff;border:1px solid #E4DAEE;border-radius:14px;padding:12px;text-align:center}.rxs small{display:block;font-size:12.5px;color:#6E5C7C}.rxs b{font-size:22px;color:#5B2D86}.rxs em{font-style:normal;font-size:13px;margin-left:2px}
 .rxg{background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:14px;margin-bottom:12px}.rxc{font-size:12.5px;color:#6E5C7C;margin:6px 0 0}
@@ -20,7 +27,7 @@
 @media(max-width:760px){.rxs{grid-template-columns:1fr 1fr}.rxm{grid-template-columns:1fr}.rxhero{grid-template-columns:1fr}.rxl .r{grid-template-columns:24px minmax(0,1fr) 80px 80px}.rxl .sp{display:none}}
 </style></head><body>
 <div id="page" hidden><div id="rkcr"></div><div id="rk"></div><div id="rx" class="rxw"></div></div>
-<script src="/assets/data.js?v=20261214z"></script><script src="/assets/rank.js?v=20261214z"></script>
+<script src="/assets/data.js?v=20261215a"></script><script src="/assets/rank.js?v=20261215a"></script>
 <script>
 const V=new URLSearchParams(location.search).get('v')||'D';   /* 2026-12-14 사용자 지정: 분야별 목록 양식 · 1·2·3위 카드 없앰 · 자세히 보기 + 페이징 */
 GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'순위는 매주 월요일 05:00 기준 · 분야별 순위와 순위 변동 · 지난주 순위도 넘겨 볼 수 있어요',menu:[['러닝 마일리지','#g-mile'],['등급','#g-lv'],['코스','#g-crs'],['땅 넓이(영역)','#g-land'],['연속 달리기','#g-streak']],on:0});
@@ -45,7 +52,20 @@ var draw=function(){ const c=CAT[cur], el=document.getElementById('rk');
 };
 /* 분야별 목록: 처음엔 5명, '자세히 보기'를 누르면 10명씩 페이지로 넘겨 봄 */
 const TOP=5, PG=10, OP={};
-const rowsH=(c,a,b)=>{ const L=rkL(c); return L.slice(a,b).map((e,j)=>{ const i=a+j; return `<div class="rkr"><em>${i+1}</em><b>${nm(c,i)}<small>${GJ.esc(lvO(c,i))}</small></b><span class="v">${fv(c,i)}</span>${mvH(mvO(c,i))}</div>`; }).join(''); };
+/* 2026-12-14 사용자 선택 나안: 목록 가운데 칸 = 분야별 자세한 정보 (모두 실제 자료)
+   마일리지 최근 8주 막대 · 등급 다음 등급까지 · 코스 거리·모양 · 땅 축구장 몇 개 · 연속 달리기 1회 평균 */
+let CRS=[]; const FIELD=7140;   /* 축구장 105m×68m = 7,140m² (FIFA 권장 규격) */
+const f1=x=>(Math.round(x*10)/10).toLocaleString('ko-KR');
+const wkOf=(cat,p,n)=>{ const W=(GJ.RK&&GJ.RK.weeks)||[]; return W.slice(wk,wk+8).map(w=>{ const L=(w.cats&&w.cats[cat]&&w.cats[cat][p])||[]; const e=L.find(x=>x.n===n); return e?+e.v||0:0; }).reverse(); };
+const allKm=n=>{ const L=(rkCats().mile||{}).all||[]; const e=L.find(x=>x.n===n); return e?+e.v||0:0; };
+function midH(c,e){ if(!e)return ''; const n=e.n;
+  if(c[0]==='mile'){ const a=wkOf('mile','wk',n), mx=Math.max(1,...a); return `<div class="mspk" title="최근 ${a.length}주 거리">${a.map((v,j)=>`<span class="${j===a.length-1?'l':''}" style="height:${Math.max(2,v/mx*30).toFixed(0)}px" title="${f1(v)}km"></span>`).join('')}</div><small class="mcap">최근 ${a.length}주 · 노랑=이 주</small>`; }
+  if(c[0]==='lv'){ const km=allKm(n), m=wk===0&&(GJ.RK.members||[]).find(x=>x.n===n); if(m&&m.next){ const need=m.all+m.next.left, pc=Math.max(3,Math.min(100,m.all/need*100)); return `<div class="mlv"><i style="width:${pc.toFixed(0)}%"></i></div><small class="mtx">다음 등급 <b>${GJ.esc(m.next.n)}</b>까지 <b>${f1(m.next.left)}km</b> 남음</small>`; } return `<small class="mtx">그때까지 전체 <b>${f1(km)}km</b></small>`; }
+  if(c[0]==='crs'){ const x=CRS.find(k=>k.name===n&&(k.likes||0)>0)||CRS.find(k=>k.name===n); if(!x)return ''; return `<span class="mch">${f1(+x.km||0)}km</span><span class="mch">${x.kind==='loop'?'한 바퀴':'한 줄 길'}</span>`; }
+  if(c[0]==='land'){ const fl=(+e.v||0)*1e6/FIELD, k=Math.max(1,Math.min(50,Math.round(fl))); return `<div class="mfl">${'<i></i>'.repeat(k)}</div><small class="mtx">축구장 약 <b>${f1(fl)}개</b> 크기</small>`; }
+  if(c[0]==='streak'){ const km=allKm(n), r=+e.v||0; return r?`<small class="mtx">1회 평균 <b>${f1(km/r)}km</b> · 전체 ${f1(km)}km</small>`:''; }
+  return ''; }
+const rowsH=(c,a,b)=>{ const L=rkL(c); return L.slice(a,b).map((e,j)=>{ const i=a+j; return `<div class="rkr rkr5"><em>${i+1}</em><b>${nm(c,i)}<small>${GJ.esc(lvO(c,i))}</small></b><div class="mid">${midH(c,e)}</div><span class="v">${fv(c,i)}</span>${mvH(mvO(c,i))}</div>`; }).join(''); };
 function grp(c,k){ const L=rkL(c), n=L.length, o=OP[c[0]];
   const tabs=c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:perBar(c);
   let body, foot='';
@@ -58,5 +78,5 @@ function drawD(){ document.getElementById('rk').innerHTML=rkHead()+CAT.map(grp).
 if(V==='D'){ const d0=draw; draw=()=>drawD(); }
 document.getElementById('rk').addEventListener('click',e=>{ const m=e.target.closest('[data-more]'); if(m){ OP[m.dataset.more]=0; draw(); return; } const l=e.target.closest('[data-less]'); if(l){ delete OP[l.dataset.less]; draw(); document.getElementById('g-'+l.dataset.less)?.scrollIntoView({block:'start'}); return; } const g=e.target.closest('[data-gp]'); if(g&&!g.disabled){ const [k,v]=g.dataset.gp.split(':'); OP[k]=+v; draw(); return; }
   const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
-document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; GJ.rankLoad().then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(()=>draw()); draw(); rvDraw(); });
+document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; Promise.all([GJ.rankLoad(),GJ.courses().then(x=>{ CRS=x||[]; }).catch(()=>{})]).then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(()=>draw()); draw(); rvDraw(); });
 </script></body></html>
