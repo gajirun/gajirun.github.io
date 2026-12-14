@@ -1,6 +1,10 @@
 /* 내 훈련 스케줄 만들기 — 나안(왼쪽 단계 목록 + 오른쪽 질문, 2026-12-14 사용자 선택)
    질문은 가지런 앱의 처음 설정(obSave)과 목표 정하기(gGoal)를 그대로 옮기고, 일정은 앱의 makePlan(plan-engine.js)으로 짠다 */
 (()=>{
+/* 2026-12-14 버그: 시간 계산 도우미(GJ.tsec·clock·mmss)가 사전용 dict.js에만 있어 이 페이지에서 'GJ.tsec is not a function'으로 멈춤 → 없으면 여기서 정의 */
+if(!GJ.tsec)GJ.tsec=t=>{ const m=String(t).trim().split(':').map(Number); if(m.some(isNaN))return NaN; return m.length===3?m[0]*3600+m[1]*60+m[2]:m.length===2?m[0]*60+m[1]:m[0]*60; };
+if(!GJ.clock)GJ.clock=s=>{ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); };
+if(!GJ.mmss)GJ.mmss=s=>{ s=Math.round(s); return Math.floor(s/60)+"'"+String(s%60).padStart(2,'0')+'"'; };
 const $=id=>document.getElementById(id), esc=s=>GJ.esc(String(s==null?'':s));
 const OPT={
   freq:[['0~1번',0.5],['2~3번',2.5],['4~5번',4.5],['6번+',6.5]],
@@ -29,7 +33,7 @@ const needDist=()=>['race','finish','pace'].includes(A.kind);
 const clk=s=>GJ.clock(s), mmss=s=>GJ.mmss(s);
 const STEPS=[
  {t:'무엇을 할까요?',sub:()=>{ const g=GOALS.find(x=>x[0]===A.kind); return g?g[1]:'목표 종류'; },
-  body:()=>`<div class="pgo">${GOALS.map(g=>`<button type="button" class="${A.kind===g[0]?'on':''}" data-set="kind" data-v="${g[0]}"><i>${g[3]}</i><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div><p class="pnote">편한 달리기 능력(같은 심박에 더 빠르게)과 직접 세운 계획은 가지런 앱에서 만들 수 있어요</p>`,
+  body:()=>`<div class="pgo">${GOALS.map(g=>`<button type="button" class="${A.kind===g[0]?'on':''}" data-set="kind" data-v='${JSON.stringify(g[0])}'><i>${g[3]}</i><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div><p class="pnote">편한 달리기 능력(같은 심박에 더 빠르게)과 직접 세운 계획은 가지런 앱에서 만들 수 있어요</p>`,
   ok:()=>A.kind?true:'목표를 하나 골라 주세요'},
  {t:'얼마나, 언제까지?',sub:()=>A.kind==='start'?(A.stCan!=null?`연속 ${lab('stCan',A.stCan)}`:'지금 몸 상태'):needDist()?[A.m?lab('m',A.m):'',A.date?A.date.replace(/-/g,'.'):'',A.kind==='race'&&A.sec?clk(A.sec)+' 안':A.kind==='pace'&&A.pk?'1km '+mmss(A.pk):''].filter(Boolean).join(' · ')||'거리 · 날짜 · 목표':A.date?A.date.replace(/-/g,'.')+'까지':'기간(선택)',
   body:()=>{ if(A.kind==='start') return `<div class="plab">지금 쉬지 않고 몇 분 달릴 수 있나요?</div>${grid('stCan',3)}<div class="plab">달리는 이유</div>${grid('stWhy',3)}<div class="plab">가슴 통증·어지럼·실신, 심장·혈압 진단이 있나요?</div>${grid('stSym',2)}${A.stSym===2?'<p class="pwarn">있다면 시작 전에 꼭 의사와 상담해 주세요(ACSM 2015)</p>':''}`;
