@@ -53,7 +53,7 @@ GJ.mount=(cur)=>{ document.body.insertAdjacentHTML('afterbegin',GJ.head(cur)); c
   b.addEventListener('click',()=>{ m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); }); };
 /* 코스 목록 — 앱 crsLoad와 같은 규칙(숨김 on===false 빼기, 좌표 2개 미만·거리 없음 빼기) */
 GJ.ptsDec=s=>String(s||'').split(';').map(x=>{ const [a,b]=x.split(','); return {lat:+a,lon:+b}; }).filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&p.lat);
-GJ.courses=async()=>(await GJ.col('courses')).filter(o=>o.on!==false).map(o=>({id:o._id,name:String(o.name||'이름 없는 코스'),kind:o.kind==='path'?'path':'loop',km:+o.km,pts:GJ.ptsDec(o.pts),users:String(o.users||''),likes:Math.max(0,+o.likes||0),runs:Math.max(0,+o.runs||0),tags:o.tags})).filter(c=>c.pts.length>=2&&c.km>0);
+GJ.courses=async()=>(await GJ.col('courses')).filter(o=>o.on!==false).map(o=>({id:o._id,name:String(o.name||'이름 없는 코스'),kind:o.kind==='path'?'path':'loop',km:+o.km,pts:GJ.ptsDec(o.pts),users:String(o.users||''),likes:Math.max(0,+o.likes||0),runs:Math.max(0,+o.runs||0),tags:o.tags,at:o.at||null})).filter(c=>c.pts.length>=2&&c.km>0);
 
 /* ══ 서브 페이지 공통 틀: 머리 · 띠 배너 · 왼쪽 메뉴 · 본문(#page) · 풋터 ══ */
 GJ.BNR='<svg viewBox="0 0 360 130" aria-hidden="true"><path d="M0 100 Q90 70 180 92 T360 84 V130 H0Z" fill="#ffffff22"/><line x1="0" y1="112" x2="360" y2="112" stroke="#F2C94C" stroke-dasharray="10 8" stroke-width="3"/>'+[90,200,300].map(x=>`<g fill="#fff"><circle cx="${x}" cy="62" r="7"/><path d="M${x-4} 70 l-10 20 M${x+2} 70 l8 22 M${x-1} 70 l0 14 l-12 6 M${x-1} 76 l12 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('')+'</svg>';
@@ -79,7 +79,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214l'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214m'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
