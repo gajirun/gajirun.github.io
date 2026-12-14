@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공지사항 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="공지사항 — 가지런하다"><meta property="og:description" content="가지런 일반 공지, 새 기능 소식, 이벤트를 알려 드려요."><meta property="og:url" content="https://gajirun.net/notice/"><meta property="og:image" content="https://gajirun.net/img/og/notice.jpg"><meta name="description" content="가지런 일반 공지, 새 기능 소식, 이벤트를 알려 드려요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214j"><style>
+<link rel="stylesheet" href="/assets/sub.css?v=20261214k"><style>
 .ncat{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}.c-gen{background:#EDE5F5;color:#5B2D86}.c-feat{background:#E2F3E7;color:#1E7A43}.c-evt{background:#FFF1D6;color:#9A6200}
 .ex{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F2C94C;color:#3A2A00;margin-left:6px}
 .ftab{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ftab button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}.ftab button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
@@ -16,8 +16,8 @@
 @media(max-width:720px){.dB{grid-template-columns:1fr}.art{padding:18px 16px}.art h1{font-size:22px}.rel3{grid-template-columns:1fr 1fr}.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
 @media(max-width:720px){.gA{grid-template-columns:1fr 1fr}.lB a{grid-template-columns:28px 104px 1fr;gap:10px}.lB img{width:104px}.lB p{display:none}.cC .hero{grid-template-columns:1fr}.cC .g2{grid-template-columns:1fr}.cC .g2 img{width:88px}}
 </style></head><body>
-<div id="page" hidden><div id="nb"></div></div>
-<script src="/assets/data.js?v=20261214j"></script><script src="/assets/notice.js?v=20261214j"></script>
+<div id="page" hidden><div id="nb"></div><!--VIS--><div class="bx"><div class="vside"><div><h2>공지 한눈에 보기</h2><p>관리자 페이지에서 등록한 글만 보여요. 오른쪽 그래프는 지금 올라와 있는 공지 수예요.</p><div class="vex"><b class="vt">예시 · 종류</b><ol><li><b>일반공지</b>: 운영·일정 안내</li><li><b>기능추가</b>: 앱·사이트에 새로 생긴 기능</li><li><b>이벤트</b>: 참여하면 선물을 드리는 행사</li></ol></div></div><div id="ntn"><figure class="vfig"><figcaption>실제 자료를 불러오는 중…</figcaption></figure></div></div></div><div class="bx"><h2>근거</h2><ul class="vref"><li>공지는 관리자 페이지 › 홈페이지 › 공지에서 등록한 글(Firestore site_notices)</li></ul></div><!--/VIS--></div>
+<script src="/assets/data.js?v=20261214k"></script><script src="/assets/vis.js?v=20261214k"></script><script src="/assets/notice.js?v=20261214k"></script>
 <script>
 const V=new URLSearchParams(location.search).get('v')||'B';
 GJ.sub({cur:'/notice/',title:'공지사항',desc:'일반 공지 · 기능 추가 · 이벤트 소식',menu:[['전체','/notice/'],['일반공지','/notice/?c=gen'],['기능추가','/notice/?c=feat'],['이벤트','/notice/?c=evt']],on:({gen:1,feat:2,evt:3})[new URLSearchParams(location.search).get('c')]||0});
@@ -57,4 +57,6 @@ function detail(){ const i=Math.max(0,N.findIndex(n=>EX?String(N.indexOf(n))===I
   document.getElementById('nb').innerHTML=h; }
 async function boot(){ if(!EX){ try{ N=await GJ.notices(); }catch(e){ document.getElementById('nb').innerHTML='<div class="note">공지를 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요</div>'; return; } N.forEach(n=>{ n.t=n.title; n.s=n.sum; }); } if(ID!==null&&N.length){ detail(); } else draw(); GJ.imgFill(); new MutationObserver(()=>GJ.imgFill()).observe(document.getElementById('nb'),{childList:true,subtree:true}); }
 boot();
+/*VIS*/(async()=>{ const $=i=>document.getElementById(i); let L=[]; try{ L=await GJ.col('site_notices'); }catch(e){} const c={gen:0,feat:0,evt:0}; L.forEach(n=>{ if(n.c in c)c[n.c]++; else if(n.cat in c)c[n.cat]++; });
+  $('ntn').innerHTML=GJ.vfig(GJ.vbars([['일반',c.gen,c.gen+'개','',GJ.VC.P],['기능',c.feat,c.feat+'개','',GJ.VC.P],['이벤트',c.evt,c.evt+'개','',GJ.VC.P]],'종류별 공지 수'),'그래프 · 종류별 공지 수 (지금 '+L.length+'개)'); })();/*VISEND*/
 </script></body></html>

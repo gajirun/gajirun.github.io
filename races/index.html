@@ -1,9 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>대회 일정 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="대회 일정 — 가지런하다"><meta property="og:description" content="전국 마라톤·러닝 대회 일정. 접수·거리·연도·지역으로 고르고, 대회 홈페이지로 바로 가서 신청하세요. 매일 자동 갱신."><meta property="og:url" content="https://gajirun.net/races/"><meta property="og:image" content="https://gajirun.net/img/og/races.jpg">
 <meta name="description" content="전국 마라톤·러닝 대회 일정. 접수·거리·연도·지역으로 고르고, 대회 홈페이지로 바로 가서 신청하세요. 매일 자동 갱신.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214j"></head><body>
-<div id="page" hidden><a id="srcA" hidden></a><div id="main"><div class="note">대회 목록을 불러오는 중…</div></div></div>
-<script src="/assets/data.js?v=20261214j"></script>
+<link rel="stylesheet" href="/assets/sub.css?v=20261214k"></head><body>
+<div id="page" hidden><a id="srcA" hidden></a><div id="main"><div class="note">대회 목록을 불러오는 중…</div></div><!--VIS--><div class="bx"><div class="vside"><div><h2>지금 대회 한눈에 보기</h2><p>아래 숫자와 그래프는 지금 대회 목록에서 바로 센 값이에요. 대회 목록은 매일 자동으로 새로 받아 와요.</p><p id="rqsum" class="vout"></p></div><div id="rqm"><figure class="vfig"><figcaption>실제 자료를 불러오는 중…</figcaption></figure></div></div><div id="rqd"><figure class="vfig"><figcaption>실제 자료를 불러오는 중…</figcaption></figure></div><div class="vex"><b class="vt">예시 · 대회 찾는 순서</b><ol><li>이번 주말에 뛸 대회를 찾아요</li><li>목록 위 <b>이번 주말</b>을 누르거나, 거리에서 <b>10km</b>를 골라요</li><li>접수는 대회 홈페이지에서 해요 — 대회 이름을 누르면 상세가 열려요</li></ol></div><div class="vex vtryb"><b class="vt">직접 해 보기</b><label class="vin" for="rqx"><span>뛰고 싶은 거리</span><select id="rqx"><option value="풀">풀코스</option><option value="하프">하프</option><option value="10km" selected>10km</option><option value="5km">5km</option></select></label><div class="vout" id="rqo" aria-live="polite"></div></div></div><div class="bx"><h2>근거</h2><ul class="vref"><li>대회 정보: 마라톤온라인 대회 일정 (매일 자동으로 받아 옴) — 접수·요금·일정은 각 대회 홈페이지가 기준</li><li>취소·연기 대회는 가지런 앱과 같은 규칙으로 뺌</li></ul></div><!--/VIS--></div>
+<script src="/assets/data.js?v=20261214k"></script><script src="/assets/vis.js?v=20261214k"></script>
 <script>
 const DQ=new URLSearchParams(location.search).get('d')||''; GJ.sub({cur:'/races/',title:'대회 일정',desc:'여러 곳에서 모아 같은 대회는 하나로 · 매일 자동 갱신 <span id="upd"></span>',menu:GJ.MENU.races,on:DQ==='wk'?1:DQ==='open'?2:0,foot:'대회 정보 출처: <a id="srcF" href="http://www.marathon.pe.kr/schedule_index.html">마라톤온라인</a>'});
 void [160,420,700,980].map(x=>`<g fill="#fff"><circle cx="${x}" cy="62" r="7"/><path d="M${x-4} 70 l-10 20 M${x+2} 70 l8 22 M${x-1} 70 l0 14 l-12 6 M${x-1} 76 l12 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('');
@@ -78,4 +78,13 @@ function openR(id){ const r=R.all.find(x=>x.id===id); if(!r)return; if(!okBut(r)
 (async()=>{ try{ R=await GJ.loadRaces(); const up=R.updated?new Date(R.updated):null; document.getElementById('upd').textContent=up?'· '+(up.getMonth()+1)+'.'+up.getDate()+' 갱신':''; if(R.sourceUrl)document.getElementById('srcF').href=R.sourceUrl;
    if(QS.get('a'))areaQ(QS.get('a'));   /* 메인에서 넘어오면 메인과 같은 조건(접수 상태 전체) — 같은 숫자 */
   const h=location.hash.match(/^#r(.+)$/); if(h)openR(decodeURIComponent(h[1])); else draw(); }catch(e){ document.getElementById('main').innerHTML='<div class="note" style="margin-top:20px">대회 목록을 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요</div>'; } })();
+/*VIS*/(async()=>{ try{ const R=await GJ.loadRaces(), L=R.all, T=GJ.today(), $=i=>document.getElementById(i);
+  const mk={}; L.forEach(r=>{ const k=r.date.slice(0,7); mk[k]=(mk[k]||0)+1; }); const ks=Object.keys(mk).sort().slice(0,6);
+  $('rqm').innerHTML=GJ.vfig(GJ.vbars(ks.map(k=>[(+k.slice(5))+'월',mk[k],mk[k]+'개','',GJ.VC.P]),'달마다 대회 수'),'그래프 · 앞으로 6달 동안 달마다 대회 수','출처: '+GJ.esc(R.source||'마라톤온라인')+(R.updated?' · '+GJ.esc(String(R.updated).slice(0,16).replace('T',' '))+' 받음':''));
+  const dc={풀:0,하프:0,'10km':0,'5km':0}; L.forEach(r=>GJ.dist(r).forEach(x=>{ if(x in dc)dc[x]++; }));
+  $('rqd').innerHTML=GJ.vfig(GJ.hbars([['풀코스',dc['풀'],dc['풀']+'개'],['하프',dc['하프'],dc['하프']+'개'],['10km',dc['10km'],dc['10km']+'개'],['5km',dc['5km'],dc['5km']+'개']],'거리별 대회 수'),'그래프 · 거리별 대회 수 (한 대회에 여러 거리가 있으면 각각 셈)');
+  const op=L.filter(r=>GJ.st(r,T)==='open').length; $('rqsum').innerHTML='앞으로 열릴 대회 <b>'+L.length+'개</b> · 지금 접수 중 <b>'+op+'개</b>';
+  const f=()=>{ const x=$('rqx').value, M=L.filter(r=>GJ.dist(r).includes(x)), n=M[0]; $('rqo').innerHTML=M.length?('<b>'+M.length+'개</b> 대회 · 가장 가까운 대회: <b>'+GJ.esc(n.name)+'</b> ('+n.date+(n.area?' · '+GJ.esc(n.area):'')+')'):'지금은 이 거리 대회가 없어요'; };
+  $('rqx').addEventListener('change',f); f();
+ }catch(e){ document.getElementById('rqm').innerHTML='<figure class="vfig"><figcaption>대회 목록을 불러오지 못했어요</figcaption></figure>'; } })();/*VISEND*/
 </script></body></html>
