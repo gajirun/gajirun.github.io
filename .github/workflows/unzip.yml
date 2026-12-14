@@ -1,4 +1,5 @@
 # 사이트 묶음(site_*.zip)이 올라오면 풀어서 저장소에 넣고 지운다 — 열쇠·비밀값 없이 저장소 기본 권한만 씀
+# 2026-12-14 묶음 안 _delete.txt(한 줄에 경로 하나)가 있으면 그 파일을 저장소에서 지운다 — .github·CNAME·.nojekyll·..·절대 경로는 건너뜀
 name: unzip-site
 on:
   push:
@@ -17,6 +18,14 @@ jobs:
           ls site_*.zip
           for z in site_*.zip; do unzip -o -q "$z"; done
           git rm -q site_*.zip
+          if [ -f _delete.txt ]; then
+            while IFS= read -r f || [ -n "$f" ]; do
+              f="${f%$'\r'}"; [ -z "$f" ] && continue
+              case "$f" in /*|*..*|.github*|CNAME|.nojekyll|_delete.txt) echo "건너뜀: $f"; continue;; esac
+              if [ -e "$f" ]; then git rm -q -r -- "$f" && echo "지움: $f"; else echo "없음: $f"; fi
+            done < _delete.txt
+            rm -f _delete.txt
+          fi
           touch .nojekyll
           git config user.name "gajirun-bot"
           git config user.email "actions@users.noreply.github.com"
