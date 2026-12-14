@@ -162,3 +162,4 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 /* 2026-12-15 바닥글 링크가 낱말 중간에서 안 끊기게 */.ft a,.ft span,.ftA a,.ftA span{white-space:nowrap}
 /* 2026-12-15 한글 낱말 중간에서 줄이 끊기지 않게(야/구장 같은 끊김 막기) */body{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:720px){.pnl.pop>.back[data-close]{float:none!important;display:block;margin:0 0 8px auto}}
+/* 2026-12-15 태블릿(721~1080px)에서 위 메뉴가 화면 밖으로 넘치던 것: 메뉴 버튼(☰)으로 바꾸는 폭을 720→1080px */@media(max-width:1080px){.nav{display:none}.burger{display:block}}

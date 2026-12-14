@@ -59,7 +59,7 @@ GJ.courses=async()=>(await GJ.col('courses')).filter(o=>o.on!==false).map(o=>({i
 
 /* ══ 서브 페이지 공통 틀: 머리 · 띠 배너 · 왼쪽 메뉴 · 본문(#page) · 풋터 ══ */
 GJ.BNR='<svg viewBox="0 0 360 130" aria-hidden="true"><path d="M0 100 Q90 70 180 92 T360 84 V130 H0Z" fill="#ffffff22"/><line x1="0" y1="112" x2="360" y2="112" stroke="#F2C94C" stroke-dasharray="10 8" stroke-width="3"/>'+[90,200,300].map(x=>`<g fill="#fff"><circle cx="${x}" cy="62" r="7"/><path d="M${x-4} 70 l-10 20 M${x+2} 70 l8 22 M${x-1} 70 l0 14 l-12 6 M${x-1} 76 l12 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('')+'</svg>';
-GJ.foot=(extra)=>`<div class="ftA"><div class="w"><b>가지런하다</b> · ${GJ.navHTML('',' · ')}<br>${extra?extra+' · ':''}<a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영합니다</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>`;
+GJ.foot=(extra)=>`<div class="ftA"><div class="w"><b>가지런하다</b> · ${GJ.navHTML('',' · ')}<br>${extra?extra+' · ':''}<a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영해요</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>`;
 GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
   const menu=(o.menu||[]).map(([n,u],i)=>`<a href="${u}"${i===o.on?' class="on" aria-current="page"':''}>${n}</a>`).join('');
   const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.title}</h1><p>${o.desc||''}</p></div>${GJ.BNR}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
