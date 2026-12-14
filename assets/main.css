@@ -152,3 +152,8 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 @media(max-width:720px){.arig{height:393px}.afilm .arig{width:200px;height:340px}}
 .ascr img.tall{height:auto;bottom:auto;object-fit:initial;will-change:transform}
 .ascr img.i2{opacity:0;transition:opacity 1s ease}.ascr img.i2.on{opacity:1}
+.ascr video.iv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1E1729;opacity:0;transition:opacity .5s ease}.ascr video.iv.on{opacity:1}
+@keyframes rpulse{0%,100%{filter:none}50%{filter:brightness(1.22)}}.ascr img.pulse{animation:rpulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ascr img.pulse{animation:none}}
+.ahl{display:none!important}
+@media(min-width:721px){.afilm .abub{right:auto;left:4%;top:auto;bottom:15%;max-width:360px}}
