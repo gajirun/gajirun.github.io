@@ -1,32 +1,56 @@
-/* 2026-12-14 사용자 선택: '베타 안내 보기' = 가안(배너 안 휴대폰에서 자동 재생) + 누르면 나안(팝업으로 크게 한 번 재생)
-   그림 = 앱 출시용 스토어 화면 5장 → 마지막 크리스탈 가지(3D 회전). 5초 넘게 저절로 움직이므로 멈춤 단추(WCAG 2.2 · 2.2.2)
-   움직임 줄이기를 켠 사람(prefers-reduced-motion)에게는 첫 장만 멈춰 보여 줌 */
+/* 2026-12-14 메인 앱 배너 + '베타 안내 보기' = 사용자 선택 나안(카메라가 휴대폰으로 다가가기) — 동영상 광고처럼
+   장면마다: 밀려 들어옴(슬라이드+페이드) → 기능 부분으로 다가감(줌 인)·노란 테두리 → 체크 3개 하나씩 → 멀어짐(줌 아웃) → 밀려 나감
+   + 실시간 코칭 장면(사용자 지정): 달리는 중 심박이 높아지면 "심박이 너무 높아요. 속도를 줄이세요."
+   끝: 크리스탈 가지 + 공식 카피(GJ.BRAND) · 배너는 반복(멈춤 단추 · 화면 밖이면 쉼), 누르면 화면 가득 한 번 · 움직임 줄이기 설정이면 멈춘 그림 */
 (function(){
-const S=[['/img/beta/1_home.jpg','오늘 할 훈련이 한눈에'],['/img/beta/2_plan.jpg','대회 날까지 주마다 짜 주는 플랜'],['/img/beta/5_run.jpg','달리는 동안 색과 소리로 페이스 안내'],['/img/beta/7_zone.jpg','끝나면 구간·심박을 바로 분석'],['/img/beta/8_level.jpg','실력이 오르면 훈련 기준도 다시']];
-const D=2500, END=5000, RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const B=GJ.BRAND||{name:'가지런하다',slogan:'내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램',sub:'무료 · 풀코스까지 맞춤 계획 · 근거 표시',beta:'지금은 출시 전 베타 테스트 중'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-function show(sc,{loop,big}){ const kk=GJ.KAKAO||'#';
-  sc.innerHTML=S.map((s,i)=>`<img class="bsl${i?'':' on'}" src="${s[0]}" alt="${esc(s[1])}" ${i?'loading="lazy"':''}>`).join('')+`<div class="bdots">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="bcap">${esc(S[0][1])}</div>
-  <div class="bcry"><video src="/img/beta/crystal.mp4" muted playsinline loop preload="none"></video><b>${esc(GJ.BRAND.name)}</b><small class="bslg">${esc(GJ.BRAND.slogan)}</small><small>${esc(GJ.BRAND.sub)} · ${esc(GJ.BRAND.beta)}</small>${big?`<a class="bkk" href="${kk}">● 카톡으로 소식 받기</a>${!GJ.OPEN?'<a class="bin" href="/guide/install/">베타 설치 안내 ›</a>':''}`:''}</div>`;
-  const im=sc.querySelectorAll('.bsl'), cap=sc.querySelector('.bcap'), dots=sc.querySelectorAll('.bdots b'), cry=sc.querySelector('.bcry'), v=cry.querySelector('video');
-  let i=0, paused=false, t=null; const stop=()=>{ clearTimeout(t); t=null; };
-  const step=()=>{ if(paused)return; dots.forEach((d,k)=>{ d.style.transition='none'; d.style.width=k<i?'100%':'0'; });
-    if(i<S.length){ im.forEach((x,k)=>x.classList.toggle('on',k===i)); cap.textContent=S[i][1]; cap.style.opacity=1; cry.classList.remove('on'); const d=dots[i]; requestAnimationFrame(()=>requestAnimationFrame(()=>{ d.style.transition=`width ${D}ms linear`; d.style.width='100%'; })); i++; t=setTimeout(step,D); }
-    else { cap.style.opacity=0; cry.classList.add('on'); try{ v.preload='auto'; v.currentTime=0; const p=v.play(); p&&p.catch(()=>{}); }catch(e){} if(loop)t=setTimeout(()=>{ i=0; step(); },END); } };
-  if(RM){ return {pause(){},end(){ i=S.length; step(); },stop}; }
-  step(); return { pause(p){ if(p===paused)return; paused=p; if(p){ stop(); try{v.pause()}catch(e){} } else { stop(); step(); } },   /* 같은 상태로 다시 부르면 무시 — 타이머가 두 겹으로 돌아 빨라지던 문제 */ end(){ stop(); i=S.length; paused=false; step(); }, stop }; }
-GJ.betaBanner=function(box){ if(!box||box.dataset.b)return; box.dataset.b=1;
-  const ph=box.querySelector('.bnph'); ph.innerHTML='<div class="bphone"><div class="bsc"></div></div>'+(RM?'':'<button type="button" class="bctl" aria-label="멈춤">❚❚ 멈춤</button>');
-  const ss=show(ph.querySelector('.bsc'),{loop:true}); let p=false; const ctl=ph.querySelector('.bctl');
-  if(ctl)ctl.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); p=!p; ss.pause(p); ctl.textContent=p?'▶ 재생':'❚❚ 멈춤'; ctl.setAttribute('aria-label',p?'재생':'멈춤'); });
-  /* 화면 밖이면 쉬기 */
-  if('IntersectionObserver' in window&&!RM){ new IntersectionObserver(es=>es.forEach(en=>{ if(!p)ss.pause(!en.isIntersecting); })).observe(ph); }
-  box.addEventListener('click',e=>{ if(e.target.closest('.bctl'))return; e.preventDefault(); open(ss,()=>{ if(!p)ss.pause(false); }); });
+/* [그림, 꼬리표, 장면 제목, 다가갈 곳 x%·y%, 배율, 강조 상자 %, 체크 3개(그 화면에 실제로 있는 기능만), 코칭 장면] */
+const S=[
+ ['/img/beta/1_home.jpg','HOME','오늘 할 훈련이 한눈에',50,56,1.45,{x:4,y:44,w:92,h:20},['오늘 훈련 · 이지런 7km','다음 훈련까지 한 화면에','프리런 — 계획 없이 바로 기록']],
+ ['/img/beta/2_plan.jpg','PLAN','대회 날까지 주마다 짜 주는 플랜',50,60,1.4,{x:4,y:42,w:92,h:33},['주별 목록 · 전체 한눈에','훈련마다 속도·심박 존','기초 → 강화 → 실전 → 줄이기']],
+ ['/img/beta/5_run.jpg','RUN','달리는 동안 바로 알려 줘요',50,32,1.45,{x:6,y:16,w:88,h:36},['남은 거리 · 지금 구간','페이스 · 시간 · 심박 · 케이던스','이번 구간 목표 속도까지']],
+ ['/img/beta/5_run.jpg','LIVE COACHING','실시간 코칭',62,66,1.7,{x:52,y:59,w:22,h:14},['심박·속도를 달리는 내내 확인','벗어나면 바로 음성으로','색으로 한눈에 — 빨강이면 줄이기'],1],
+ ['/img/beta/7_zone.jpg','ANALYSIS','끝나면 바로 분석',50,43,1.4,{x:4,y:22,w:92,h:42},['심박 존 5단계 비율','구간별 속도 · 심박','훈련 부하 · 회복 시간']],
+ ['/img/beta/8_level.jpg','LEVEL UP','실력이 오르면 기준도 다시',50,47,1.45,{x:4,y:38,w:92,h:18},['TT로 실력 점수(VDOT)','훈련 속도 다시 계산','예상 풀코스 기록']]];
+const COACH='심박이 너무 높아요. 속도를 줄이세요.';
+const spk='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const rigH=()=>`<div class="arig pre"><div class="aph"><div class="ascr"><img alt=""><div class="ahl"></div><div class="awarn"><b>심박 179</b><span>한계 · 속도를 줄이세요</span></div></div></div></div>`;
+const cryH=film=>`<div class="acry"><video src="/img/beta/crystal.mp4" muted playsinline loop preload="none"></video><b>${esc(B.name)}</b><small>${esc(B.slogan)}</small><span>${esc(B.sub)} · 곧 출시</span>${film?`<a class="akk" href="${GJ.KAKAO||'#'}">● 카톡으로 출시 알림 받기</a>${!GJ.OPEN?'<a class="ain" href="/guide/install/">베타 설치 안내 ›</a>':''}`:''}</div>`;
+function play(app,film,{loop,onEnd}){ const T=[], at=(ms,f)=>T.push(setTimeout(f,ms)), clr=()=>{ T.forEach(clearTimeout); T.length=0; };
+  const rig=app.querySelector('.arig'), img=rig.querySelector('img'), hl=rig.querySelector('.ahl'), warn=rig.querySelector('.awarn'), pts=app.querySelector('.apts'), tag=app.querySelector('.atag'), sct=app.querySelector('.asct'), cry=app.querySelector('.acry'), v=cry.querySelector('video'), bars=[...app.querySelectorAll('.aprog b')], bub=app.querySelector('.abub');
+  const D=film?6600:5800; let i=0, stopped=false;
+  const scene=()=>{ if(stopped)return;
+    if(i>=S.length){ pts.innerHTML=''; tag&&tag.classList.remove('on'); sct&&sct.classList.remove('on'); cry.classList.add('on'); try{ v.preload='auto'; v.currentTime=0; const p=v.play(); p&&p.catch(()=>{}); }catch(e){} bars.forEach(b=>{ b.style.transition='none'; b.style.width='100%'; }); at(film?7000:5200,()=>{ if(loop){ cry.classList.remove('on'); i=0; at(900,scene); } else onEnd&&onEnd(); }); return; }
+    const s=S[i]; cry.classList.remove('on');
+    bars.forEach((b,k)=>{ b.style.transition='none'; b.style.width=k<i?'100%':'0'; }); const bb=bars[i]; if(bb)requestAnimationFrame(()=>requestAnimationFrame(()=>{ bb.style.transition=`width ${D}ms linear`; bb.style.width='100%'; }));
+    img.src=s[0]; rig.style.transition='none'; rig.className='arig pre'; rig.style.transform=''; rig.style.transformOrigin=`${s[3]}% ${s[4]}%`; void rig.offsetWidth; rig.style.transition='';
+    hl.classList.remove('on'); warn.classList.remove('on'); bub&&bub.classList.remove('on'); Object.assign(hl.style,{left:s[6].x+'%',top:s[6].y+'%',width:s[6].w+'%',height:s[6].h+'%'});
+    pts.innerHTML=s[7].map(t=>`<div class="apt"><i>✓</i>${esc(t)}</div>`).join(''); const P=[...pts.children];
+    if(tag){ tag.classList.remove('on'); tag.textContent=s[1]; }
+    if(sct){ sct.classList.remove('on'); sct.querySelector('small').textContent=s[1]; sct.querySelector('h3').textContent=s[2]; }
+    at(60,()=>{ rig.className='arig'; tag&&tag.classList.add('on'); sct&&sct.classList.add('on'); });   // 밀려 들어옴
+    at(900,()=>{ const dy=(50-s[4])*rig.offsetHeight/100*0.9; const sc=Math.min(s[5],film?s[5]:1.3,innerWidth<720?1.12:9); rig.style.transform=`translateX(-50%) translateY(${dy*(sc-1)/(s[5]-1)}px) scale(${sc})`;   /* 배너·폰에서는 덜 다가감(단추·글을 가리지 않게) */ });   // 다가감
+    at(1700,()=>{ hl.classList.add('on'); if(s[8]){ warn.classList.add('on'); bub&&bub.classList.add('on'); } });   // 강조 · 코칭
+    P.forEach((p,k)=>at((s[8]?2600:1900)+k*480,()=>p.classList.add('on')));
+    at(D-2100,()=>{ hl.classList.remove('on'); warn.classList.remove('on'); bub&&bub.classList.remove('on'); rig.style.transform=''; });   // 멀어짐
+    at(D-800,()=>{ rig.className='arig post'; P.forEach(p=>p.classList.remove('on')); tag&&tag.classList.remove('on'); sct&&sct.classList.remove('on'); });   // 밀려 나감
+    i++; at(D,scene); };
+  scene(); return { stop(){ stopped=true; clr(); try{v.pause()}catch(e){} }, start(){ if(!stopped)return; stopped=false; scene(); }, end(){ clr(); i=S.length; stopped=false; scene(); } }; }
+const bubH=()=>`<div class="abub"><i>${spk}</i><span>${esc(COACH)}</span></div>`;
+GJ.betaBanner=function(box){ if(!box||box.dataset.b)return; box.dataset.b=1; box.classList.add('ad');
+  const ph=box.querySelector('.bnph'); if(RM){ return; }
+  ph.outerHTML=`<div class="astage"><div class="aglow"></div>${rigH()}</div>${bubH()}<div class="atag"></div><div class="apts"></div>${cryH(false)}<button type="button" class="actl" aria-label="멈춤">❚❚ 멈춤</button>`;
+  let ss=play(box,false,{loop:true}), p=false; const ctl=box.querySelector('.actl');
+  ctl.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); p=!p; if(p)ss.stop(); else ss.start(); ctl.textContent=p?'▶ 재생':'❚❚ 멈춤'; ctl.setAttribute('aria-label',p?'재생':'멈춤'); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(p)return; if(en.isIntersecting)ss.start(); else ss.stop(); })).observe(box); }
+  box.addEventListener('click',e=>{ if(e.target.closest('.actl'))return; e.preventDefault(); ss.stop(); film(()=>{ if(!p)ss.start(); }); });
   box.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); box.click(); } }); };
-function open(bg,after){ bg.pause(true); const ov=document.createElement('div'); ov.className='bov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','가지런 앱 베타 안내');
-  ov.innerHTML='<div class="bbox"><button type="button" class="bx" aria-label="닫기">✕</button><div class="bsc"></div><button type="button" class="bskip">건너뛰기 ›</button></div>';
-  document.body.appendChild(ov); document.body.style.overflow='hidden'; const ss=show(ov.querySelector('.bsc'),{loop:false,big:true});
-  const close=()=>{ ss.stop(); ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',k); after&&after(); };
+function film(after){ const ov=document.createElement('div'); ov.className='aov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','가지런 앱 소개 영상');
+  ov.innerHTML=`<div class="afilm"><div class="aprog">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="at"><div class="abr"><img src="/img/brand/gaji-icon-192.png" alt="" width="40" height="40"><span>가지런<em>하다</em></span></div><div class="asct"><small></small><h3></h3></div><div class="apts"></div></div><div class="astage"><div class="aglow"></div>${rigH()}</div>${bubH()}${cryH(true)}<button type="button" class="ax" aria-label="닫기">✕</button><button type="button" class="askip">건너뛰기 ›</button></div>`;
+  document.body.appendChild(ov); document.body.style.overflow='hidden'; const f=play(ov.querySelector('.afilm'),true,{loop:false});
+  const close=()=>{ f.stop(); ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',k); after&&after(); };
   const k=e=>{ if(e.key==='Escape')close(); }; document.addEventListener('keydown',k);
-  ov.querySelector('.bx').onclick=close; ov.querySelector('.bskip').onclick=()=>ss.end(); ov.addEventListener('click',e=>{ if(e.target===ov)close(); }); ov.querySelector('.bx').focus(); }
+  ov.querySelector('.ax').onclick=close; ov.querySelector('.askip').onclick=()=>f.end(); ov.addEventListener('click',e=>{ if(e.target===ov)close(); }); ov.querySelector('.ax').focus(); }
 })();
