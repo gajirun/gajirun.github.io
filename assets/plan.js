@@ -89,27 +89,30 @@ function toStore(){ const y=new Date().getFullYear(), birth=`${A.by}-07-01`, bd=
   else goal={kind:A.kind,m:needDist()?A.m:10000,sec:A.kind==='pace'?(A.pk?Math.round(A.pk*(A.m/1000)):null):A.kind==='race'?A.sec:null,perKm:A.kind==='pace'?A.pk:null,date:A.date||null};
   return {survey,prof,goal}; }
 function loadEngine(){ return new Promise((ok,no)=>{ if(GJ.planRun)return ok(); const s=document.createElement('script'); s.src='/assets/plan-engine.js?v='+(GJ.AV||'1'); s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
-const TC={recovery:'#3A86C8',easy:'#22A06B',long:'#128A7A',marathon:'#6E4BC1',mp:'#6E4BC1',threshold:'#F08A24',tempo:'#F08A24',interval:'#E0473C',reps:'#B5306B',repetition:'#B5306B',tt:'#5B2D86',race:'#24132F',rw:'#22A06B',walkrun:'#22A06B',check:'#3A86C8'};
-const TN={recovery:'회복',easy:'이지런',long:'LSD',threshold:'템포',interval:'인터벌',reps:'레페티션',tt:'TT',rw:'걷기+달리기',check:'상태 체크'};
+const TC={recovery:'#3A86C8',easy:'#22A06B',long:'#128A7A',marathon:'#6E4BC1',mp:'#6E4BC1',threshold:'#F08A24',tempo:'#F08A24',interval:'#E0473C',reps:'#B5306B',repetition:'#B5306B',tt:'#5B2D86',race:'#24132F',rw:'#22A06B',walkrun:'#22A06B',runwalk:'#22A06B',check:'#3A86C8'};
+const TN={recovery:'회복',easy:'이지런',long:'LSD',threshold:'템포',interval:'인터벌',reps:'레페티션',tt:'TT',rw:'걷기+달리기',runwalk:'걷기+달리기',check:'상태 체크'};
 let R=null;
 async function build(){ const out=$('pres'); out.hidden=false; out.innerHTML='<div class="pload">앱과 같은 방식으로 스케줄을 짜는 중이에요…</div>'; out.scrollIntoView({behavior:'smooth'});
   try{ await loadEngine(); const st=toStore(); R=GJ.planRun(st); R.st=st; result(); }
   catch(e){ out.innerHTML='<div class="pwarn">스케줄을 만들지 못했어요 · 답을 다시 확인해 주세요 ('+esc(e.message||e)+')</div>'; } }
-function weekMon(ds){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.toISOString().slice(0,10); }
-function addD(ds,n){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+/* 2026-12-14 버그: 날짜를 toISOString(세계 표준시)으로 바꿔 한국 시각에서 하루씩 앞당겨짐 → 요일 칸이 하루 밀리고 일요일 훈련이 표에서 빠짐. 이 기기 시각 그대로 씀 */
+const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function weekMon(ds){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return ymdL(d); }
+function addD(ds,n){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return ymdL(d); }
 function phase(mon){ const g=R.goal; if(!g||!g.m||!g.date)return ''; const tw=g.m>=42000?3:2, wtr=Math.round((Date.parse(weekMon(g.date)+'T00:00:00')-Date.parse(mon+'T00:00:00'))/6048e5); return wtr<0?'':wtr<tw?'줄이기':wtr<tw+5?'실전':wtr<tw+10?'강화':'기초'; }
 function rows(){ const L=R.all.filter(x=>x.type!=='off'), W={}; L.forEach(x=>{ const m=weekMon(x.d); (W[m]=W[m]||[]).push(x); });
   const g=R.goal; if(g&&g.date&&g.m){ const m=weekMon(g.date); (W[m]=W[m]||[]).push({d:g.date,t:`대회 ${({5000:'5km',10000:'10km',21097:'하프',42195:'풀코스'})[g.m]||(g.m/1000+'km')}${g.sec?' · 목표 '+clk(g.sec):''}`,type:'race',dist:g.m/1000,_race:1}); }
-  return Object.keys(W).sort().map((m,i)=>({mon:m,no:i+1,list:W[m],km:Math.round(W[m].filter(x=>!x._race).reduce((a,x)=>a+(+x.dist||0),0)*10)/10,ph:phase(m)})); }
+  return Object.keys(W).sort().map((m,i)=>({mon:m,no:i+1,list:W[m],km:Math.round(W[m].filter(x=>!x._race).reduce((a,x)=>a+(+x.dist||0),0)*10)/10,min:Math.round(W[m].reduce((a,x)=>a+(x.rw&&x.rw.totSec?x.rw.totSec/60:0),0)),ph:phase(m)})); }
 function result(){ const W=rows(), g=R.goal, P=R.E.PACE||{}, fz=R.fz, out=$('pres');
   const nm=(GOALS.find(x=>x[0]===g.kind)||[])[1]||'', dist=g.m?({5000:'5km',10000:'10km',21097:'하프',42195:'풀코스'})[g.m]:'';
-  const mx=Math.max(...W.map(w=>w.km),1), tot=Math.round(W.reduce((a,w)=>a+w.km,0));
+  /* 2026-12-14 버그: 걷기+달리기는 거리가 아니라 시간으로 짜서 거리 0 → '모두 0km'·빈 막대. 거리가 없으면 시간(분)으로 */
+  const byMin=W.every(w=>!w.km)&&W.some(w=>w.min), val=w=>byMin?w.min:w.km, unit=byMin?'분':'km', mx=Math.max(...W.map(val),1), tot=Math.round(W.reduce((a,w)=>a+val(w),0));
   const vt={already:'지금 실력으로 이미 닿는 목표예요',ok:'남은 기간이면 닿을 수 있는 목표예요',maybe:'조금 빠듯한 목표예요',short:'남은 기간에 닿기 어려운 목표예요 — 앱은 기간·목표를 함께 다시 정해 줘요'}[fz&&fz.verdict]||'';
   const why=(R.plan.why||[]).filter(x=>!/[⚠]/.test(x)).slice(0,6), warn=(R.plan.why||[]).filter(x=>/⚠/.test(x));
-  out.innerHTML=`<div class="prh"><div><small>${esc(nm)}${dist?' · '+dist:''}${g.date?' · '+g.date.replace(/-/g,'.'):''}</small><h2>내 훈련 스케줄</h2><p>${W.length}주 · ${R.all.filter(x=>x.type!=='off').length}번 달리기 · 모두 ${tot}km${vt?' · '+vt:''}</p></div><div class="pdl"><button type="button" data-dl="png">그림으로 받기</button><button type="button" data-dl="csv">엑셀(CSV)로 받기</button><button type="button" data-dl="print">인쇄 · PDF</button></div></div>
-  <div class="ccard"><h3>주별 거리</h3><div class="pwk">${W.map(w=>`<div title="${w.no}주차 ${w.km}km"><i style="height:${Math.max(4,w.km/mx*100).toFixed(0)}%"></i><span>${w.no}</span></div>`).join('')}</div><p class="cnote">막대 = 그 주에 달리는 거리 · ${W.some(w=>w.ph)?'기초 → 강화 → 실전 → 줄이기 순서':'3주 늘리고 1주 줄여요'}</p></div>
+  out.innerHTML=`<div class="prh"><div><small>${esc(nm)}${dist?' · '+dist:''}${g.date?' · '+g.date.replace(/-/g,'.'):''}</small><h2>내 훈련 스케줄</h2><p>${W.length}주 · ${R.all.filter(x=>x.type!=='off').length}번 달리기 · 모두 ${tot.toLocaleString('ko-KR')}${unit}${vt?' · '+vt:''}</p></div><div class="pdl"><button type="button" data-dl="png">그림으로 받기</button><button type="button" data-dl="csv">엑셀(CSV)로 받기</button><button type="button" data-dl="print">인쇄 · PDF</button></div></div>
+  <div class="ccard"><h3>${byMin?'주별 운동 시간':'주별 거리'}</h3><div class="pwk">${W.map(w=>`<div title="${w.no}주차 ${val(w)}${unit}"><i style="height:${Math.max(4,val(w)/mx*100).toFixed(0)}%"></i><span>${w.no}</span></div>`).join('')}</div><p class="cnote">막대 = 그 주에 ${byMin?'걷고 달리는 시간':'달리는 거리'} · ${W.some(w=>w.ph)?'기초 → 강화 → 실전 → 줄이기 순서':'3주 늘리고 1주 줄여요'}</p></div>
   ${warn.length?`<div class="pwarn">${warn.map(x=>esc(x.replace(/^⚠\s*/,''))).join('<br>')}</div>`:''}
-  <div class="ccard"><h3>전체 스케줄표</h3><div class="ptw"><table class="ptab"><thead><tr><th>주</th>${DOWS.map(d=>`<th>${d}</th>`).join('')}<th>거리</th></tr></thead><tbody>${W.map(w=>`<tr><th><b>${w.no}주</b><small>${w.mon.slice(5).replace('-','.')}~</small>${w.ph?`<em>${w.ph}</em>`:''}</th>${DOWS.map((d,j)=>{ const ds=addD(w.mon,j), xs=w.list.filter(x=>x.d===ds); return `<td>${xs.map(x=>`<div class="pc" style="--c:${TC[x.type]||'#5B2D86'}"><b>${esc(TN[x.type]||'')}</b>${esc(x.t)}</div>`).join('')}</td>`; }).join('')}<td class="pkm">${w.km}km</td></tr>`).join('')}</tbody></table></div><p class="cnote">칸 이름은 가지런 앱과 같아요 · 날짜는 그 주 월요일</p></div>
+  <div class="ccard"><h3>전체 스케줄표</h3><div class="ptw"><table class="ptab"><thead><tr><th>주</th>${DOWS.map(d=>`<th>${d}</th>`).join('')}<th>${byMin?'시간':'거리'}</th></tr></thead><tbody>${W.map(w=>`<tr><th><b>${w.no}주</b><small>${w.mon.slice(5).replace('-','.')}~</small>${w.ph?`<em>${w.ph}</em>`:''}</th>${DOWS.map((d,j)=>{ const ds=addD(w.mon,j), xs=w.list.filter(x=>x.d===ds); return `<td>${xs.map(x=>`<div class="pc" style="--c:${TC[x.type]||'#5B2D86'}"><b>${esc(TN[x.type]||'')}</b>${esc(x.t)}</div>`).join('')}</td>`; }).join('')}<td class="pkm">${val(w)}${unit}</td></tr>`).join('')}</tbody></table></div><p class="cnote">칸 이름은 가지런 앱과 같아요 · 날짜는 그 주 월요일</p></div>
   <div class="ccard"><h3>이 스케줄의 기준</h3><ul class="pwhy">${why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="papp"><img src="/img/brand/gaji-icon-192.png" alt="" width="56" height="56"><div><b>가지런 앱은 이 스케줄로 실시간 코칭해요</b><span>달리는 동안 속도·심박을 보고 바로 말해 주고, 달린 결과를 보고 다음 훈련을 예측해 일정을 바로 바꿔 줘요. 이 표는 오늘 답으로 짠 첫 그림이에요.</span><p class="pnote" style="color:#E9DDF6">지금은 출시 전 베타 테스트 중이에요</p><a href="/guide/install/">가지런 앱 받기 ›</a></div></div>`;
   out.querySelector('.pdl').onclick=e=>{ const b=e.target.closest('[data-dl]'); if(!b)return; const k=b.dataset.dl; if(k==='csv')dlCSV(W); else if(k==='png')dlPNG(W); else window.print(); }; }
