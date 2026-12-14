@@ -7,7 +7,7 @@ const D=2500, END=5000, RM=window.matchMedia&&matchMedia('(prefers-reduced-motio
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function show(sc,{loop,big}){ const kk=GJ.KAKAO||'#';
   sc.innerHTML=S.map((s,i)=>`<img class="bsl${i?'':' on'}" src="${s[0]}" alt="${esc(s[1])}" ${i?'loading="lazy"':''}>`).join('')+`<div class="bdots">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="bcap">${esc(S[0][1])}</div>
-  <div class="bcry"><video src="/img/beta/crystal.mp4" muted playsinline loop preload="none"></video><b>가지런</b><small>지금은 출시 전 베타 테스트 중</small>${big?`<a class="bkk" href="${kk}">● 카톡으로 소식 받기</a>${!GJ.OPEN?'<a class="bin" href="/guide/install/">베타 설치 안내 ›</a>':''}`:''}</div>`;
+  <div class="bcry"><video src="/img/beta/crystal.mp4" muted playsinline loop preload="none"></video><b>${esc(GJ.BRAND.name)}</b><small class="bslg">${esc(GJ.BRAND.slogan)}</small><small>${esc(GJ.BRAND.sub)} · ${esc(GJ.BRAND.beta)}</small>${big?`<a class="bkk" href="${kk}">● 카톡으로 소식 받기</a>${!GJ.OPEN?'<a class="bin" href="/guide/install/">베타 설치 안내 ›</a>':''}`:''}</div>`;
   const im=sc.querySelectorAll('.bsl'), cap=sc.querySelector('.bcap'), dots=sc.querySelectorAll('.bdots b'), cry=sc.querySelector('.bcry'), v=cry.querySelector('video');
   let i=0, paused=false, t=null; const stop=()=>{ clearTimeout(t); t=null; };
   const step=()=>{ if(paused)return; dots.forEach((d,k)=>{ d.style.transition='none'; d.style.width=k<i?'100%':'0'; });

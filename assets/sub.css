@@ -227,3 +227,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .smore{display:flex;flex-direction:column;gap:6px;background:linear-gradient(120deg,#4A2370,#2C1240);color:#fff;border-radius:16px;padding:16px 18px;margin-top:6px}.smore b{font-size:16px}.smore span{font-size:13px;color:#E3D6F2}.smore a{align-self:flex-start;background:#FFE14D;color:#24132F;font-weight:900;border-radius:999px;padding:9px 16px;font-size:14px;margin-top:4px}
 @media(max-width:720px){.sexp{grid-template-columns:1fr}.sday{grid-template-columns:1fr;gap:6px}.ssum{grid-template-columns:64px minmax(0,1fr)}.skm{grid-column:1/3;text-align:left}.sg{grid-template-columns:minmax(0,1fr) 62px}.sg span:nth-child(3),.sg span:nth-child(4){grid-column:1/3;padding-left:10px;font-size:12px}.sg.h{display:none}}
 @media print{.smore a{display:none}.sacc{break-inside:avoid}}
+
+.sbr{display:flex;align-items:center;gap:10px}.sbr img{border-radius:12px;background:#2A1440}.sbr span{font-size:24px;font-weight:900;letter-spacing:-.02em}.sslg{font-style:normal;font-weight:800;color:#FFE14D;font-size:14px;margin-bottom:4px}

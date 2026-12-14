@@ -32,6 +32,8 @@ GJ.weekend=()=>{ const t=GJ.today(), d=new Date(t+'T12:00:00+09:00'), add=(7-d.g
 GJ.PUBLIC=true;
 (()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/','/calc/','/runners/','/course/','/start/'];   /* 2026-12-14 사용자: 러닝 시작하기 공개 */   /* 2026-12-14 사용자: 코스 추천 공개 */   /* 2026-12-14 사용자: 랭킹 공개(메인·세부) */ GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
 /* 관리자 미리보기 (2026-12-14 사용자 요청: 비공개 페이지는 관리자가 모두 보고 고칠 수 있게) — /preview/ 에서 krudans@gmail.com 로그인한 브라우저만 */
+/* 2026-12-14 브랜드 공식 카피(앱 출시 이미지·스토어 대표 그림과 같은 말) — 사이트 어디서든 이것만 씀. 임의 문구 금지 */
+GJ.BRAND={name:'가지런하다',slogan:'내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램',sub:'무료 · 풀코스까지 맞춤 계획 · 근거 표시',beta:'지금은 출시 전 베타 테스트 중'};
 GJ.ADMIN_EMAIL='krudans@gmail.com';
 GJ.ADM=(()=>{ try{ return localStorage.getItem('gj_adm')==='1'; }catch(e){ return false; } })();
 /* 관리자 미리보기 = 모두 열린 모양(2026-12-14 사용자 선택 나안) — 준비 중 표시 없이 전체 사이트 그대로 */
@@ -79,7 +81,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261215s'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261215t'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);

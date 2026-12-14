@@ -101,3 +101,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .bnbr span{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}.bnbr em{font-style:normal;color:#D9C2F2;font-weight:700}
 .bnapp b em{font-style:normal;color:#FFE14D}
 @media(max-width:720px){.bnbr span{font-size:28px}.bnbr img{width:44px;height:44px}}
+
+.bcry .bslg{font-size:12.5px;font-weight:700;color:#FFE14D;opacity:1;margin:4px 0 2px;line-height:1.4}.bbox .bcry .bslg{font-size:15px}
