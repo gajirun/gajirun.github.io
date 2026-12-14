@@ -73,3 +73,25 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 /* 2026-12-14 나안: 안 열린 곳 한 줄 */
 .bnsoon{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #E6E1EC;border-radius:16px;padding:12px 16px;margin-top:12px;color:#4B3A5A;font-size:14px}.bnsoon b{margin-right:4px}.bnsoon span{background:#F3EEF8;border-radius:999px;padding:5px 12px;font-weight:700;color:#8A7898;font-size:13px}.bnsoon .kk2{margin-left:auto}
 @media(max-width:720px){.bnsoon .kk2{margin-left:0}}
+
+/* 2026-12-14 베타 안내: 배너 안 휴대폰 슬라이드 + 누르면 팝업 */
+.bnph{position:relative}
+.bphone{position:relative;width:46%;max-width:190px;aspect-ratio:9/16;background:#1E1530;border-radius:22px 22px 0 0;padding:6px 6px 0;box-shadow:0 10px 30px #0006;align-self:flex-end;max-height:100%}
+.bsc{position:relative;width:100%;height:100%;border-radius:16px 16px 0 0;overflow:hidden;background:#000}
+.bsl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}.bsl.on{opacity:1}
+.bdots{position:absolute;top:8px;left:0;right:0;display:flex;gap:3px;justify-content:center;z-index:2}.bdots i{width:18%;max-width:28px;height:3px;border-radius:2px;background:#ffffff55;overflow:hidden}.bdots b{display:block;height:100%;width:0;background:#fff}
+.bcap{position:absolute;left:8px;right:8px;bottom:10px;background:#000b;color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:6px 8px;text-align:center;transition:opacity .4s;z-index:2}
+.bcry{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#4A2370,#1B0E2A 72%);color:#fff;opacity:0;transition:opacity .8s;pointer-events:none;z-index:3;text-align:center;padding:10px}
+.bcry.on{opacity:1;pointer-events:auto}.bcry video{width:72%;max-width:300px;aspect-ratio:1;border-radius:50%}.bcry b{font-size:20px;letter-spacing:.06em;margin-top:2px}.bcry small{font-size:12.5px;opacity:.85;margin-top:2px}
+.bctl{position:absolute;right:10px;bottom:10px;z-index:4;background:#0008;color:#fff;border:0;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+.bctl:focus-visible,.bnapp:focus-visible{outline:3px solid #F2C94C;outline-offset:3px}
+.bov{position:fixed;inset:0;z-index:1000;background:#120A1Cdd;display:flex;align-items:center;justify-content:center;padding:56px 16px}
+.bbox{position:relative;height:min(78vh,720px);aspect-ratio:9/16;max-width:100%;background:#1E1530;border-radius:28px;padding:10px;box-shadow:0 20px 60px #000a}
+.bbox .bsc{border-radius:20px}.bbox .bcap{font-size:14px;bottom:16px;left:14px;right:14px;padding:9px 10px}.bbox .bcry b{font-size:28px}.bbox .bcry small{font-size:14px}
+.bkk{margin-top:14px;background:#FFE14D;color:#24132F;font-weight:900;border-radius:999px;padding:10px 18px;font-size:14px}.bin{margin-top:8px;color:#E9DDF6;font-size:13px;text-decoration:underline}
+.bx{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#24132F;font-weight:900;font-size:17px;cursor:pointer;z-index:6}
+.bskip{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);background:none;border:1px solid #ffffff77;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:720px){.bnph{height:230px;align-items:flex-end}.bphone{width:auto;height:96%;max-width:none}.bx{right:-6px}}
+@media (prefers-reduced-motion:reduce){.bsl,.bcry,.bcap{transition:none}}
+/* 슬라이드 그림에는 예전 배너 그림 규칙(.bnph img: 폭 46%·테두리)이 걸리지 않게 */
+.bnph .bsl{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}

@@ -64,7 +64,7 @@ function tday(n){ const d=new Date(); d.setDate(d.getDate()+(n||0)); return d.to
 function grid(k,cols){ return `<div class="popt c${cols}">${OPT[k].map(([l,v])=>`<button type="button" class="${A[k]===v?'on':''}" data-set="${k}" data-v='${JSON.stringify(v)}'>${l}</button>`).join('')}</div>`; }
 function paint(){ const box=$('pw');
   box.innerHTML=`<div class="pwiz"><div class="pstp">${STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===I?'on':''}${i<I||(i!==I&&STEPS[i].ok()===true)?' dn':''}"><em>${(i<I||(i!==I&&STEPS[i].ok()===true))?'✓':i+1}</em><span><b>${s.t}</b><small>${esc(s.sub())}</small></span></button>`).join('')}</div>
-   <div class="pq"><div class="pk">${I+1}단계 / 5</div><h2>${STEPS[I].t}</h2><div id="pbody">${STEPS[I].body()}</div><p class="perr" id="perr" hidden></p><div class="pnv"><button type="button" id="pprev"${I?'':' disabled'}>‹ 이전</button><button type="button" class="go" id="pnext">${I<4?'다음 ›':'내 스케줄 만들기'}</button></div></div></div>`; }
+   <div class="pq"><div class="pk">${I+1}단계 / 5</div><h2>${STEPS[I].t}</h2><div id="pbody">${STEPS[I].body()}</div><p class="perr" id="perr" hidden></p>${I===4?`<label class="pagree"><input type="checkbox" id="pagree"${A.agree?' checked':''}><span><b>동의합니다</b>훈련 스케줄은 공식 연구·논문·통계를 바탕으로 프로그램이 제안하는 것입니다. 훈련으로 인한 책임은 본인에게 있습니다.</span></label>`:''}<div class="pnv"><button type="button" id="pprev"${I?'':' disabled'}>‹ 이전</button><button type="button" class="go" id="pnext">${I<4?'다음 ›':'내 스케줄 만들기'}</button></div></div></div>`; }
 function read(){ const r=STEPS[I].read; if(r)r(); save(); }
 document.addEventListener('click',e=>{ const w=e.target.closest('#pw'); if(!w)return;
   const b=e.target.closest('button'); if(!b)return;
@@ -75,8 +75,11 @@ document.addEventListener('click',e=>{ const w=e.target.closest('#pw'); if(!w)re
   if(b.id==='pnext'){ read(); const v=STEPS[I].ok(); if(v!==true){ const p=$('perr'); p.textContent=v; p.hidden=false; return; }
     if(I<4){ I++; paint(); window.scrollTo({top:$('pw').offsetTop-80,behavior:'smooth'}); return; }
     for(let k=0;k<5;k++){ const v2=STEPS[k].ok(); if(v2!==true){ I=k; paint(); const p=$('perr'); p.textContent=v2; p.hidden=false; return; } }
+    /* 2026-12-14 사용자 지정: 스케줄을 만들기 전에 반드시 동의 받기 */
+    const ag=$('pagree'); if(!ag||!ag.checked){ const p=$('perr'); p.textContent='아래 안내를 읽고 동의해 주세요'; p.hidden=false; ag&&ag.focus(); return; }
     build(); }
 });
+document.addEventListener('change',e=>{ if(e.target.id==='pagree'){ A.agree=e.target.checked; save(); const p=$('perr'); if(p&&e.target.checked)p.hidden=true; } });
 /* 앱 저장 값으로 바꾸기 — 앱 obSave · gGoal과 같은 식 */
 function toStore(){ const y=new Date().getFullYear(), birth=`${A.by}-07-01`, bd=new Date(birth), now=new Date();
   let age=now.getFullYear()-bd.getFullYear(); if(now<new Date(now.getFullYear(),6,1))age--;
