@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공지사항 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="공지사항 — 가지런하다"><meta property="og:description" content="가지런 일반 공지, 새 기능 소식, 이벤트를 알려 드려요."><meta property="og:url" content="https://gajirun.net/notice/"><meta property="og:image" content="https://gajirun.net/img/og/notice.jpg"><meta name="description" content="가지런 일반 공지, 새 기능 소식, 이벤트를 알려 드려요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261216a"><style>
+<link rel="stylesheet" href="/assets/sub.css?v=20261216h"><style>
 .ncat{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}.c-gen{background:#EDE5F5;color:#5B2D86}.c-feat{background:#E2F3E7;color:#1E7A43}.c-evt{background:#FFF1D6;color:#9A6200}
 .ex{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F2C94C;color:#3A2A00;margin-left:6px}
 .ftab{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ftab button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}.ftab button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
@@ -17,7 +17,7 @@
 @media(max-width:720px){.gA{grid-template-columns:1fr 1fr}.lB a{grid-template-columns:28px 104px 1fr;gap:10px}.lB img{width:104px}.lB p{display:none}.cC .hero{grid-template-columns:1fr}.cC .g2{grid-template-columns:1fr}.cC .g2 img{width:88px}}
 </style></head><body>
 <div id="page" hidden><div id="nb"></div><!--VIS--><div class="bx"><div class="vside"><div><h2>공지 한눈에 보기</h2><p>관리자 페이지에서 등록한 글만 보여요. 오른쪽 그래프는 지금 올라와 있는 공지 수예요.</p><div class="vex"><b class="vt">예시 · 종류</b><ol><li><b>일반공지</b>: 운영·일정 안내</li><li><b>기능추가</b>: 앱·사이트에 새로 생긴 기능</li><li><b>이벤트</b>: 참여하면 선물을 드리는 행사</li></ol></div></div><div id="ntn"><figure class="vfig"><figcaption>실제 자료를 불러오는 중…</figcaption></figure></div></div></div><div class="bx"><h2>근거</h2><ul class="vref"><li>공지는 관리자 페이지 › 홈페이지 › 공지에서 등록한 글(Firestore site_notices)</li></ul></div><!--/VIS--></div>
-<script src="/assets/data.js?v=20261216a"></script><script src="/assets/vis.js?v=20261216a"></script><script src="/assets/notice.js?v=20261216a"></script>
+<script src="/assets/data.js?v=20261216h"></script><script src="/assets/vis.js?v=20261216h"></script><script src="/assets/notice.js?v=20261216h"></script>
 <script>
 const V=new URLSearchParams(location.search).get('v')||'B';
 GJ.sub({cur:'/notice/',title:'공지사항',desc:'일반 공지 · 기능 추가 · 이벤트 소식',menu:[['전체','/notice/'],['일반공지','/notice/?c=gen'],['기능추가','/notice/?c=feat'],['이벤트','/notice/?c=evt']],on:({gen:1,feat:2,evt:3})[new URLSearchParams(location.search).get('c')]||0});
@@ -28,7 +28,7 @@ const NEX=[{c:'gen',pin:1,t:'홈페이지 대회 일정과 러닝 사전을 먼�
 {c:'feat',t:'나의 가지런 일지 — 종류 8가지로 만들기',s:'전체 · 거리 위주 · 훈련 내용 · 달리기 능력 · 심박 · 케이던스 · 주간 · 월간 일지를 움직이는 이미지로 저장해요.',d:'2026.12.10',img:'/img/shot/h_mile_jr_l.jpg'},
 {c:'evt',t:'베타 테스터 후기 이벤트',s:'앱을 써 보고 의견을 보내 주신 분께 작은 선물을 드려요.',d:'2026.12.08',img:'/img/og/review.jpg'},
 {c:'feat',t:'땅따먹기 — 한 바퀴 돌면 내 땅',s:'시작한 곳으로 돌아오게 한 바퀴 달리면 그 안이 내 땅이 돼요.',d:'2026.12.05',img:'/img/shot/h_mile_land_l.jpg'},
-{c:'gen',t:'대회 목록은 매일 새벽 4시에 바뀌어요',s:'마라톤온라인 자료를 매일 받아 와요. 3일 넘게 안 바뀌면 화면에 표시해요.',d:'2026.12.02',img:'/img/shot/h_t_race_l.jpg'},
+{c:'gen',t:'대회 목록은 매일 한 번 자동으로 바뀌어요',s:'마라톤온라인 자료를 매일 받아 와요. 3일 넘게 안 바뀌면 화면에 표시해요.',d:'2026.12.02',img:'/img/shot/h_t_race_l.jpg'},
 {c:'gen',t:'러닝 사전 계산기 3개를 열었어요',s:'페이스 · 여유 심박 존 · 대회 기록 예측을 바로 계산해요.',d:'2026.11.25',img:'/img/og/dict.jpg'},{c:'feat',t:'음성 안내 — 구간마다 할 일을 말로',s:'걷기+달리기는 바뀌기 10초 전에 말해 줘요.',d:'2026.11.20',img:'/img/shot/h_confirm_l.jpg'},{c:'feat',t:'코스 추천 — 회원이 뛴 길 보기',s:'회원이 뛰고 관리자가 확인한 길을 지도와 목록으로 봐요.',d:'2026.11.28',img:'/img/shot/h_course_l.jpg'}];
 let N=EX?NEX:[];
 N.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.d.localeCompare(a.d));
@@ -44,7 +44,7 @@ function draw(tid,curI){ const L=N.filter(n=>(!cat||n.c===cat)&&(!q||((n.title||
   document.getElementById(tid||'nb').innerHTML=hd+b+(pages>1?'<div class="lpg">'+(pg>1?'<button type="button" data-pg="'+(pg-1)+'">‹</button>':'')+Array.from({length:pages},(_,i)=>'<button type="button" data-pg="'+(i+1)+'" class="'+(i+1===pg?'on':'')+'">'+(i+1)+'</button>').join('')+(pg<pages?'<button type="button" data-pg="'+(pg+1)+'">›</button>':'')+'</div>':''); if(curI!=null){ const a=document.querySelectorAll('#'+tid+' .lB a')[S.indexOf(N[curI])]; if(a){ a.style.borderColor='var(--pur)'; a.style.background='#F6F0FB'; a.insertAdjacentHTML('beforeend',''); } } }
 document.getElementById('nb').addEventListener('click',e=>{ const g=e.target.closest('[data-pg]'); if(g){ pg=+g.dataset.pg; if(ID!==null)listInto('nl',+ID); else draw(); return; } const t=e.target.closest('[data-c]'); if(t){ cat=t.dataset.c; pg=1; if(ID!==null){ listInto('nl',+ID); } else draw(); } });
 const P=new URLSearchParams(location.search), ID=P.get('id'), DV=P.get('dv')||'L';
-NEX[0].body=`<p>가지런 앱 출시를 준비하는 동안, 앱이 없어도 쓸 수 있는 두 메뉴를 먼저 열었어요.</p><h3>대회 일정</h3><p>전국 마라톤 대회를 거리 · 지역 · 날짜로 찾아요. 목록은 매일 새벽 4시에 바뀌어요.</p><figure><img src="/img/shot/h_t_race_l.jpg" alt="대회 찾기 화면"><figcaption>앱의 대회 찾기와 같은 목록이에요</figcaption></figure><h3>러닝 사전</h3><ul><li>페이스 · 여유 심박 존 · 대회 기록 예측 계산기 3개</li><li>낱말 · 계산법 · 훈련법 · 운동법 · 용품 글 22개</li></ul><p>나머지 메뉴는 앱과 함께 열어요. 오픈 소식은 카톡 채널로 알려 드려요.</p><a class="btn2" href="/races/">대회 일정 보기</a>`;
+NEX[0].body=`<p>가지런 앱 출시를 준비하는 동안, 앱이 없어도 쓸 수 있는 두 메뉴를 먼저 열었어요.</p><h3>대회 일정</h3><p>전국 마라톤 대회를 거리 · 지역 · 날짜로 찾아요. 목록은 매일 한 번 자동으로 바뀌어요.</p><figure><img src="/img/shot/h_t_race_l.jpg" alt="대회 찾기 화면"><figcaption>앱의 대회 찾기와 같은 목록이에요</figcaption></figure><h3>러닝 사전</h3><ul><li>페이스 · 여유 심박 존 · 대회 기록 예측 계산기 3개</li><li>낱말 · 계산법 · 훈련법 · 운동법 · 용품 글 22개</li></ul><p>나머지 메뉴는 앱과 함께 열어요. 오픈 소식은 카톡 채널로 알려 드려요.</p><a class="btn2" href="/races/">대회 일정 보기</a>`;
 function detail(){ const i=Math.max(0,N.findIndex(n=>EX?String(N.indexOf(n))===ID:n.id===ID)), n=N[i], prv=N[i+1], nxt=N[i-1];
   const head=`${chip(n)}${n.pin?' <span class="ncat" style="background:#FBE3E3;color:#B54848">고정</span>':''}<h1>${GJ.esc(n.title||n.t)}</h1><div class="meta">${n.d} · 운영자${EX?'<span class="ex">예시</span>':''}</div>`;
   const pn=`<div class="pn">${prv?`<a href="?id=${i+1}&dv=${DV}"><small>‹ 이전 글</small>${GJ.esc(prv.title||prv.t)}</a>`:'<span></span>'}${nxt?`<a href="?id=${i-1}&dv=${DV}"><small>다음 글 ›</small>${GJ.esc(nxt.title||nxt.t)}</a>`:'<span></span>'}</div><p style="margin-top:14px"><a href="/notice/" style="color:var(--pur);font-weight:800">‹ 목록으로</a></p>`;

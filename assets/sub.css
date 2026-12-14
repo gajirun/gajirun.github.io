@@ -229,3 +229,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 @media print{.smore a{display:none}.sacc{break-inside:avoid}}
 
 .sbr{display:flex;align-items:center;gap:10px}.sbr img{border-radius:12px;background:#2A1440}.sbr span{font-size:24px;font-weight:900;letter-spacing:-.02em}.sslg{font-style:normal;font-weight:800;color:#FFE14D;font-size:14px;margin-bottom:4px}
+/* 2026-12-14 인쇄: 브라우저가 바탕색을 빼서 요약(보라 바탕·흰 글씨)이 흐려지고 주별 막대가 사라짐 → 화면 색 그대로 찍기 */
+@media print{html,body,#pres,#pres *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.swk,.sday,.ssum{break-inside:avoid}.lay,.lay2,.lay3{display:block!important}.vside{display:none!important}}
