@@ -18,7 +18,7 @@ const S=[
  {i:'/img/beta/5_run.jpg',g:'RUN',t:'달리는 동안 바로 알려 줘요',fx:50,fy:32,z:1.45,p:['남은 거리 · 지금 구간','페이스 · 시간 · 심박 · 케이던스','이번 구간 목표 속도까지']},
  {i:'/img/beta/s4_hr.jpg',g:'LIVE COACHING',t:'심박이 넘으면 화면이 붉게',fx:50,fy:30,z:1.3,c:1,r:1,p:['심박 상한을 넘으면 붉은 화면','위험하면 깜빡이며 음성으로','화면을 안 봐도 알 수 있게']},
  {i:'/img/beta/s5_result.jpg',g:'RESULT',t:'끝나면 지도부터 분석까지',fx:50,fy:50,z:1,d:1,p:['바퀴마다 빠르기를 색으로','페이스 · 심박 그래프','심박 존 · 훈련 부하']},
- {i:'/img/beta/s6_tt.jpg',g:'LEVEL UP',t:'실력이 오르면 내 훈련 기준도 다시',fx:50,fy:47,z:1.45,p:['TT로 실력 점수(VDOT)','훈련 속도 다시 계산','예상 풀코스 기록']},
+ {i:'/img/beta/s6_tt2.jpg',g:'LEVEL UP',t:'실력이 오르면 내 훈련 기준도 다시',fx:50,fy:47,z:1.45,p:['TT로 실력 점수(VDOT)','훈련 속도 다시 계산','예상 풀코스 기록']},
  {i:'/img/beta/s7_gift.jpg',i2:'/img/beta/s8_medal.jpg',g:'GIFT',t:'레벨이 오르면 선물이 와요',fx:50,fy:47,z:1.3,p:['선물 상자를 열면 레벨 메달','받은 메달은 메달함에','누르면 축하 장면 다시 보기']}];
 const COACH='심박이 너무 높아요. 속도를 줄이세요.';
 const spk='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
