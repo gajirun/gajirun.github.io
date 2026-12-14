@@ -1,12 +1,36 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요.">
-<link rel="stylesheet" href="/assets/sub.css?v=20261214p">
-<link rel="stylesheet" href="/assets/rank.css?v=20261214p"></head><body>
-<div id="page" hidden><div id="rk"></div></div>
-<script src="/assets/data.js?v=20261214p"></script><script src="/assets/rank.js?v=20261214p"></script>
+<link rel="stylesheet" href="/assets/sub.css?v=20261214r">
+<link rel="stylesheet" href="/assets/rank.css?v=20261214r"><style>
+.rxw{margin-top:18px}.rxh{font-size:18px;margin:6px 0 10px}.rxh small{font-size:13px;color:#8A7898;font-weight:600;margin-left:6px}
+.rxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.rxs div{background:#fff;border:1px solid #E4DAEE;border-radius:14px;padding:12px;text-align:center}.rxs small{display:block;font-size:12.5px;color:#6E5C7C}.rxs b{font-size:22px;color:#5B2D86}.rxs em{font-style:normal;font-size:13px;margin-left:2px}
+.rxg{background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:14px;margin-bottom:12px}.rxc{font-size:12.5px;color:#6E5C7C;margin:6px 0 0}
+.rxm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rxc2{background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:14px}.rxc2 .hd{display:flex;gap:8px;align-items:center;margin-bottom:8px}.rxc2 .hd em{font-style:normal;width:24px;height:24px;border-radius:50%;background:#F2C94C;display:grid;place-items:center;font-weight:900;font-size:12px}.rxc2 .hd span{margin-left:auto;font-weight:800;color:#5B2D86;font-size:13px}
+.rxc2 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.rxc2 .nums small{display:block;font-size:11.5px;color:#6E5C7C}.rxc2 .nums b{font-size:15px}
+.lvp{height:8px;background:#EFE8F5;border-radius:999px;overflow:hidden;margin:8px 0 4px}.lvp i{display:block;height:100%;background:linear-gradient(90deg,#5B2D86,#9B6BC8)}.rxc2 small,.rxhero small{font-size:12.5px;color:#6E5C7C}.ft2{font-size:12.5px;color:#6E5C7C;margin-top:6px}
+.rxhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;background:#fff;border:1px solid #E4DAEE;border-radius:18px;padding:18px;margin-bottom:12px}.rxhero .big{font-size:44px;font-weight:900;color:#5B2D86}.rxhero .big em{font-size:18px;font-style:normal}
+.rxl{background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:6px 14px}.rxl .r{display:grid;grid-template-columns:24px minmax(0,1fr) 200px 80px 80px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EFE8F5}.rxl .r:last-child{border:0}.rxl em{font-style:normal;font-weight:900;color:#8A7898}.rxl b small,.rxl .v small{display:block;font-size:11.5px;color:#6E5C7C;font-weight:600}.rxl .v{text-align:right;font-weight:900;color:#5B2D86}
+.rxt{overflow-x:auto;background:#fff;border:1px solid #E4DAEE;border-radius:16px;padding:8px 12px}.rxt table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}.rxt th,.rxt td{padding:8px 6px;border-bottom:1px solid #EFE8F5;text-align:left;white-space:nowrap}.rxt th{font-size:12px;color:#6E5C7C}
+@media(max-width:760px){.rxs{grid-template-columns:1fr 1fr}.rxm{grid-template-columns:1fr}.rxhero{grid-template-columns:1fr}.rxl .r{grid-template-columns:24px minmax(0,1fr) 80px 80px}.rxl .sp{display:none}}
+</style></head><body>
+<div id="page" hidden><div id="rk"></div><div id="rx" class="rxw"></div></div>
+<script src="/assets/data.js?v=20261214r"></script><script src="/assets/rank.js?v=20261214r"></script>
 <script>
 const V=new URLSearchParams(location.search).get('v')||'B';
 GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'분야별 1·2·3위와 순위 등락 · 소개에 동의한 회원의 실제 기록',menu:[['러닝 마일리지','#'],['등급','#'],['코스','#'],['땅 넓이(영역)','#'],['꾸준함','#']],on:0});
+
+/* ── 랭킹 세부 시안 (관리자 + ?rv=a|b|c 에서만) — 회원별 거리·최근 8주·다음 레벨까지 (catalog/ranking.members) ── */
+const RV=(new URLSearchParams(location.search).get('rv')||'').toLowerCase();
+const spark=(a,w,h,col)=>{ const mx=Math.max(1,...a), bw=w/a.length; return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="최근 8주 거리">${a.map((v,i)=>`<rect x="${(i*bw+2).toFixed(1)}" y="${(h-16-(h-30)*v/mx).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${((h-30)*v/mx).toFixed(1)}" rx="3" fill="${i===a.length-1?'#F5C400':(col||'#5B2D86')}"/>${v?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${(h-20-(h-30)*v/mx).toFixed(1)}" font-size="10" font-weight="800" fill="#5E4A6E" text-anchor="middle">${Math.round(v)}</text>`:''}<text x="${(i*bw+bw/2).toFixed(1)}" y="${h-3}" font-size="10" fill="#8A7898" text-anchor="middle">${i===a.length-1?'이번':(a.length-1-i)+'주전'}</text>`).join('')}</svg>`; };
+const prog=x=>{ if(!x.next)return '<small>최고 레벨</small>'; const done=x.all, need=done+x.next.left, pc=Math.max(3,Math.min(100,done/need*100)); return `<div class="lvp"><i style="width:${pc.toFixed(0)}%"></i></div><small>다음 레벨 <b>${GJ.esc(x.next.n)}</b>까지 <b>${x.next.left}km</b></small>`; };
+function rvDraw(){ const box=document.getElementById('rx'); if(!box||!GJ.RK)return; const M=GJ.RK.members||[], T=GJ.RK.tot||{}; if(!M.length){ box.innerHTML=''; return; }
+  const sum=`<div class="rxs">${[['이번 주',T.wk],['이번 달',T.mo],['올해',T.yr],['전체',T.all]].map(([l,v])=>`<div><small>${l}</small><b>${(v||0).toLocaleString('ko-KR')}<em>km</em></b></div>`).join('')}</div>`;
+  if(RV==='a') box.innerHTML=`<h3 class="rxh">가지런 러너들의 거리 <small>소개에 동의한 회원 ${M.length}명이 함께 뛴 거리</small></h3>${sum}<div class="rxg">${spark(T.w8||[],560,150)}<p class="rxc">최근 8주 동안 함께 뛴 거리 (노란 막대 = 이번 주)</p></div>
+    <div class="rxm">${M.map((x,i)=>`<div class="rxc2"><div class="hd"><em>${i+1}</em><b>${GJ.esc(x.n)}</b><span>${GJ.esc(x.lv)}</span></div><div class="nums"><div><small>이번 주</small><b>${x.wk}km</b></div><div><small>이번 달</small><b>${x.mo}km</b></div><div><small>전체</small><b>${x.all}km</b></div></div>${spark(x.w8,260,90)}${prog(x)}<div class="ft2">꾸준함 ${x.streak}주 연속${x.land?` · 땅 ${x.land}km²`:''}</div></div>`).join('')}</div>`;
+  if(RV==='b'){ const x=M[0]; box.innerHTML=`<h3 class="rxh">이번 달 마일리지 1위 <small>${GJ.esc(x.n)} · ${GJ.esc(x.lv)}</small></h3><div class="rxhero"><div><div class="big">${x.mo}<em>km</em></div><small>이번 달 거리 · 전체 ${x.all}km · 꾸준함 ${x.streak}주 연속</small>${prog(x)}</div><div>${spark(x.w8,520,160)}<p class="rxc">최근 8주 거리</p></div></div>${sum}
+    <div class="rxl">${M.map((y,i)=>`<div class="r"><em>${i+1}</em><b>${GJ.esc(y.n)}<small>${GJ.esc(y.lv)}</small></b><div class="sp">${spark(y.w8,200,60)}</div><span class="v">${y.mo}km<small>이번 달</small></span><span class="v">${y.all}km<small>전체</small></span></div>`).join('')}</div>`; }
+  if(RV==='c') box.innerHTML=`<h3 class="rxh">회원별 거리 한눈에 <small>소개에 동의한 회원 ${M.length}명</small></h3>${sum}<div class="rxt"><table><tr><th>#</th><th>러너</th><th>레벨</th><th>이번 주</th><th>이번 달</th><th>올해</th><th>전체</th><th style="width:170px">최근 8주</th><th>다음 레벨까지</th><th>꾸준함</th></tr>${M.map((x,i)=>`<tr><td>${i+1}</td><td><b>${GJ.esc(x.n)}</b></td><td>${GJ.esc(x.lv)}</td><td>${x.wk}km</td><td>${x.mo}km</td><td>${x.yr}km</td><td><b>${x.all}km</b></td><td>${spark(x.w8,170,48)}</td><td>${x.next?`${GJ.esc(x.next.n)} ${x.next.left}km`:'—'}</td><td>${x.streak}주</td></tr>`).join('')}</table></div>`;
+}
 let cur=0;
 function draw(){ const c=CAT[cur], el=document.getElementById('rk');
   if(V==='A'){ el.innerHTML=rkHead()+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+pod(c)+ups(c)+list(c,3); }
@@ -14,5 +38,5 @@ function draw(){ const c=CAT[cur], el=document.getElementById('rk');
   if(V==='C'){ el.innerHTML=rkHead()+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+`<div class="hero1"><div class="h1c"><em>${c[3]?PER[per][1]+' ':''}${c[1]} 1위</em><div class="mdl">1</div><b>${nm(c,0)}</b><div class="v">${fv(c,0)}</div><small>${GJ.esc(lvO(c,0))} · 지난주보다 ${mvH(mvO(c,0))}</small><div class="r23"><div>2위 ${nm(c,1)}<br><b style="font-size:14px">${fv(c,1)}</b></div><div>3위 ${nm(c,2)}<br><b style="font-size:14px">${fv(c,2)}</b></div></div></div><div>${ups(c)}${list(c,3).replace('class="rkl"','class="rkl" style="max-height:260px;overflow:auto"')}</div></div>`; }
 }
 document.getElementById('rk').addEventListener('click',e=>{ const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
-document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; GJ.rankLoad().then(draw);
+document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; GJ.rankLoad().then(()=>{ draw(); if(GJ.ADM&&RV)rvDraw(); });
 </script></body></html>
