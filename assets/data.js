@@ -113,3 +113,17 @@ GJ.extLinks=root=>{ (root||document).querySelectorAll('a[href]').forEach(a=>{ co
   if(u.host===location.host||/(^|\.)gajirun\.net$/.test(u.host))return; if(a.target!=='_blank'){ a.target='_blank'; a.rel='noopener'; if(!a.getAttribute('aria-label')&&a.textContent.trim())a.setAttribute('aria-label',a.textContent.trim()+' (새 창)'); } }); };
 (()=>{ const run=()=>{ GJ.extLinks(); try{ new MutationObserver(m=>{ for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1){ if(n.tagName==='A')GJ.extLinks(n.parentNode); else GJ.extLinks(n); } }).observe(document.body,{childList:true,subtree:true}); }catch(e){} };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run(); })();
+/* 2026-12-15 줄 첫머리에 '·'가 오지 않게: 점 앞에 줄바꿈 금지 문자(붙은 점 앞 U+2060, 띄운 점 앞 공백→U+00A0). 브라우저는 CSS로 점 앞 줄바꿈을 막을 방법이 없음 */
+GJ.dotFix=root=>{ try{ const ok=n=>{ const p=n.parentNode; return p&&!/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|OPTION)$/.test(p.nodeName); };
+  const fix=n=>{ if(!ok(n))return; const v=n.data.replace(/([^\s⁠ ])·/g,'$1⁠·').replace(/ ·/g,' ·').replace(/(\d{4})-(\d{1,2})-(\d{1,2})/g,'$1\u2060-\u2060$2\u2060-\u2060$3'); if(v!==n.data)n.data=v; };
+  if(root.nodeType===3){ fix(root); return; } if(root.nodeType!==1&&root.nodeType!==9)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const L=[]; while(w.nextNode()){ if(/·|\d{4}-\d{1,2}-\d/.test(w.currentNode.data))L.push(w.currentNode); } L.forEach(fix); }catch(e){} };
+(()=>{ const run=()=>{ GJ.dotFix(document.body); try{ new MutationObserver(m=>{ for(const r of m){ if(r.type==='characterData')GJ.dotFix(r.target); else for(const n of r.addedNodes)GJ.dotFix(n); } }).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run(); })();
+/* 2026-12-15 그래프 글자가 그림 틀 밖으로 잘리지 않게: 내용이 viewBox를 넘으면 틀을 넓힘(막대 끝 값 '6'23"~7'37"' 잘림 등) */
+GJ.svgFit=root=>{ try{ (root.querySelectorAll?root:document).querySelectorAll('svg.svw[viewBox],.vfig svg[viewBox]').forEach(s=>{ const v=s.viewBox.baseVal; if(!v||!v.width)return; let b; try{ b=s.getBBox(); }catch(e){ return; } if(!b||!b.width)return;
+  const x0=Math.min(v.x,b.x-2), x1=Math.max(v.x+v.width,b.x+b.width+2), y0=Math.min(v.y,b.y-2), y1=Math.max(v.y+v.height,b.y+b.height+2);
+  if(x0<v.x-0.5||x1>v.x+v.width+0.5||y0<v.y-0.5||y1>v.y+v.height+0.5) s.setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`); }); }catch(e){} };
+(()=>{ let t=0; const go=()=>{ cancelAnimationFrame(t); t=requestAnimationFrame(()=>GJ.svgFit(document)); };
+  const run=()=>{ go(); try{ new MutationObserver(go).observe(document.body,{childList:true,subtree:true}); }catch(e){} if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go); };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run(); })();

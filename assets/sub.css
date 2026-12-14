@@ -253,3 +253,11 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .lbl .now,.vin em,.app1 a{white-space:nowrap}
 .thumbs button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:4px}
 .gtip a,.gnt a{white-space:nowrap}
+/* 2026-12-15 3차(눈으로 확인): 직접 해 보기 상자 — 이름표 따로 한 줄, 입력칸 세로 줄 맞춤 */
+.vtryb>.vt{display:table;margin:0 0 10px}
+.vtryb>.vin{display:grid;grid-template-columns:7.5em minmax(0,max-content) auto;justify-content:start;align-items:center;column-gap:10px;margin:8px 0}
+.vtryb>.vin>span{line-height:1.45}
+/* 계산기 '예시 값' 표시를 계산하기 버튼 높이에 맞춤 */
+.cin .ex{align-self:flex-end;margin-bottom:12px}
+.vtryb>.vin>input,.vtryb>.vin>select{max-width:100%;min-width:0}
+@media(max-width:720px){.vtryb>.vin{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}.vtryb>.vin>span{flex:0 0 100%}.vtryb>.vin>select{max-width:100%}}
