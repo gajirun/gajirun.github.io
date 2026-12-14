@@ -157,3 +157,8 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 @media (prefers-reduced-motion:reduce){.ascr img.pulse{animation:none}}
 .ahl{display:none!important}
 @media(min-width:721px){.afilm .abub{right:auto;left:4%;top:auto;bottom:15%;max-width:360px}}
+
+/* 2026-12-15 줄바꿈: 제목은 고르게, 문단은 끝 낱말 홀로 안 남게 */body{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+/* 2026-12-15 바닥글 링크가 낱말 중간에서 안 끊기게 */.ft a,.ft span,.ftA a,.ftA span{white-space:nowrap}
+/* 2026-12-15 한글 낱말 중간에서 줄이 끊기지 않게(야/구장 같은 끊김 막기) */body{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:720px){.pnl.pop>.back[data-close]{float:none!important;display:block;margin:0 0 8px auto}}

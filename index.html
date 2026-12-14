@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런하다 — 실시간 코칭 프로그램 · 대회 일정 · 러닝 사전</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런하다 — 실시간 코칭 프로그램"><meta property="og:description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서."><meta property="og:url" content="https://gajirun.net/"><meta property="og:image" content="https://gajirun.net/img/og/home.jpg">
 <meta name="description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261216m"><link rel="stylesheet" href="/assets/main.css?v=20261216m"><link rel="stylesheet" href="/assets/rank.css?v=20261216m"><link rel="stylesheet" href="/assets/share.css?v=20261216m">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261216q"><link rel="stylesheet" href="/assets/main.css?v=20261216q"><link rel="stylesheet" href="/assets/rank.css?v=20261216q"><link rel="stylesheet" href="/assets/share.css?v=20261216q">
 <style>:root{--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55}
 .mrk h2 a{float:right;font-size:13px;font-weight:700;color:#5B2D86;margin-top:6px}.mrk .rtab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mrk .rtab button{flex:none}
 .mrkf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.mrkf a{font-size:14px;font-weight:800;color:#5B2D86}.mrkf .shbtn2{border:1px solid #E4DAEE;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:#5B2D86;cursor:pointer}
@@ -38,6 +38,21 @@
 .mc2f .fq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mc2f .fq a{border:1px solid #E4DAEE;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;color:#5B2D86;text-decoration:none}
 .mcnm{display:grid;place-items:center;height:100%;color:#8A7898;font-size:13px}
 @media(max-width:760px){.mc2d{grid-template-columns:1fr}.mc2d .mp2{height:300px}.mc2e{grid-template-columns:1fr 1fr}}
+</style><style>/* 2026-12-15 폰 화면 줄 어긋남 수정 */
+.mch em{width:auto}
+#mct .mrow b{white-space:nowrap}
+@media(max-width:720px){
+ .A h2:has(>small){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+ .A h2:has(>small)>small{order:3;flex:1 1 100%;margin:6px 0 0;line-height:1.5}
+ .A h2:has(>small)>a{order:2;margin-left:auto;float:none;margin-top:0}
+ .A .hero.aft{padding-top:4px}
+ .A .tick div:nth-child(n+3) b{margin-top:0!important}
+ .A .rr{grid-template-columns:66px minmax(0,1fr) 84px}
+ .A .rr .s{white-space:nowrap}
+ #mct .mrow{grid-template-columns:6.6em minmax(0,1fr) 7.6em}
+ .A .ft a{white-space:nowrap}
+ .A .disc b{text-wrap:balance}
+}
 </style><link rel="canonical" href="https://gajirun.net/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "가지런하다", "url": "https://gajirun.net/", "inLanguage": "ko"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "가지런하다", "url": "https://gajirun.net/", "logo": "https://gajirun.net/img/brand/gaji-icon-512.png"}</script></head><body class="A"><h1 class="sr">가지런하다 — 대회 일정 · 러닝 사전 · 러닝 계산기</h1>
 <div class="hero"><div class="w"><p class="q"><button type="button" class="pill" data-k="c">10km</button> 대회를 <button type="button" class="pill" data-k="a">서울</button>에서 <button type="button" class="pill" data-k="d">언제든</button> 찾고 있어요</p>
 <div class="ans" id="ans"><b class="num">…</b> 대회 목록을 불러오는 중</div></div></div>
@@ -52,7 +67,7 @@
 <div id="bns"></div>
 <div id="shm"></div>
 <div class="ft">가지런하다 · 대회 목록은 매일 자동 갱신(<span id="src">마라톤온라인</span>) · <a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영합니다</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>
-<script src="/assets/data.js?v=20261216m"></script><script src="/assets/rank.js?v=20261216m"></script><script src="/assets/beta.js?v=20261216m"></script><script src="/assets/dict.js?v=20261216m"></script><script src="/assets/calc.js?v=20261216m"></script><script src="/assets/notice.js?v=20261216m"></script>
+<script src="/assets/data.js?v=20261216q"></script><script src="/assets/rank.js?v=20261216q"></script><script src="/assets/beta.js?v=20261216q"></script><script src="/assets/dict.js?v=20261216q"></script><script src="/assets/calc.js?v=20261216q"></script><script src="/assets/notice.js?v=20261216q"></script>
 <script>
 GJ.mount('/');
 const F={c:'10km',a:'서울',d:'any'}; let R=null, SITE=null, NC=null;
@@ -177,7 +192,7 @@ const soon=`<div class="soonapp"><div><span class="cs">COMING SOON</span><h3>가
     document.querySelector('.hero').insertAdjacentHTML('beforebegin','<div class="w">'+two+'</div>');
     const iv=setInterval(()=>{ const t=$('tick'); if(t&&t.children.length===4){ $('n1').textContent=t.children[0].querySelector('b').textContent; $('n2').textContent=t.children[1].querySelector('b').textContent; clearInterval(iv); } },200);
     obs.disconnect(); new MutationObserver(()=>{ const b=$('bns'); if(b&&b.querySelector('.bng')&&!b.dataset.p){ b.dataset.p=1; b.innerHTML=''; } const t=$('tick'); if(t&&t.children.length===4&&!t.dataset.p){ t.dataset.p=1; t.children[2].innerHTML='<b class="num" style="margin-top:22px">22<small>개</small></b><span>러닝 사전 글</span>'; t.children[3].innerHTML='<b class="num" style="margin-top:22px">2<small>개</small></b><span>러닝 계산기</span>'; } }).observe(document.body,{childList:true,subtree:true}); }
-  if(PV==='C'){ obs.disconnect(); const hero=document.querySelector('.hero'); hero.insertAdjacentHTML('beforebegin','<div class="w" id="pubtop" style="margin-top:24px"></div><div class="w"><h2 style="margin-top:36px">실시간 대회 찾기<small>매일 새로 모은 대회 일정 · 거리·지역·날짜로 바로 찾기</small></h2></div>'); $('pubtop').appendChild($('bns'));   /* 2026-12-14 나안: 앱 배너+그림 카드를 맨 위로 */
+  if(PV==='C'){ obs.disconnect(); const hero=document.querySelector('.hero'); hero.classList.add('aft'); hero.insertAdjacentHTML('beforebegin','<div class="w" id="pubtop" style="margin-top:24px"></div><div class="w"><h2 style="margin-top:36px">실시간 대회 찾기<small>매일 새로 모은 대회 일정 · 거리·지역·날짜로 바로 찾기</small></h2></div>'); $('pubtop').appendChild($('bns'));   /* 2026-12-14 나안: 앱 배너+그림 카드를 맨 위로 */
     new MutationObserver(()=>{ const t=$('tick'); if(t&&t.children.length===4&&!t.dataset.p){ t.dataset.p=1; t.children[2].innerHTML='<b class="num" style="margin-top:22px">22<small>개</small></b><span>러닝 사전 글</span>'; t.children[3].innerHTML='<b class="num" style="margin-top:22px">2<small>개</small></b><span>러닝 계산기</span>'; } }).observe(document.body,{childList:true,subtree:true}); }
 })();
 </script><script>

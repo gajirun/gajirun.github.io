@@ -241,3 +241,15 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .gsrc{font-size:13.5px;color:var(--ink2);line-height:1.7}.gsrc>b{color:var(--ink)}
 .gnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gnav a,.ggrp a{color:var(--pur);font-weight:800}.bx .ggrp{margin:0}
 .sh1{font-size:24px;margin:0 0 12px}
+/* 사전 낱스타일 → 클래스 (2026-12-15) */#page .dk{color:var(--pur);font-weight:800}#page svg.svw{width:100%;height:auto;display:block}#page .gi2{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;color:inherit}#page .gi2 .gb{display:block}#page .gi2 .gs{font-size:13px;color:var(--ink3)}#page .cn2{margin:8px 2px 14px}#page .srcl{font-size:13px;color:var(--ink2)}
+
+/* 2026-12-15 줄바꿈: 제목은 고르게, 문단은 끝 낱말 홀로 안 남게 */body{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+/* 2026-12-15 바닥글 링크가 낱말 중간에서 안 끊기게 */.ft a,.ft span,.ftA a,.ftA span{white-space:nowrap}
+/* 2026-12-15 한글 낱말 중간에서 줄이 끊기지 않게(야/구장 같은 끊김 막기) */body{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:720px){.pnl.pop>.back[data-close]{float:none!important;display:block;margin:0 0 8px auto}}
+/* 2026-12-15 폰 줄 어긋남 2차: 단계 글 둘째 줄이 번호 밑으로 안 내려가게 · 버튼 이름 안 끊기게 · 운동 그림 칸 위쪽 맞춤 */
+.bx .gst li{position:relative;padding-left:34px}.gst .stn{position:absolute;left:0;top:0;margin:0}
+
+.lbl .now,.vin em,.app1 a{white-space:nowrap}
+.thumbs button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:4px}
+.gtip a,.gnt a{white-space:nowrap}
