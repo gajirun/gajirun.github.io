@@ -4,7 +4,10 @@
 const CAT=[['mile','러닝 마일리지','km',1],['lv','등급','',0],['crs','코스','',1],['land','땅 넓이','km²',1],['streak','꾸준함','주 연속',0]];
 const PER=[['wk','이번 주'],['mo','이번 달'],['yr','올해'],['all','전체']]; let per=0;
 GJ.RK=null;
-GJ.rankLoad=async()=>{ if(GJ.RK)return GJ.RK; try{ GJ.RK=await GJ.doc('catalog/ranking'); }catch(e){ GJ.RK=null; } return GJ.RK; };
+GJ.rankLoad=async()=>{ if(GJ.RK)return GJ.RK; try{ GJ.RK=await GJ.doc('catalog/ranking'); }catch(e){ GJ.RK=null; }
+  /* 첫 화면 기간: 이번 주에 아직 기록이 없으면(월요일 아침 등) 기록이 있는 기간으로 연다 — 이번 달 → 올해 → 전체 (2026-12-14 '러닝 마일리지가 없다는 게 말이 되냐') */
+  try{ const m=GJ.RK&&GJ.RK.cats&&GJ.RK.cats.mile; if(m){ const i=PER.findIndex(p=>Array.isArray(m[p[0]])&&m[p[0]].length); if(i>=0)per=i; } }catch(e){}
+  return GJ.RK; };
 const rkL=c=>{ const D=GJ.RK&&GJ.RK.cats&&GJ.RK.cats[c[0]]; if(!D)return []; const a=c[3]?D[PER[per][0]]:(D.all||D); return Array.isArray(a)?a:[]; };
 const rkE=(c,i)=>rkL(c)[i]||null;
 const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${c[0]==='lv'?'지금 등급 기준':'지금까지 이어 온 주 기준'}</span></div>`;
