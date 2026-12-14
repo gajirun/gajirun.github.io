@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가지런 사용법 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 사용법 — 가지런하다"><meta property="og:description" content="가지런 앱 사용법. 내 경우에 맞는 글부터, 또는 기능별 68가지에서 찾아보세요."><meta property="og:url" content="https://gajirun.net/guide/"><meta property="og:image" content="https://gajirun.net/img/og/guide.jpg"><meta name="description" content="가지런 앱 사용법. 내 경우에 맞는 글부터, 또는 기능별 68가지에서 찾아보세요.">
+<link rel="stylesheet" href="/assets/sub.css?v=20261214f">
+<style>
+.gs{display:flex;gap:8px;margin-bottom:12px}.gs input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:#fff}
+.gtab{display:flex;gap:6px;margin-bottom:12px}.gtab button{border:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink2)}.gtab button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cg div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.cg b{display:block;font-size:16px}.cg span{font-size:13px;color:var(--ink3)}.cg ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.9}.cg ol a{color:var(--pur)}
+.fg h3{font-size:14px;color:var(--pur);margin:16px 0 6px}.fg h3:first-child{margin-top:0}.fl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.fl a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+@media(max-width:720px){.cg,.fl{grid-template-columns:1fr}}
+
+/* 썸네일 시안 */
+.ga{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ga a{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.ga img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}.ga div{padding:10px 12px 12px}.ga em{font-style:normal;font-size:11px;font-weight:800;color:var(--pur);background:#F1EAF8;border-radius:999px;padding:2px 8px}.ga b{display:block;font-size:15px;margin:6px 0 2px;line-height:1.35}.ga span{font-size:12.5px;color:var(--ink3);line-height:1.5}
+.gb{display:grid;gap:14px}.gbs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.gbs h3{grid-column:1/-1;margin:0;font-size:16px;color:var(--pur)}.gbig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.gbig b{display:block;font-size:18px;margin:8px 0 2px}.gbig span{font-size:13px;color:var(--ink3)}.gsm{display:flex;flex-direction:column;gap:8px}.gsm a{display:flex;gap:10px;align-items:center}.gsm img{width:88px;height:66px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--line)}.gsm b{display:block;font-size:14px;line-height:1.35}.gsm span{font-size:12px;color:var(--ink3)}
+.gc2 h3{font-size:16px;margin:18px 0 8px;display:flex;justify-content:space-between}.gc2 h3 small{font-size:12px;color:var(--ink3);font-weight:500}.gc2 h3:first-child{margin-top:0}.grow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.grow a{flex:none;width:150px;scroll-snap-align:start}.grow .ph2{background:#1B1424;border-radius:22px;padding:6px;box-shadow:0 6px 16px #1b142422}.grow img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block}.grow b{display:block;font-size:13.5px;margin-top:8px;line-height:1.35}.grow span{font-size:11.5px;color:var(--ink3)}
+.cgT{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cgT>div{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.cgT img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block}.cgT .tx{padding:10px 14px 12px}.cgT b{display:block;font-size:16px}.cgT span{font-size:12.5px;color:var(--ink3)}.cgT ol{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.8}.cgT ol a{color:var(--pur)}
+@media(max-width:720px){.ga{grid-template-columns:1fr 1fr}.gbs{grid-template-columns:1fr}.cgT{grid-template-columns:1fr}}
+</style></head><body>
+<div id="page" hidden>
+<div class="gs"><input id="gq" type="search" placeholder="무엇이 궁금하세요? 예: 심박계, 일정 옮기기" aria-label="사용법 찾기"></div>
+<div class="gtab" id="gtab"><button type="button" data-t="case" class="on">나는 어떤 경우인가요</button><button type="button" data-t="feat" id="featB">기능별 모든 기능</button></div>
+<div id="gbody"></div>
+</div>
+<script src="/assets/data.js?v=20261214f"></script><script src="/assets/guide.js?v=20261214f"></script>
+<script>
+const SV='a'; var tab=new URLSearchParams(location.search).get('tab')||'case'; const TV='B';
+const GM={a:[['나는 어떤 경우인가요','#'],['기능별 '+GJ.GUIDE.length+'가지','#'],['앱 설치','#']],b:[...new Set(GJ.GUIDE.map(g=>g[2]))].map(g=>[g,'#']),c:[['사용법 첫 화면','#'],['앱 설치','#'],['새로 바뀐 것','#']]};
+GJ.sub({cur:'/guide/',title:'가지런 사용법',desc:'내 경우에 맞는 글부터 · 기능별 '+GJ.GUIDE.length+'가지',menu:GJ.MENU.guide,on:tab==='case'?0:1});
+ document.getElementById('featB').textContent='기능별 '+GJ.GUIDE.length+'가지';
+const T=id=>(GJ.GUIDE.find(g=>g[0]===id)||[])[1];
+const IMG=(id,k)=>`/img/shot/${GJ.GSHOT[id]||'c1_home'}_${k}.jpg`;
+const DS=id=>GJ.GDESC[id]||'';
+function cardA(g){ return `<a href="/guide/${g[0]}/"><img src="${IMG(g[0],'t')}" alt="" loading="lazy"><div><em>${g[2]}</em><b>${g[1]}</b><span>${DS(g[0])}</span></div></a>`; }
+function draw(){ const q=document.getElementById('gq').value.trim(); const b=document.getElementById('gbody');
+  document.querySelectorAll('#gtab button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
+  const G=[...new Set(GJ.GUIDE.map(g=>g[2]))];
+  let L=GJ.GUIDE; if(q)L=L.filter(g=>g[1].includes(q)||g[2].includes(q)||DS(g[0]).includes(q));
+  if(q&&!L.length){ b.innerHTML='<div class="note">찾는 글이 없어요 · 다른 낱말로 찾아보세요</div>'; return; }
+  if(tab==='case'&&!q){ b.innerHTML=`<div class="cgT">${GJ.CASES.map(c=>`<div><img src="${IMG(c[2][0],'t')}" alt=""><div class="tx"><b>${c[0]}</b><span>${c[1]}</span><ol>${c[2].map(id=>`<li><a href="/guide/${id}/">${T(id)}</a></li>`).join('')}</ol></div></div>`).join('')}</div>`; return; }
+  if(TV==='A'){ b.innerHTML=q?`<div class="ga">${L.map(cardA).join('')}</div>`:G.map(g=>`<h3 style="font-size:16px;margin:18px 0 8px">${g} <small style="color:var(--ink3);font-weight:500;font-size:12px">${GJ.GUIDE.filter(x=>x[2]===g).length}가지</small></h3><div class="ga">${GJ.GUIDE.filter(x=>x[2]===g).map(cardA).join('')}</div>`).join(''); return; }
+  if(TV==='B'){ b.innerHTML=`<div class="gb">${G.map(g=>{ const X=L.filter(x=>x[2]===g); if(!X.length)return ''; const f=X[0]; return `<div class="gbs"><h3>${g} · ${X.length}가지</h3><a class="gbig" href="/guide/${f[0]}/"><img src="${IMG(f[0],'t')}" alt=""><b>${f[1]}</b><span>${DS(f[0])}</span></a><div class="gsm">${X.slice(1).map(x=>`<a href="/guide/${x[0]}/"><img src="${IMG(x[0],'t')}" alt="" loading="lazy"><div><b>${x[1]}</b><span>${DS(x[0])}</span></div></a>`).join('')}</div></div>`; }).join('')}</div>`; return; }
+  b.innerHTML=`<div class="gc2">${G.map(g=>{ const X=L.filter(x=>x[2]===g); if(!X.length)return ''; return `<h3>${g}<small>${X.length}가지 · 옆으로 넘겨 보기</small></h3><div class="grow">${X.map(x=>`<a href="/guide/${x[0]}/"><div class="ph2"><img src="${IMG(x[0],'p')}" alt="" loading="lazy"></div><b>${x[1]}</b><span>${DS(x[0])}</span></a>`).join('')}</div>`; }).join('')}</div>`; }
+document.getElementById('gtab').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)return; tab=t.dataset.t; document.querySelectorAll('#gtab button').forEach(x=>x.classList.toggle('on',x===t)); draw(); });
+document.getElementById('gq').addEventListener('input',draw); draw();
+</script></body></html>

@@ -31,8 +31,19 @@ GJ.weekend=()=>{ const t=GJ.today(), d=new Date(t+'T12:00:00+09:00'), add=(7-d.g
 /* 공개판은 아래 GJ_PUBLIC을 true로 — 열린 곳: 대회 일정 · 러닝 사전 · 공지사항 · 운영자 소개 · 계산기, 닫힌 메뉴는 나안(흐리게+준비 중) */
 GJ.PUBLIC=true;
 (()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/','/calc/']; GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
+/* 관리자 미리보기 (2026-12-14 사용자 요청: 비공개 페이지는 관리자가 모두 보고 고칠 수 있게) — /preview/ 에서 krudans@gmail.com 로그인한 브라우저만 */
+GJ.ADMIN_EMAIL='krudans@gmail.com';
+GJ.ADM=(()=>{ try{ return localStorage.getItem('gj_adm')==='1'; }catch(e){ return false; } })();
+if(GJ.ADM&&GJ.OPEN){ GJ.OPEN_PUB=GJ.OPEN; GJ.OPEN=null; }
+GJ.fb=cb=>{ const V='10.12.2', L=u=>new Promise((r,j)=>{ const s=document.createElement('script'); s.src='https://www.gstatic.com/firebasejs/'+V+'/'+u; s.onload=r; s.onerror=j; document.head.appendChild(s); });
+  (window.firebase&&firebase.auth?Promise.resolve():L('firebase-app-compat.js').then(()=>L('firebase-auth-compat.js'))).then(()=>{ if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyDlSwvduhTI3Locdls_wYFn70OtTkPoK8g",authDomain:"runcoach-120ff.firebaseapp.com",projectId:"runcoach-120ff"}); cb(firebase.auth()); }).catch(()=>{}); };
+GJ.admOff=()=>{ try{ localStorage.removeItem('gj_adm'); }catch(e){} location.href='/'; };
+if(GJ.ADM){ document.addEventListener('DOMContentLoaded',()=>{
+  document.body.insertAdjacentHTML('beforeend','<div class="admbar" role="status">관리자 미리보기 · 비공개 쪽도 보여요 <button type="button" onclick="GJ.admOff()">끄기</button></div>');
+  GJ.fb(a=>a.onAuthStateChanged(u=>{ if(!u||u.email!==GJ.ADMIN_EMAIL){ try{ localStorage.removeItem('gj_adm'); }catch(e){} location.reload(); } })); }); }
 GJ.isOpen=u=>!GJ.OPEN||u==='/'||!/^\/(?!img\/|assets\/)/.test(u)||GJ.OPEN.some(p=>u.startsWith(p));
 GJ.navHTML=(cur,ft)=>GJ.NAV.map(([n,u])=>{ if(GJ.isOpen(u))return `<a href="${u}${GJ.NVQ?'?nv='+GJ.NV:''}"${cur===u?' class="cur"':''}>${n}</a>`; if(GJ.NV==='B'&&ft)return `<span style="opacity:.5">${n}</span>`; if(GJ.NV==='B')return `<a href="/${GJ.NVQ?'?nv=B':''}" class="soon" title="앱 출시와 함께 열려요">${n}<small>준비 중</small></a>`; return ''; }).filter(Boolean).join(ft||'')+(GJ.NV==='C'&&!ft?'<span class="soonb">앱 출시와 함께 더 열려요</span>':'');
+if(GJ.OPEN&&!GJ.isOpen(location.pathname)&&!/^\/preview\//.test(location.pathname)){ location.replace('/'); }
 GJ.sweep=()=>{ if(!GJ.OPEN)return; document.querySelectorAll('a[href^="/"]').forEach(a=>{ const u=a.getAttribute('href').split(/[?#]/)[0]; if(GJ.isOpen(u)||a.closest('.hd,.ftA'))return; if(GJ.NV==='B'){ a.setAttribute('href','/'); a.title='앱 출시와 함께 열려요'; if(!a.dataset.sn){ a.dataset.sn=1; a.insertAdjacentHTML('beforeend','<small class="sntag">준비 중</small>'); } } else { const sp=document.createElement('span'); sp.innerHTML=a.innerHTML; sp.className=a.className; a.replaceWith(sp); } }); };
 document.addEventListener('DOMContentLoaded',()=>{ if(!GJ.OPEN)return; GJ.sweep(); new MutationObserver(()=>{ clearTimeout(GJ._sw); GJ._sw=setTimeout(GJ.sweep,30); }).observe(document.body,{childList:true,subtree:true}); });
 GJ.head=(cur)=>{ const nav=GJ.navHTML(cur);
@@ -67,7 +78,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214e'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214f'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);

@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이 등 분야별 1·2·3위와 순위 등락을 매주 월요일 아침 5시에 바꿔요.">
+<link rel="stylesheet" href="/assets/sub.css?v=20261214f">
+<link rel="stylesheet" href="/assets/rank.css?v=20261214f"></head><body>
+<div id="page" hidden><div id="rk"></div></div>
+<script src="/assets/data.js?v=20261214f"></script><script src="/assets/rank.js?v=20261214f"></script>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'B';
+GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'분야별 1·2·3위와 순위 등락 · 매주 월요일 아침 5시에 바뀌어요',menu:[['러닝 마일리지','#'],['등급','#'],['코스','#'],['땅 넓이(영역)','#'],['꾸준함','#']],on:0});
+let cur=0;
+function draw(){ const c=CAT[cur], el=document.getElementById('rk');
+  if(V==='A'){ el.innerHTML=head+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+pod(c)+ups(c)+list(c,3); }
+  if(V==='B'){ el.innerHTML=head+`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}<span>러닝 마일리지 · 코스 · 땅 넓이에 적용</span></div><div class="cg4">${CAT.map((x,i)=>`<div class="cc${i===cur?' on':''}" data-i="${i}"><h4>${x[1]}<small>전체 보기</small></h4>${[0,1,2].map(k=>`<div class="m"><i style="background:${['#F2C94C','#DDE3EA','#E7A774'][k]}">${k+1}</i>${nm(x,k)}<span>${fv(x,k)}</span></div>`).join('')}<div style="font-size:11.5px;color:#1E7A43;font-weight:800;margin:6px 0 2px">상승 1·2·3위</div>${ups(x,1)}</div>`).join('')}</div><h3 style="font-size:16px;margin:6px 0 8px">${c[1]} 전체</h3>`+list(c,0); }
+  if(V==='C'){ el.innerHTML=head+`<div class="rtab">${CAT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${x[1]}</button>`).join('')}</div>`+perBar(c)+`<div class="hero1"><div class="h1c"><em>${c[3]?PER[per][1]+' ':''}${c[1]} 1위</em><div class="mdl">1</div><b>${nm(c,0)}</b><div class="v">${fv(c,0)}</div><small>${LVN[0]} · 40대 · 지난주보다 ${MV[0][1]}계단 ▲</small><div class="r23"><div>2위 ${nm(c,1)}<br><b style="font-size:14px">${fv(c,1)}</b></div><div>3위 ${nm(c,2)}<br><b style="font-size:14px">${fv(c,2)}</b></div></div></div><div>${ups(c)}${list(c,3).replace('class="rkl"','class="rkl" style="max-height:260px;overflow:auto"')}</div></div>`; }
+}
+document.getElementById('rk').addEventListener('click',e=>{ const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
+draw();
+</script></body></html>
