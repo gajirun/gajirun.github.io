@@ -78,7 +78,7 @@ GJ.listBelow=ct=>{ const m=location.pathname.match(/^\/(dict|guide)\/([^\/]+)\/$
     box.querySelector('.lpgw').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
     draw(); };
   const need=m[1]==='dict'?GJ.DICT:m[1]==='calc'?GJ.CPAGES:GJ.GUIDE; if(need)return go(); if(m[1]==='calc')return;
-  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214f'; sc.onload=go; document.head.appendChild(sc); };
+  const sc=document.createElement('script'); sc.src='/assets/'+(m[1]==='dict'?'dict':'guide')+'.js?v=20261214g'; sc.onload=go; document.head.appendChild(sc); };
 /* 본문 끝 퍼가기 — 단추를 누르면 제자리에 미리보기 카드 + 퍼갈 곳 (2026-12-13 사용자 지정) */
 GJ.storyImg=()=>'/img/story/'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home')+'.jpg';
 GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gajirun.net'+location.pathname:location.href.split('#')[0], t=(o.shareTitle||((document.querySelector('meta[property="og:title"]')||{}).content)||document.title);
