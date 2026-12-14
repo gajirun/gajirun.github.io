@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런하다 — 대회 일정 · 러닝 사전 · 코스 추천</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런하다 — 대회 일정 · 러닝 사전 · 코스 추천"><meta property="og:description" content="전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서."><meta property="og:url" content="https://gajirun.net/"><meta property="og:image" content="https://gajirun.net/img/og/home.jpg">
 <meta name="description" content="전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서.">
-<link rel="stylesheet" href="/assets/main.css?v=20261214i"><link rel="stylesheet" href="/assets/rank.css?v=20261214i"><link rel="stylesheet" href="/assets/share.css?v=20261214i">
+<link rel="stylesheet" href="/assets/main.css?v=20261214j"><link rel="stylesheet" href="/assets/rank.css?v=20261214j"><link rel="stylesheet" href="/assets/share.css?v=20261214j">
 <style>:root{--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55}
 .mrk h2 a{float:right;font-size:13px;font-weight:700;color:#5B2D86;margin-top:6px}.mrk .rtab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mrk .rtab button{flex:none}
 .mrkf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.mrkf a{font-size:14px;font-weight:800;color:#5B2D86}.mrkf .shbtn2{border:1px solid #E4DAEE;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:#5B2D86;cursor:pointer}
@@ -44,7 +44,7 @@
 <div id="bns"></div>
 <div id="shm"></div>
 <div class="ft">가지런하다 · 대회 목록은 매일 자동 갱신(<span id="src">마라톤온라인</span>) · <a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영합니다</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>
-<script src="/assets/data.js?v=20261214i"></script><script src="/assets/rank.js?v=20261214i"></script><script src="/assets/dict.js?v=20261214i"></script><script src="/assets/calc.js?v=20261214i"></script><script src="/assets/notice.js?v=20261214i"></script>
+<script src="/assets/data.js?v=20261214j"></script><script src="/assets/rank.js?v=20261214j"></script><script src="/assets/dict.js?v=20261214j"></script><script src="/assets/calc.js?v=20261214j"></script><script src="/assets/notice.js?v=20261214j"></script>
 <script>
 GJ.mount('/');
 const F={c:'10km',a:'서울',d:'any'}; let R=null, SITE=null, NC=null;
@@ -96,7 +96,7 @@ function mcrs(L){ if(!document.getElementById('mcrs'))return; const el=document.
     el.innerHTML=ttl+`<div class="mcC"><div class="gq">오늘 <input id="mcT" class="num" value="5" inputmode="decimal" aria-label="오늘 달릴 거리 km">km 뛸 코스</div><div id="mcL"></div></div>`+ft; document.getElementById('mcT').addEventListener('input',d); d(); }
   if(!el._so){ el._so=1; el.addEventListener('click',e=>{ const b=e.target.closest('[data-so]'); if(b){ mcrs.so=b.dataset.so; mcrs(L); } }); } }
 function banners(){ const n=SITE&&SITE.members!=null?SITE.members:null;
-  const BN=[['가지런 랭킹','분야별 1·2·3위와 상승 1·2·3위','매주 월요일 아침 5시에 바뀌어요','#F2C94C','/runners/'],['러닝 시작하기','처음 8주, 걷기부터 30분 달리기까지','주마다 할 일 하나씩','#E7A285','/start/'],['러닝 사전','낱말 · 계산법 · 훈련법 · 용품 고르는 법','계산기 3개 바로 쓰기','#9FC8A8','/dict/'],['코스 추천',NC!=null?`회원이 뛴 길 ${NC}곳`:'회원이 뛴 길','추천순 · 거리순','#8FB7E0','/course/'],['가지런 사용법','경우별 · 기능별 '+(GJ.GUIDE?GJ.GUIDE.length:'')+'가지','글마다 화면 사진','#C9A2F0','/guide/'],['묻고 답하기 · 후기·제안','자주 묻는 질문과 답','반영한 제안은 버전과 함께','#E3B5C8','/qa/']];
+  const BN=[['가지런 랭킹','분야별 1·2·3위와 상승 1·2·3위','소개에 동의한 회원의 실제 기록','#F2C94C','/runners/'],['러닝 시작하기','처음 8주, 걷기부터 30분 달리기까지','주마다 할 일 하나씩','#E7A285','/start/'],['러닝 사전','낱말 · 계산법 · 훈련법 · 용품 고르는 법','계산기 3개 바로 쓰기','#9FC8A8','/dict/'],['코스 추천',NC!=null?`회원이 뛴 길 ${NC}곳`:'회원이 뛴 길','추천순 · 거리순','#8FB7E0','/course/'],['가지런 사용법','경우별 · 기능별 '+(GJ.GUIDE?GJ.GUIDE.length:'')+'가지','글마다 화면 사진','#C9A2F0','/guide/'],['묻고 답하기 · 후기·제안','자주 묻는 질문과 답','반영한 제안은 버전과 함께','#E3B5C8','/qa/']];
   const art=c=>`<i style="background:${c}"><svg viewBox="0 0 96 118" width="96" height="118"><path d="M0 90 Q30 70 52 84 T96 78 V118 H0Z" fill="#ffffff55"/><circle cx="62" cy="34" r="12" fill="#ffffff88"/><path d="M20 98 l10-22 8 8 8-14" fill="none" stroke="#1B142455" stroke-width="3" stroke-linecap="round"/></svg></i>`;
   document.getElementById('bns').innerHTML=`<div class="bns"><a class="bnapp" href="/guide/install/"><div class="t"><b>내 기록으로 내 일정을 짜는<br>가지런 앱</b><p>달리는 동안 색과 소리로 페이스·심박을 잡아 줘요 · 무료 · 지금은 출시 전 베타 테스트 중</p><span class="go">베타 안내 보기</span></div><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice"><rect width="300" height="160" fill="#4A2370"/><rect x="104" y="18" width="92" height="170" rx="16" fill="#1E1530"/><rect x="112" y="34" width="76" height="30" rx="6" fill="#3DDC84"/><rect x="112" y="72" width="76" height="10" rx="5" fill="#ffffff44"/><rect x="112" y="88" width="50" height="10" rx="5" fill="#ffffff33"/></svg></a>
 <div class="bng">${BN.map(b=>`<a class="bn" href="${b[4]}"><div class="t"><em>${b[0]}</em><b>${b[1]}</b><span>${b[2]}</span></div>${art(b[3])}</a>`).join('')}</div></div>`; }
