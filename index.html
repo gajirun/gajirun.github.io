@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런하다 — 실시간 코칭 프로그램 · 대회 일정 · 러닝 사전</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런하다 — 실시간 코칭 프로그램"><meta property="og:description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서."><meta property="og:url" content="https://gajirun.net/"><meta property="og:image" content="https://gajirun.net/img/og/home.jpg">
 <meta name="description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261217f"><link rel="stylesheet" href="/assets/main.css?v=20261217f"><link rel="stylesheet" href="/assets/rank.css?v=20261217f"><link rel="stylesheet" href="/assets/share.css?v=20261217f">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261217g"><link rel="stylesheet" href="/assets/main.css?v=20261217g"><link rel="stylesheet" href="/assets/rank.css?v=20261217g"><link rel="stylesheet" href="/assets/share.css?v=20261217g">
 <style>:root{--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55}
 .mrk h2 a{float:right;font-size:13px;font-weight:700;color:#5B2D86;margin-top:6px}.mrk .rtab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mrk .rtab button{flex:none}
 .mrkf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.mrkf a{font-size:14px;font-weight:800;color:#5B2D86}.mrkf .shbtn2{border:1px solid #E4DAEE;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:#5B2D86;cursor:pointer}
@@ -78,6 +78,9 @@
  .A .disc{grid-template-columns:1fr 1fr;gap:8px 12px}.A .disc div{border-top:1px solid #1B1424;padding-top:6px}.A .disc small,.A .disc em{font-size:11px}.A .disc b{font-size:13.5px;line-height:1.35}
  .A .disc a{border-top:1px solid #1B1424;padding-top:6px}
  .A form.mcin{display:grid;grid-template-columns:1.45fr .85fr 1.05fr auto;gap:6px;align-items:end}.A form.mcin label{font-size:10.5px;white-space:nowrap;gap:2px;min-width:0}.A form.mcin input,.A form.mcin select{font-size:14px;padding:8px 6px;border-radius:10px;width:100%;min-width:0}.A form.mcin select{font-size:13.5px;padding:8px 2px 8px 6px}.A form.mcin .pcw{display:none}.A form.mcin button{padding:9px 12px;font-size:14px;border-radius:10px}.A .mcg{font-size:12px;margin-top:6px}
+ .A .bnapp.ad{height:632px}.A .bnapp.ad .astage{inset:272px 0 0 0}   /* 2026-12-15 사용자 지시: 베타 안내 보기~휴대폰 간격 118px→30px(1/4) */
+ .A .mbig{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:8px 12px;border-radius:12px}.A .mbig small{flex:1 1 100%;font-size:11px}.A .mbig b{display:inline;font-size:20px;line-height:1.2}.A .mbig span{font-size:11px}   /* 대회 기록 예측 카드 작게 */
+ .A .mps{gap:5px;margin-top:6px}.A .mps div{display:flex;justify-content:space-between;gap:4px;align-items:baseline;padding:5px 8px;font-size:11px;border-radius:8px}.A .mps b{display:inline;font-size:13px}
  .A .tick{flex-wrap:nowrap;margin-top:18px;border-radius:12px}.A .tick div{flex:1 1 0;min-width:0;padding:9px 8px;border-top:none;border-left:1px solid #ffffff1f}.A .tick div:first-child{border-left:none}.A .tick b{font-size:17px;margin-top:0!important;white-space:nowrap}.A .tick b small{font-size:10.5px;margin-left:1px}.A .tick span{font-size:10.5px;line-height:1.3;display:block;white-space:nowrap}.A .tick .lg{display:none}.A .tick .sh{display:inline}
 }
 .tick em{font-style:normal}.tick .sh{display:none}
@@ -95,7 +98,7 @@
 <div id="bns"></div>
 <div id="shm"></div>
 <div class="ft">가지런하다 · 대회 목록은 매일 자동 갱신(<span id="src">마라톤온라인</span>) · <a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영해요</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>
-<script src="/assets/data.js?v=20261217f"></script><script src="/assets/rank.js?v=20261217f"></script><script src="/assets/beta.js?v=20261217f"></script><script src="/assets/dict.js?v=20261217f"></script><script src="/assets/calc.js?v=20261217f"></script><script src="/assets/notice.js?v=20261217f"></script>
+<script src="/assets/data.js?v=20261217g"></script><script src="/assets/rank.js?v=20261217g"></script><script src="/assets/beta.js?v=20261217g"></script><script src="/assets/dict.js?v=20261217g"></script><script src="/assets/calc.js?v=20261217g"></script><script src="/assets/notice.js?v=20261217g"></script>
 <script>
 GJ.mount('/');
 const F={c:'10km',a:'서울',d:'any'}; let R=null, SITE=null, NC=null;
