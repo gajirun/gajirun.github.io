@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코스 추천 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="코스 추천 — 가지런하다"><meta property="og:description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요."><meta property="og:url" content="https://gajirun.net/course/"><meta property="og:image" content="https://gajirun.net/img/og/course.jpg">
 <meta name="description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261217j"><link rel="stylesheet" href="/assets/sub.css?v=20261217j">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261217k"><link rel="stylesheet" href="/assets/sub.css?v=20261217k">
 <style>
 .cw{position:relative;height:max(620px,calc(100vh - 110px));height:max(620px,calc(100dvh - 110px));border-radius:16px;overflow:hidden;border:1px solid var(--line)}#map{position:absolute;inset:0;background:#E8F1E5}
 .cl{position:absolute;left:14px;top:14px;width:320px;max-height:calc(100% - 36px);overflow:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:18px;box-shadow:0 6px 20px #22102f22;padding:12px 14px;z-index:3}
@@ -38,7 +38,7 @@
 @media(max-width:760px){.va .pnl,.vb .pnl{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;border-radius:0;box-shadow:none}.cw{height:auto}#map{position:relative;height:62vh}.vb .strip{position:relative;left:auto;right:auto;bottom:auto;padding:10px 0}.vc .pop{position:relative;transform:none;left:auto;width:auto;margin:10px 0}}
 </style><script>document.documentElement.classList.add('js')</script><style>html.js #page:not(.on){display:none}</style><link rel="canonical" href="https://gajirun.net/course/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "가지런하다", "item": "https://gajirun.net/"}, {"@type": "ListItem", "position": 2, "name": "코스 추천", "item": "https://gajirun.net/course/"}]}</script></head><body>
 <div id="page"><h1 class="sh1">코스 추천</h1><div id="root"></div></div>
-<script src="/assets/data.js?v=20261217j"></script>
+<script src="/assets/data.js?v=20261217k"></script>
 <script>
 const V='c';   /* 2026-12-14 사용자 선택 다안: 지도 위 정보창 + 지도 아래 표 */
 GJ.sub({cur:'/course/',title:'코스 추천',desc:'가지런 회원이 뛰고 관리자가 확인한 코스 · 개인 위치는 싣지 않아요',menu:GJ.MENU.course,on:0});
@@ -53,21 +53,21 @@ const day=c=>{ const t=c.at?new Date(c.at):null; return t&&!isNaN(t)?`${t.getFul
 function plan(c,T){ if(!(T>0))return ''; if(c.kind==='loop'){ const n=Math.floor(T/c.km+1e-9), rem=T-n*c.km; if(n<1)return `한 바퀴(${kmT(c.km)}km)가 목표보다 길어요`; return `<b>${n}바퀴</b>${rem>=0.05?` + ${kmT(rem)}km`:''}면 ${f1(T)}km`; }
   const half=T/2; if(half<=c.km)return `<b>${f1(half)}km</b> 가서 되돌아오면 ${f1(T)}km`; return `끝에서 끝까지 왕복 ${f1(c.km*2)}km — <b>${(T/(c.km*2)).toFixed(1)}번</b>이면 ${f1(T)}km`; }
 const go=c=>{ const p=c.pts[0]; return `https://map.kakao.com/link/to/${encodeURIComponent(nmBy(c.name).nm)},${p.lat.toFixed(6)},${p.lon.toFixed(6)}`; };
-const card=c=>`<div class="ccard${sel===c.id?' on':''}" data-id="${GJ.esc(c.id)}" tabindex="0"><h3>${GJ.esc(nmBy(c.name).nm)}</h3><div><span class="km">${kmT(c.km)}km</span> · 좋아요 ${c.likes||0}</div>${chips(c)}<div class="mt">${GJ.esc(c.users||'')} 뛴 길 · ${day(c)} 등록</div></div>`;
+const card=c=>`<div class="ccard${sel===c.id?' on':''}" data-id="${GJ.esc(c.id)}" tabindex="0"><h3>${GJ.esc(nmBy(c.name).nm)}</h3><div><span class="km">${kmT(c.km)}km</span> · 좋아요 ${c.likes||0} · 달린 ${(+c.runs||0).toLocaleString('ko-KR')}회</div>${chips(c)}<div class="mt">${GJ.esc(c.users||'')} 뛴 길 · ${day(c)} 등록</div></div>`;
 let T=5;
 const detail=c=>{ const t=c.tg, by=nmBy(c.name).by; return `<div class="dt"><h2>${GJ.esc(nmBy(c.name).nm)}</h2>${by?`<div class="by">${GJ.esc(by)} · 회원 추천 · ${day(c)} 등록</div>`:''}
-  <div class="big"><div><b>${kmT(c.km)}km</b><small>${shape(c)}</small></div><div><b>${c.likes||0}</b><small>좋아요</small></div><div><b>${t.x==null?'—':t.x===0?'0':t.x}</b><small>신호등·건널목</small></div></div>
+  <div class="big"><div><b>${kmT(c.km)}km</b><small>${shape(c)}</small></div><div><b>${c.likes||0}</b><small>좋아요</small></div><div><b>${(+c.runs||0).toLocaleString('ko-KR')}</b><small>달린 횟수</small></div><div><b>${t.x==null?'—':t.x===0?'0':t.x}</b><small>신호등·건널목</small></div></div>
   <div class="cft"><div>모양<b>${shape(c)}</b></div><div>길 종류<b>${t.r?CT.R[t.r]:'정보 없음'}</b></div><div>신호등·건널목<b class="${t.x===0?'g':t.x>0?'wa':''}">${t.x==null?'정보 없음':t.x===0?'없음 · 멈춤 없이':t.x+'곳'}</b></div><div>경사 · 터널<b>${[t.g?CT.G[t.g]:null,t.t==null?null:t.t?'터널 있음':'터널 없음'].filter(Boolean).join(' · ')||'정보 없음'}</b></div><div>뛴 사람<b>${GJ.esc(c.users||'—')}</b></div><div>올린 날<b>${day(c)}</b></div></div>
   <div class="plan">목표 <input class="tk" inputmode="decimal" value="${T}">km → ${plan(c,T)}</div>
   <div class="acts"><a class="p" href="${go(c)}" target="_blank" rel="noopener">출발점 길찾기</a><button type="button" class="s" data-share="${GJ.esc(c.id)}">퍼가기</button></div><div class="cshr" hidden></div></div>`; };
 let C=[], sel='', map=null, lines={}, marks=[], sort='like', q='', step='list', F=new Set();
 /* 체크박스 — 신호등 없음 · 터널 없음 + 코스 올릴 때 조사하는 항목(모양·길 종류·경사) (2026-12-14 사용자 지정) */
 const FL=[['x0','신호등 없음',c=>c.tg.x===0],['t0','터널 없음',c=>c.tg.t===0],['loop','한 바퀴',c=>(c.tg.s||(c.kind==='loop'?'loop':''))==='loop'],['oab','왕복',c=>c.tg.s==='oab'],['track','트랙',c=>c.tg.r==='track'],['ded','전용길',c=>c.tg.r==='ded'],['park','공원길',c=>c.tg.r==='park'],['side','일반 보도',c=>c.tg.r==='side'],['flat','평지',c=>c.tg.g==='flat'],['roll','약간 언덕',c=>c.tg.g==='roll'],['hill','언덕 많음',c=>c.tg.g==='hill']];
-const sorted=()=>C.slice().sort((a,b)=>sort==='km'?a.km-b.km:(b.likes-a.likes)||a.km-b.km).filter(c=>!q||c.name.includes(q)).filter(c=>[...F].every(k=>{ const f=FL.find(x=>x[0]===k); return !f||f[2](c); }));
-const tgl=()=>`<div class="tg"><button type="button" data-s="like" class="${sort==='like'?'on':''}">추천순</button><button type="button" data-s="km" class="${sort==='km'?'on':''}">거리순</button></div>`;
+const sorted=()=>C.slice().sort((a,b)=>sort==='km'?a.km-b.km:sort==='run'?(b.runs-a.runs)||(b.likes-a.likes)||a.km-b.km:(b.likes-a.likes)||a.km-b.km).filter(c=>!q||c.name.includes(q)).filter(c=>[...F].every(k=>{ const f=FL.find(x=>x[0]===k); return !f||f[2](c); }));
+const tgl=()=>`<div class="tg"><button type="button" data-s="like" class="${sort==='like'?'on':''}">추천순</button><button type="button" data-s="km" class="${sort==='km'?'on':''}">거리순</button><button type="button" data-s="run" class="${sort==='run'?'on':''}">달린 횟수순</button></div>`;
 /* 목록 부분만 — 검색칸에 글자를 칠 때는 이것만 다시 그림 (2026-12-14 버그: 칠 때마다 검색칸까지 새로 그려서 한글이 'ㅂㅜㅍㅕㅇ'처럼 흩어짐) */
 const listH=L=>`<div class="hd2"><span>코스 <b>${L.length}곳</b>${L.length<C.length?` / 전체 ${C.length}곳`:''}</span>${F.size||q?'<button type="button" class="back" data-clr="1">조건 지우기</button>':''}</div>
-   <div class="crl">${L.length?L.map((x,i)=>`<div class="crw${sel===x.id?' on':''}" data-id="${GJ.esc(x.id)}" tabindex="0"><em>${i+1}</em><b>${GJ.esc(nmBy(x.name).nm)}</b><span class="k">${kmT(x.km)}km</span><span class="cc">${chips(x).replace('<div class="chips">','').replace(/<\/div>$/,'')}</span><span class="l">좋아요 ${x.likes||0}</span></div>`).join(''):'<p class="cn">조건에 맞는 코스가 없어요</p>'}</div>`;
+   <div class="crl">${L.length?L.map((x,i)=>`<div class="crw${sel===x.id?' on':''}" data-id="${GJ.esc(x.id)}" tabindex="0"><em>${i+1}</em><b>${GJ.esc(nmBy(x.name).nm)}</b><span class="k">${kmT(x.km)}km</span><span class="cc">${chips(x).replace('<div class="chips">','').replace(/<\/div>$/,'')}</span><span class="l">좋아요 ${x.likes||0} · 달린 ${(+x.runs||0).toLocaleString('ko-KR')}회</span></div>`).join(''):'<p class="cn">조건에 맞는 코스가 없어요</p>'}</div>`;
 function render(){ const r=document.getElementById('root'), L=sorted(), c=C.find(x=>x.id===sel);
   if(V==='a') r.innerHTML=`<div class="va"><div class="cw"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div><div class="pnl">${step==='detail'&&c?`<button type="button" class="back" data-back="1">‹ 코스 목록</button>${detail(c)}`:`<div class="hd2"><span>코스 <b>${L.length}곳</b></span></div>${tgl()}${L.map(card).join('')}`}</div></div></div>`;
   if(V==='b') r.innerHTML=`<div class="vb"><div class="cw"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div><div class="pnl">${c?detail(c):''}</div><div class="strip">${L.map(card).join('')}</div></div></div>`;
