@@ -54,10 +54,9 @@ function play(app,film,{loop,onEnd}){ const T=[], at=(ms,f)=>T.push(setTimeout(f
   scene(); return { stop(){ stopped=true; clr(); try{v.pause()}catch(e){} }, start(){ if(!stopped)return; stopped=false; scene(); }, end(){ clr(); i=S.length; stopped=false; scene(); } }; }
 const bubH=()=>`<div class="abub"><i>${spk}</i><span>${esc(COACH)}</span></div>`;
 GJ.betaBanner=function(box){ if(!box||box.dataset.b)return; box.dataset.b=1; box.classList.add('ad');
-  const ph=box.querySelector('.bnph');   /* 동작 줄이기(RM) 켠 PC도 폰·단추가 보이게 — 예전엔 여기서 끝나 폰·누르기가 통째로 빠졌음(2026-12-15) */
+  const ph=box.querySelector('.bnph');   /* 동작 줄이기(윈도우 애니메이션 끔) PC에서도 다른 PC와 똑같이 자동 재생 — 예전엔 여기서 끝나 폰·누르기가 빠졌고, 멈춘 채 두면 사용자가 원치 않음(2026-12-15). 멈춤 단추는 그대로 */
   ph.outerHTML=`<div class="astage"><div class="aglow"></div>${rigH()}</div>${bubH()}<div class="atag"></div><div class="apts"></div>${cryH(false)}<button type="button" class="actl" aria-label="멈춤">❚❚ 멈춤</button>`;
   let ss=play(box,false,{loop:true}), p=false; const ctl=box.querySelector('.actl');
-  if(RM){ p=true; setTimeout(()=>{ if(p)ss.stop(); },1300); ctl.textContent='▶ 재생'; ctl.setAttribute('aria-label','재생'); }   /* 저절로 움직이지 않고 첫 장면에서 멈춤 · 재생은 직접 */
   ctl.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); p=!p; if(p)ss.stop(); else ss.start(); ctl.textContent=p?'▶ 재생':'❚❚ 멈춤'; ctl.setAttribute('aria-label',p?'재생':'멈춤'); });
   if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(p)return; if(en.isIntersecting)ss.start(); else ss.stop(); })).observe(box); }
   box.addEventListener('click',e=>{ if(e.target.closest('.actl'))return; e.preventDefault(); ss.stop(); film(()=>{ if(!p)ss.start(); }); });

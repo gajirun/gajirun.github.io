@@ -92,7 +92,7 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .bx{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-weight:900;font-size:17px;cursor:pointer;z-index:6}
 .bskip{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);background:none;border:1px solid #ffffff77;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
 @media(max-width:720px){.bnph{height:230px;align-items:flex-end}.bphone{width:auto;height:96%;max-width:none}.bx{right:-6px}}
-@media (prefers-reduced-motion:reduce){.bsl,.bcry,.bcap{transition:none}}
+
 /* 슬라이드 그림에는 예전 배너 그림 규칙(.bnph img: 폭 46%·테두리)이 걸리지 않게 */
 .bnph .bsl{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
 
@@ -142,7 +142,7 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .askip{position:absolute;bottom:18px;left:46px;z-index:11;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
 @media(max-width:720px){.bnapp.ad{height:720px}.bnapp.ad .t{width:auto;height:auto;padding:24px}.bnapp.ad .astage{inset:330px 0 0 0}.arig{width:230px;height:480px;top:10px}.apts{left:14px;right:14px;bottom:14px;align-items:stretch}.abub{left:14px;right:14px;top:auto;bottom:140px;max-width:none;font-size:14px}.bnapp.ad .atag{right:auto;left:24px;top:auto;bottom:auto}
  .afilm{height:94vh}.afilm .at{position:relative;width:auto;height:auto;padding:54px 22px 0}.asct h3{font-size:24px;margin-bottom:10px}.afilm .apt{font-size:13px;padding:7px 10px}.afilm .astage{inset:auto 0 0 0;height:46%}.afilm .arig{width:200px;height:420px;top:8px}.afilm .abub{left:16px;right:16px;bottom:30%;top:auto;font-size:15px}.aprog{left:22px}.askip{left:22px}}
-@media (prefers-reduced-motion:reduce){.arig,.ahl,.apt,.acry,.acry video,.asct,.abub,.awarn{transition:none;animation:none}.aglow{animation:none}}
+
 
 @media(max-width:720px){.bnapp.ad .atag{display:none}.bnapp.ad .astage{inset:360px 0 0 0}.bnapp.ad .abub{bottom:150px}}
 
@@ -154,7 +154,7 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .ascr img.i2{opacity:0;transition:opacity 1s ease}.ascr img.i2.on{opacity:1}
 .ascr video.iv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1E1729;opacity:0;transition:opacity .5s ease}.ascr video.iv.on{opacity:1}
 @keyframes rpulse{0%,100%{filter:none}50%{filter:brightness(1.22)}}.ascr img.pulse{animation:rpulse 2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.ascr img.pulse{animation:none}}
+
 .ahl{display:none!important}
 @media(min-width:721px){.afilm .abub{right:auto;left:4%;top:auto;bottom:15%;max-width:360px}}
 
