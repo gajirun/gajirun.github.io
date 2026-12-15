@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>베타 테스터 모집 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png">
+<meta name="robots" content="noindex"><meta property="og:title" content="가지런 베타 테스터 모집"><meta property="og:description" content="14일만 깔아 두면 출시에 큰 도움이 돼요 · 안드로이드">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261217c"><link rel="stylesheet" href="/assets/sub.css?v=20261217c">
+<style>/* 2026-12-15 사용자 선택: /beta/ 나안 — 할 일·이유·지킬 것을 버튼 위에, 단계는 '확인' 눌러야 다음이 열림 */
+.bt{max-width:560px;margin:18px auto 40px;padding:0 16px}
+.bh{background:linear-gradient(160deg,#3A1B55,#5B2D86);color:#fff;border-radius:18px;padding:18px 18px 16px}
+.bh .ey{font-size:13px;font-weight:800;color:#E9D8FF}.bh h1{font-size:25px;line-height:1.35;margin:6px 0 0;color:#fff}
+.bh .cnt{display:flex;justify-content:space-between;font-size:13px;margin-top:12px;color:#E9D8FF}.bh .cnt b{color:#fff}
+.bh .bar{height:8px;border-radius:5px;background:#ffffff33;margin-top:6px;overflow:hidden}.bh .bar i{display:block;height:8px;background:#FEE500;border-radius:5px}
+.bb{background:#F6F2FA;border-radius:14px;padding:13px 15px;margin-top:12px;font-size:14px;line-height:1.65;color:#3B2F47}.bb b{color:#3A1B55}.bb ul{margin:4px 0 0;padding-left:18px}.bb li{margin:2px 0}
+.sp{border:1.5px solid #EAE3F1;border-radius:14px;padding:12px 14px;margin-top:10px;background:#fff}
+.sp .h{display:flex;gap:9px;align-items:center;font-weight:900;font-size:15.5px;color:#24132F}.sp .h em{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:#5B2D86;color:#fff;text-align:center;line-height:26px;font-size:13px}
+.sp p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4A3F57}
+.sp.on{border:2px solid #5B2D86}.sp.off{opacity:.4}.sp.ok{background:#EAF7EF;border-color:#BFE5CD}.sp.ok .h em{background:#1E7B46}
+.sp a.b,.sp button.b{display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:12px;padding:12px;margin-top:9px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:0;background:#5B2D86;color:#fff;text-decoration:none}
+.sp .o{background:#fff!important;color:#5B2D86!important;border:1.5px solid #5B2D86!important}
+.sp .re{font-size:13px;color:#5B2D86;font-weight:700;margin-top:6px;display:inline-block;text-decoration:none}
+.dn{background:#EAF7EF;border-radius:14px;padding:14px;margin-top:12px;font-size:14px;line-height:1.6;color:#1E5B36}.dn b{display:block;font-size:16px}
+.dn button{border:0;background:none;color:#5B2D86;font:inherit;font-weight:700;padding:0;margin-top:6px;cursor:pointer}
+.fq{margin-top:16px}.fq div{border-top:1px solid #EEE7F4;padding:10px 0;font-size:13.5px;color:#4A3F57}.fq b{display:block;font-size:14px;color:#24132F}
+</style></head><body>
+<main class="bt" id="bt">
+<div class="bh"><div class="ey">베타 테스터 모집 · 안드로이드</div><h1>14일만 깔아 두면<br>출시에 큰 도움이 돼요</h1><div id="cnt"></div></div>
+<div class="bb"><b>하실 일</b><br>플레이 스토어에서 가지런 테스트 버전을 받아 평소처럼 쓰시면 돼요. 아래 내용을 읽고 1·2·3을 순서대로 눌러 주세요.</div>
+<div class="bb"><b>왜 필요한가요</b><br>구글은 새 앱을 출시하기 전에 테스터 12명 이상이 14일 동안 앱을 설치해 두도록 정해 두었어요. 이 조건을 채워야 출시 신청을 할 수 있어요.</div>
+<div class="bb"><b>지켜 주실 것</b><ul><li>안드로이드 폰만 돼요</li><li>14일 동안 앱을 지우지 말고, 테스트에서도 나가지 말아 주세요. 중간에 빠지시면 제가 다시 14일이라는 귀중한 시간을 기다려야 합니다.</li><li>지금 가지런을 쓰고 계시면 먼저 지워 주세요. 기존 기록은 지워지지 않아요.</li><li>불편한 점은 앱 '후기·제안'이나 카톡으로</li></ul></div>
+<div id="steps"></div>
+<div class="fq"><div><b>아이폰은요?</b>아직 안 돼요. 안드로이드만 테스트해요.</div><div><b>그룹에 가입하면 메일이 오나요?</b>아니요. 이 그룹으로는 메일을 보내지 않아요.</div><div><b>돈이 드나요?</b>무료예요.</div></div>
+</main>
+<script src="/assets/data.js?v=20261217c"></script>
+<script>
+GJ.mount('/beta/'); document.getElementById('bt').insertAdjacentHTML('afterend',GJ.foot());
+const PKG='io.github.krudans.gajirun';
+const S=[
+ {t:'테스터 모임 가입',d:'플레이 스토어와 같은 구글 계정으로 가입해 주세요. 명단에 내 계정을 올리는 단계예요.',go:'구글 그룹 가입하기',again:'구글 그룹 다시 열기',ok:'가입했어요 ✓',after:"구글 그룹 화면에서 '그룹 가입'을 누르고 돌아와 주세요.",u:'https://groups.google.com/g/gajirun-testers'},
+ {t:'테스터 되기',d:"가입한 계정으로 '테스터 되기'를 눌러 주세요.",go:'테스터 되기',again:'테스터 화면 다시 열기',ok:'테스터가 됐어요 ✓',after:"열린 화면에서 '테스터 되기'를 누르고 돌아와 주세요. 안 되면 1번 가입이 안 된 거예요.",u:'https://play.google.com/apps/testing/'+PKG},
+ {t:'플레이 스토어에서 설치',d:'지금 가지런이 깔려 있으면 먼저 지운 뒤 설치해 주세요.',go:'플레이 스토어 열기',again:'플레이 스토어 다시 열기',ok:'설치했어요 ✓',after:'설치를 마치고 돌아와 주세요.',u:'https://play.google.com/store/apps/details?id='+PKG}];
+let st={s:0,p:0}; try{ st=Object.assign(st,JSON.parse(localStorage.getItem('gj_beta')||'{}')); }catch(e){}
+const save=()=>{ try{ localStorage.setItem('gj_beta',JSON.stringify(st)); }catch(e){} };
+function draw(){ const el=document.getElementById('steps');
+  el.innerHTML=S.map((x,i)=>{ if(i<st.s) return `<div class="sp ok"><div class="h"><em>✓</em>${x.t}</div><a class="re" href="${x.u}" target="_blank" rel="noopener">다시 열기</a></div>`;
+    if(i>st.s) return `<div class="sp off"><div class="h"><em>${i+1}</em>${x.t}</div></div>`;
+    return `<div class="sp on"><div class="h"><em>${i+1}</em>${x.t}</div><p>${st.p?x.after:x.d}</p>${st.p?`<a class="b o" href="${x.u}" target="_blank" rel="noopener">${x.again}</a><button class="b" data-ok>${x.ok}</button>`:`<a class="b" href="${x.u}" target="_blank" rel="noopener" data-go>${x.go}</a>`}</div>`; }).join('')
+  +(st.s>=S.length?`<div class="dn"><b>고마워요! 테스터가 됐어요</b>14일 동안 앱을 지우지 말고 평소처럼 써 주세요. 불편한 점은 앱 '후기·제안'이나 카톡으로 알려 주세요.<br><button data-reset>처음부터 다시 보기</button></div>`:''); }
+document.getElementById('steps').addEventListener('click',e=>{ const t=e.target.closest('[data-go],[data-ok],[data-reset]'); if(!t)return;
+  if(t.hasAttribute('data-go')){ st.p=1; save(); setTimeout(draw,50); }
+  else if(t.hasAttribute('data-ok')){ st.s++; st.p=0; save(); draw(); }
+  else { st={s:0,p:0}; save(); draw(); } });
+draw();
+/* 테스터 수 = 관리자 페이지에서 넣은 숫자(catalog/ranking.beta) — 없으면 띠를 숨김 */
+(async()=>{ try{ const k=await GJ.doc('catalog/ranking'), b=k&&k.beta; if(!b||b.n==null)return; const n=+b.n||0, g=Math.max(+b.goal||12,n);   /* 2026-12-15 사용자: 12명 기준, 넘으면 13/13처럼 함께 늘림 */
+  document.getElementById('cnt').innerHTML=`<div class="cnt"><span>지금 테스터</span><b>${n} / ${g}명</b></div><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div>`; }catch(e){} })();
+</script></body></html>

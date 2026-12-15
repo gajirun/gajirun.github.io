@@ -30,7 +30,7 @@ GJ.weekend=()=>{ const t=GJ.today(), d=new Date(t+'T12:00:00+09:00'), add=(7-d.g
 /* 일부만 공개 — GJ.OPEN이 있으면 그 주소로 시작하는 곳만 열림. 미리보기: ?nv=A|B|C */
 /* 공개판은 아래 GJ_PUBLIC을 true로 — 열린 곳: 대회 일정 · 러닝 사전 · 공지사항 · 운영자 소개 · 계산기, 닫힌 메뉴는 나안(흐리게+준비 중) */
 GJ.PUBLIC=true;
-(()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/','/calc/','/runners/','/course/','/start/'];   /* 2026-12-14 사용자: 러닝 시작하기 공개 */   /* 2026-12-14 사용자: 코스 추천 공개 */   /* 2026-12-14 사용자: 랭킹 공개(메인·세부) */ GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
+(()=>{ const q=new URLSearchParams(location.search).get('nv'); if(GJ.PUBLIC||q){ GJ.OPEN=['/races/','/dict/','/notice/','/about/','/calc/','/runners/','/course/','/start/','/beta/'];   /* 2026-12-15 베타 테스터 모집(메뉴에는 없음, 주소로만) */   /* 2026-12-14 사용자: 러닝 시작하기 공개 */   /* 2026-12-14 사용자: 코스 추천 공개 */   /* 2026-12-14 사용자: 랭킹 공개(메인·세부) */ GJ.NV=q||'B'; GJ.NVQ=!!q; } })();
 /* 관리자 미리보기 (2026-12-14 사용자 요청: 비공개 페이지는 관리자가 모두 보고 고칠 수 있게) — /preview/ 에서 krudans@gmail.com 로그인한 브라우저만 */
 /* 2026-12-14 브랜드 공식 카피(앱 출시 이미지·스토어 대표 그림과 같은 말) — 사이트 어디서든 이것만 씀. 임의 문구 금지 */
 GJ.BRAND={name:'가지런하다',slogan:'내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램',sub:'무료 · 풀코스까지 맞춤 계획 · 근거 표시',beta:'지금은 출시 전 베타 테스트 중'};
