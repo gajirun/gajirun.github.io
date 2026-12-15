@@ -30,19 +30,20 @@ const rkPager=()=>{ const W=rkW(); if(!W)return ''; const b=rkB(), s=rkDt(b,-7),
 const rkCrit=()=>`<div class="rkcr"><h3>순위는 매주 월요일 05:00 기준으로 작성됩니다.</h3><p>월요일 05:00(한국 시각)까지 쌓인 기록으로 순위를 정하고, 한 주 동안 그대로 둡니다. 순위 변동은 바로 전 주 월요일 05:00 순위와 비교한 결과예요.</p><ul>
 <li><b>러닝 마일리지</b> 가지런 앱이 GPS로 기록한 달리기 거리의 합(주간·월·연·전체 중 골라 보기). 직접 입력·가져온 기록은 빼고, 사람이 뛸 수 없을 만큼 빠른 구간도 뺍니다.</li>
 <li><b>등급</b> 지금까지 달린 전체 거리로 정한 등급 순서.</li>
-<li><b>코스</b> 기준 시각까지 회원이 올린 코스가 받은 좋아요 수(전체).</li>
+<li><b>코스 달린 횟수</b> 가지런 러너들이 그 코스를 달린 횟수(앱에서 등록 코스를 뛴 기록을 저장할 때마다 1회).</li>
+<li><b>코스 좋아요</b> 기준 시각까지 회원이 올린 코스가 받은 좋아요 수(전체).</li>
 <li><b>땅 넓이</b> 기준 시각까지 달려서 넓힌 땅 전체의 넓이(km²).</li>
 <li><b>연속 달리기</b> 기준 시각까지 가지런 앱으로 달린 횟수를 모두 더한 값(누적 횟수). 직접 입력·가져온 기록은 빼요.</li>
 <li><b>대상</b> 앱에서 '러너 소개'에 동의한 회원만 보입니다.</li></ul>
 <div class="rkmvk"><i class="kp"><span class="mv up">▲3 상승</span> 지난주보다 3계단 오름</i> <i class="kp"><span class="mv dn">▼1 하락</span> 1계단 내림</i> <i class="kp"><span class="mv nw">새로 진입</span> 지난주엔 순위에 없음</i> <i class="kp"><span class="mv eq">변동 없음</span></i></div></div>`;
 const rkL=c=>{ const D=rkCats()[c[0]]; if(!D)return []; const a=c[3]?D[PER[per][0]]:(D.all||D); return Array.isArray(a)?a:[]; };
 const rkE=(c,i)=>rkL(c)[i]||null;
-const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${({lv:'기준 시각의 등급',crs:'기준 시각까지 받은 좋아요 전체',land:'기준 시각까지 넓힌 땅 전체',streak:'기준 시각까지 달린 횟수 전체'})[c[0]]}</span></div>`;
+const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${({lv:'기준 시각의 등급',crs:'기준 시각까지 받은 좋아요 전체',crsr:'기준 시각까지 러너들이 달린 횟수 전체',land:'기준 시각까지 넓힌 땅 전체',streak:'기준 시각까지 달린 횟수 전체'})[c[0]]}</span></div>`;
 const mvH=m=>!m?'<span class="mv eq">변동 없음</span>':m[0]==='up'?`<span class="mv up">▲${m[1]} 상승</span>`:m[0]==='dn'?`<span class="mv dn">▼${m[1]} 하락</span>`:m[0]==='nw'?'<span class="mv nw">새로 진입</span>':'<span class="mv eq">변동 없음</span>';
 const mvO=(c,i)=>{ const e=rkE(c,i); return e&&e.mv||['eq',0]; };
 const lvO=(c,i)=>{ const e=rkE(c,i); return e&&e.lv||''; };
 const fv=(c,i)=>{ const e=rkE(c,i); if(!e)return ''; const v=e.v;
-  if(c[0]==='lv')return v; if(c[0]==='crs')return `좋아요 ${(+v||0).toLocaleString('ko-KR')}개`;
+  if(c[0]==='lv')return v; if(c[0]==='crs')return `좋아요 ${(+v||0).toLocaleString('ko-KR')}개`; if(c[0]==='crsr')return `${(+v||0).toLocaleString('ko-KR')}회`;
   if(c[0]==='land')return (+v||0).toLocaleString('ko-KR',{maximumFractionDigits:3})+c[2];
   return (typeof v==='number'?v.toLocaleString('ko-KR'):GJ.esc(String(v)))+c[2]; };
 const nm=(c,i)=>{ const e=rkE(c,i); return e?GJ.esc(e.n||''):''; };
