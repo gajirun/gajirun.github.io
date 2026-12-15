@@ -34,7 +34,7 @@ const rkCrit=()=>`<div class="rkcr"><h3>순위는 매주 월요일 05:00 기준�
 <li><b>땅 넓이</b> 기준 시각까지 달려서 넓힌 땅 전체의 넓이(km²).</li>
 <li><b>연속 달리기</b> 기준 시각까지 가지런 앱으로 달린 횟수를 모두 더한 값(누적 횟수). 직접 입력·가져온 기록은 빼요.</li>
 <li><b>대상</b> 앱에서 '러너 소개'에 동의한 회원만 보입니다.</li></ul>
-<div class="rkmvk"><span class="mv up">▲3 상승</span> 지난주보다 3계단 오름 <span class="mv dn">▼1 하락</span> 1계단 내림 <span class="mv nw">새로 진입</span> 지난주엔 순위에 없음 <span class="mv eq">변동 없음</span></div></div>`;
+<div class="rkmvk"><i class="kp"><span class="mv up">▲3 상승</span> 지난주보다 3계단 오름</i> <i class="kp"><span class="mv dn">▼1 하락</span> 1계단 내림</i> <i class="kp"><span class="mv nw">새로 진입</span> 지난주엔 순위에 없음</i> <i class="kp"><span class="mv eq">변동 없음</span></i></div></div>`;
 const rkL=c=>{ const D=rkCats()[c[0]]; if(!D)return []; const a=c[3]?D[PER[per][0]]:(D.all||D); return Array.isArray(a)?a:[]; };
 const rkE=(c,i)=>rkL(c)[i]||null;
 const perBar=c=>c[3]?`<div class="rper">${PER.map((p,i)=>`<button type="button" data-p="${i}" class="${i===per?'on':''}">${p[1]}</button>`).join('')}</div>`:`<div class="rper"><span>${({lv:'기준 시각의 등급',crs:'기준 시각까지 받은 좋아요 전체',land:'기준 시각까지 넓힌 땅 전체',streak:'기준 시각까지 달린 횟수 전체'})[c[0]]}</span></div>`;

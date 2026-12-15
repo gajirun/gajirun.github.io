@@ -262,3 +262,5 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .vtryb>.vin>input,.vtryb>.vin>select{max-width:100%;min-width:0}
 @media(max-width:1080px){.vtryb>.vin{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}.vtryb>.vin>span{flex:0 0 100%}.vtryb>.vin>select{max-width:100%}}
 /* 2026-12-15 태블릿(721~1080px)에서 위 메뉴가 화면 밖으로 넘치던 것: 메뉴 버튼(☰)으로 바꾸는 폭을 720→1080px */@media(max-width:1080px){.nav{display:none}.burger{display:block}}
+
+#page .vout{text-wrap:balance}

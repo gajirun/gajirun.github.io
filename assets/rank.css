@@ -22,3 +22,6 @@
 .rkpg button:disabled{opacity:.35;cursor:default}.rkpg button:not(:disabled):hover{background:#F6F0FB}
 .rkpgm{text-align:center;min-width:0}.rkpgm b{display:block;font-size:15px;color:#3E1E5E}.rkpgm small{font-size:12px;color:var(--ink3)}
 @media(max-width:560px){.rkpg button{padding:7px 10px;font-size:12.5px}.rkpgm b{font-size:13.5px}.rkr{grid-template-columns:28px 1fr auto 74px}}
+
+/* 2026-12-15 폰 360px: 주 이동 버튼 사이 가운데 칸이 110px로 좁아 날짜·설명이 4줄로 끊기던 것 → 가운데 칸을 윗줄 전체로 */@media(max-width:440px){.rkpg{grid-template-columns:1fr 1fr}.rkpg .rkpgm{grid-column:1/-1;grid-row:1}.rkpg>button:last-child,.rkpg>a:last-child{justify-self:end}.rkpg>button:first-child,.rkpg>a:first-child{justify-self:start}}
+.rkmvk i.kp{font-style:normal;white-space:nowrap;display:inline-block}
