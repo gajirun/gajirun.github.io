@@ -9,6 +9,7 @@
 .bh .cnt{display:flex;justify-content:space-between;font-size:13px;margin-top:12px;color:#E9D8FF}.bh .cnt b{color:#fff}
 .bh .bar{height:8px;border-radius:5px;background:#ffffff33;margin-top:6px;overflow:hidden}.bh .bar i{display:block;height:8px;background:#FEE500;border-radius:5px}
 .bb{background:#F6F2FA;border-radius:14px;padding:13px 15px;margin-top:12px;font-size:14px;line-height:1.65;color:#3B2F47}.bb b{color:#3A1B55}.bb ul{margin:4px 0 0;padding-left:18px}.bb li{margin:2px 0}
+.kkb{background:#FEE500;color:#191919;border-radius:14px;padding:13px 15px;margin-top:10px;font-size:14px;line-height:1.65}.kkb b{display:block;font-size:15.5px}.kkb ul{margin:4px 0 0;padding-left:18px}.kkb i{font-style:normal;font-weight:800;background:#fff;border-radius:6px;padding:0 5px}.kkb button{margin-top:9px;border:0;border-radius:10px;padding:9px 13px;font:inherit;font-weight:800;background:#191919;color:#FEE500;cursor:pointer}
 .sp{border:1.5px solid #EAE3F1;border-radius:14px;padding:12px 14px;margin-top:10px;background:#fff}
 .sp .h{display:flex;gap:9px;align-items:center;font-weight:900;font-size:15.5px;color:#24132F}.sp .h em{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:#5B2D86;color:#fff;text-align:center;line-height:26px;font-size:13px}
 .sp p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4A3F57}
@@ -25,8 +26,8 @@
 </style></head><body>
 <main class="bt" id="bt">
 <div class="bh"><div class="ey">베타 테스터 모집 · 안드로이드</div><h1>무료 러닝코칭 앱 _ 가지런<br>출시 베타테스터 모집</h1><div id="cnt"></div></div>
-<div class="bb"><b>왜 필요한가요</b><br>구글은 새 앱을 출시하기 전에 테스터 12명 이상이 14일 동안 앱을 설치해 두도록 정해 두었어요. 이 조건을 채워야 출시 신청을 할 수 있어요.</div>
 <div id="steps"></div>
+<div class="bb"><b>왜 필요한가요</b><br>구글은 새 앱을 출시하기 전에 테스터 12명 이상이 14일 동안 앱을 설치해 두도록 정해 두었어요. 이 조건을 채워야 출시 신청을 할 수 있어요.</div>
 <div class="fq"><div><b>아이폰은요?</b>아직 안 돼요. 안드로이드만 테스트해요.</div><div><b>그룹에 가입하면 메일이 오나요?</b>아니요. 이 그룹으로는 메일을 보내지 않아요.</div><div><b>돈이 드나요?</b>무료예요.</div></div>
 </main>
 <script src="/assets/data.js?v=20261217m"></script>
@@ -48,7 +49,7 @@ function nextPage(){ if(st.s<1){ st.s=1; st.p=0; }
   if(!window.__np){ window.__np=1; /* 12-16 첫 화면에서 '하실 일'·'지켜 주실 것' 칸을 뺐다(사용자 지시) — 15명 모인 뒤 화면은 예전대로 두 칸을 만들어 넣는다 */
   const mk=()=>{ const e=document.createElement('div'); e.className='bb'; return e; }, bb=[mk(),null,mk()];
   bb[0].innerHTML='<b>하실 일</b><br>15명이 다 모였어요. 아래 2·3번을 순서대로 하면 바로 설치돼요.';
-  document.querySelector('.bb').replaceWith(bb[0]);
+  document.querySelector('.bb').remove(); document.getElementById('steps').before(bb[0]);   /* 12-16 '왜 필요한가요'가 단계 아래로 내려가 자리를 단계 위로 */
   bb[2].innerHTML="<b>지켜 주실 것</b><ul><li>14일 동안 앱을 지우지 말고, 테스트에서도 나가지 말아 주세요. 중간에 빠지시면 제가 다시 14일이라는 귀중한 시간을 기다려야 합니다.</li><li>지금 가지런을 쓰고 계시면 먼저 지워 주세요. 기존 기록은 지워지지 않아요.</li><li>달릴 때 평소처럼 써 주세요</li><li>불편한 점은 앱 '후기·제안'이나 카톡으로</li></ul>";
   const stp=document.getElementById('steps'); stp.after(bb[2]);
   const cal=document.createElement('div'); cal.className='bb'; cal.id='cal'; stp.after(cal);
@@ -56,12 +57,12 @@ function nextPage(){ if(st.s<1){ st.s=1; st.p=0; }
   document.getElementById('cal').innerHTML='<b>14일 달력</b><div class="cal">'+[...Array(14)].map((_,k)=>`<i class="${st.d0&&k+1>day?'f':''}${st.d0&&k+1===day?' t':''}${!st.d0&&k===0?' t':''}">${k+1}</i>`).join('')+'</div><p style="margin:6px 0 0;font-size:13.5px;color:#4A3F57">설치한 날부터 14일 동안 지우지 않으면 돼요.</p>'; } try{ st=Object.assign(st,JSON.parse(localStorage.getItem('gj_beta')||'{}')); }catch(e){}
 const save=()=>{ try{ localStorage.setItem('gj_beta',JSON.stringify(st)); }catch(e){} };
 function draw(){ const el=document.getElementById('steps');
-  if(OPEN_N===1){ el.innerHTML=`<div class="sp on"><div class="h"><em>1</em>${S[0].t}</div><p>${S[0].d}</p><a class="b" href="${S[0].u}" target="_blank" rel="noopener">${S[0].go}</a></div><div class="wait"><b>다음 단계는 15명이 모이면 보내 드려요</b>테스터 되기 · 설치 방법을 카톡으로 따로 알려 드릴게요.</div>`; return; }
+  if(OPEN_N===1){ el.innerHTML=`<div class="sp on"><div class="h"><em>1</em>${S[0].t}</div><p>${S[0].d}</p><a class="b" href="${S[0].u}" target="_blank" rel="noopener">${S[0].go}</a></div><div class="kkb"><b>가입하기가 안 열린다면</b><ul><li>카톡에서 여셨다면 오른쪽 아래 <i>⋮</i> → <i>다른 브라우저로 열기</i>를 눌러 크롬에서 열어 주세요. 카톡 안 화면에서는 구글 로그인이 막힐 수 있어요.</li><li>회사 인터넷처럼 구글 그룹이 막힌 곳이면 휴대폰 데이터로 열어 주세요.</li></ul><button type="button" data-copy>주소 복사</button></div><div class="wait"><b>다음 단계는 15명이 모이면 보내 드려요</b>테스터 되기 · 설치 방법을 카톡으로 따로 알려 드릴게요.</div>`; return; }
   el.innerHTML=S.map((x,i)=>{ if(i<st.s) return `<div class="sp ok"><div class="h"><em>✓</em>${x.t}</div>${OPEN_N===3&&i===0?'':`<a class="re" href="${x.u}" target="_blank" rel="noopener">다시 열기</a>`}</div>`;
     if(i>st.s) return `<div class="sp off"><div class="h"><em>${i+1}</em>${x.t}</div></div>`;
     return `<div class="sp on"><div class="h"><em>${i+1}</em>${x.t}</div><p>${st.p?x.after:x.d}</p>${st.p?`<a class="b o" href="${x.u}" target="_blank" rel="noopener">${x.again}</a><button class="b" data-ok>${x.ok}</button>`:`<a class="b" href="${x.u}" target="_blank" rel="noopener" data-go>${x.go}</a>`}</div>`; }).join('')
   +(st.s>=S.length?`<div class="dn"><b>고마워요! 테스터가 됐어요</b>14일 동안 앱을 지우지 말고 평소처럼 써 주세요. 불편한 점은 앱 '후기·제안'이나 카톡으로 알려 주세요.<br><button data-reset>처음부터 다시 보기</button></div>`:''); }
-document.getElementById('steps').addEventListener('click',e=>{ const t=e.target.closest('[data-go],[data-ok],[data-reset]'); if(!t)return;
+document.getElementById('steps').addEventListener('click',e=>{ const cp=e.target.closest('[data-copy]'); if(cp){ const u='https://gajirun.net/beta/', done=()=>{ cp.textContent='주소를 복사했어요'; }; (navigator.clipboard?navigator.clipboard.writeText(u).then(done):Promise.reject()).catch(()=>{ const t=document.createElement('textarea'); t.value=u; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(x){} t.remove(); }); return; } const t=e.target.closest('[data-go],[data-ok],[data-reset]'); if(!t)return;
   if(t.hasAttribute('data-go')){ st.p=1; if(OPEN_N===3&&st.s===1&&!st.d0)st.d0=Date.now(); save(); setTimeout(()=>{ draw(); if(OPEN_N===3)nextPage(); },50); }
   else if(t.hasAttribute('data-ok')){ st.s++; st.p=0; save(); draw(); if(OPEN_N===3)nextPage(); }
   else { st={s:0,p:0,d0:st.d0}; save(); if(OPEN_N===3)nextPage(); draw(); } });   /* 처음부터 다시 봐도 14일 시작일은 그대로 */
