@@ -96,7 +96,7 @@ GJ.shareEnd=(ct,o)=>{ const u=location.origin.includes('127.0.0.1')?'https://gaj
 GJ.MENU={
   races:[['전체 일정','/races/'],['이번 주말','/races/?d=wk'],['접수 중','/races/?d=open'],['카톡으로 소식 받기','/races/kakao/']]
 };
-GJ.MENU.start=[['8주 과정','/start/'],['내 훈련 스케줄 만들기','/start/plan/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/'],['존 2 러닝과 최대 심박','/start/hr/'],['달리기 훈련 종류','/start/train/']];
+GJ.MENU.start=[['초보자 8주 과정','/start/'],['내 훈련 스케줄 만들기','/start/plan/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/'],['존 2 러닝과 최대 심박','/start/hr/'],['달리기 훈련 종류','/start/train/']];
 GJ.MENU.dict=[['사전 첫 화면','/dict/'],['용어집','/dict/terms/'],['계산법','/dict/calc/'],['훈련법','/dict/train/'],['운동법','/dict/ex/'],['용품 고르는 법','/dict/gear/']];
 GJ.MENU.course=[['코스 지도','/course/'],['코스 목록','/course/list/'],['코스 올리는 법','/course/how/']];
 GJ.MENU.guide=[['나는 어떤 경우인가요','/guide/'],['기능별 '+(GJ.GUIDE?GJ.GUIDE.length:68)+'가지','/guide/?tab=feat'],['앱 설치','/guide/install/']];
