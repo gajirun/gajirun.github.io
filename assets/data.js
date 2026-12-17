@@ -65,7 +65,7 @@ GJ.bnr=c=>GJ.BNRS[c]?'<svg viewBox="0 0 360 130" aria-hidden="true" style="font-
 GJ.foot=(extra)=>`<div class="ftA"><div class="w"><b>가지런하다</b> · ${GJ.navHTML('',' · ')}<br>${extra?extra+' · ':''}<a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영해요</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>`;
 GJ.sub=o=>{ GJ.mount(o.cur); const pg=document.getElementById('page');
   const menu=(o.menu||[]).map(([n,u],i)=>`<a href="${u}"${i===o.on?' class="on" aria-current="page"':''}>${n}</a>`).join('');
-  const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.title}</h1><p>${o.desc||''}</p></div>${GJ.bnr(o.cur)}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
+  const box=document.createElement('div'); box.innerHTML=`<div class="bnr"><div class="w"><div><h1>${o.en?`<span class="h1ko">${o.title}</span><small class="h1en">${o.en}</small>`:o.title}</h1><p>${o.desc||''}</p></div>${GJ.bnr(o.cur)}</div></div><div class="w"><div class="lay3"><nav class="sb" aria-label="${o.title} 메뉴"><h3>${o.title}</h3>${menu}</nav><div id="ct"></div></div></div>${GJ.foot(o.foot)}`;
   { const sh=pg.querySelector(':scope > h1.sh1'); if(sh)sh.remove(); }   /* 2026-12-14 SEO: HTML에 미리 넣은 h1(스크립트 없이 읽는 검색 로봇용)은 띠의 h1과 겹치지 않게 지움 */
   pg.replaceWith(box); const ct=box.querySelector('#ct'); ct.appendChild(pg); pg.hidden=false; pg.classList.add('on');
   if(o.share!==false)GJ.shareEnd(ct,o); GJ.listBelow(ct); };
