@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코스 추천 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="코스 추천 — 가지런하다"><meta property="og:description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요."><meta property="og:url" content="https://gajirun.net/course/"><meta property="og:image" content="https://gajirun.net/img/og/course.jpg">
 <meta name="description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261217p"><link rel="stylesheet" href="/assets/sub.css?v=20261217p">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261217q"><link rel="stylesheet" href="/assets/sub.css?v=20261217q">
 <style>
 .cw{position:relative;height:max(620px,calc(100vh - 110px));height:max(620px,calc(100dvh - 110px));border-radius:16px;overflow:hidden;border:1px solid var(--line)}#map{position:absolute;inset:0;background:#E8F1E5}
 .cl{position:absolute;left:14px;top:14px;width:320px;max-height:calc(100% - 36px);overflow:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:18px;box-shadow:0 6px 20px #22102f22;padding:12px 14px;z-index:3}
@@ -60,7 +60,7 @@
 @media(max-width:760px){.vn .nmap{height:250px}.vn .nrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}.vn .nrow::-webkit-scrollbar{display:none}.vn .nrow .nc{flex:0 0 88%;scroll-snap-align:start}.vn .nrest{grid-template-columns:1fr}}
 </style><script>document.documentElement.classList.add('js')</script><style>html.js #page:not(.on){display:none}</style><link rel="canonical" href="https://gajirun.net/course/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "가지런하다", "item": "https://gajirun.net/"}, {"@type": "ListItem", "position": 2, "name": "코스 추천", "item": "https://gajirun.net/course/"}]}</script></head><body>
 <div id="page"><h1 class="sh1">코스 추천</h1><div id="root"></div></div>
-<script src="/assets/data.js?v=20261217p"></script>
+<script src="/assets/data.js?v=20261217q"></script>
 <script>
 const V='n';   /* 2026-12-17 사용자 선택 가안(Strava식 내 주변 추천) — 이전 'c'(2026-12-14 다안: 지도 위 정보창 + 표)는 아래에 그대로 둠 */
 GJ.sub({cur:'/course/',title:'코스 추천',desc:'가지런 회원이 뛰고 관리자가 확인한 코스 · 개인 위치는 싣지 않아요',menu:GJ.MENU.course,on:0});
@@ -106,12 +106,13 @@ function paint(){ if(!map)return; if(V==='n')return paintN(); Object.values(line
 /* ══ 가안(2026-12-17): 내 위치 → 오늘 몇 km → 가까운 3곳 ══
    위치는 이 화면에서 거리 계산에만 쓰고 어디에도 보내거나 저장하지 않음. 허용 안 하면 추천순 + 다른 동네 검색 */
 const NCOL=['#5B2D8A','#1A7FC4','#E07A12'];
-let ME=null, NPIN=new URLSearchParams(location.search).get('c')||'', NST='wait', NMORE=false, NSRCH=false, NKMIN=false; const NF=new Set();
+let NREST=0, NRAD=0, NRIN=false, ME=null, NPIN=new URLSearchParams(location.search).get('c')||'', NST='wait', NMORE=false, NSRCH=false, NKMIN=false; const NF=new Set();
 const NFL=[['flat','평지만',c=>c.tg.g==='flat'],['x0','신호등 없는 곳',c=>c.tg.x===0],['loop','한 바퀴 코스',c=>(c.tg.s||(c.kind==='loop'?'loop':''))==='loop']];
 const hv=(a,b)=>{ const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon); const h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
 const nDist=c=>c._d<1?Math.round(c._d*100)*10+'m':f1(c._d)+'km';
 function nList(){ const L=C.filter(c=>[...NF].every(k=>NFL.find(f=>f[0]===k)[2](c)));
   if(ME){ L.forEach(c=>{ c._d=Math.min(...c.pts.map(p=>hv(ME,p))); }); L.sort((a,b)=>a._d-b._d); } else L.sort((a,b)=>(b.likes-a.likes)||a.km-b.km);
+  if(ME&&NRAD>0){ const n0=L.length; for(let i=L.length-1;i>=0;i--) if(L[i]._d>NRAD) L.splice(i,1); NREST=n0-L.length; } else NREST=0;   /* 2026-12-17 사용자: 어디까지 찾을까요? 전체(기본)·3·5·10·직접 */
   if(NPIN){ const i=L.findIndex(c=>c.id===NPIN); if(i>0){ const [c]=L.splice(i,1); L.unshift(c); } }   /* 퍼간 링크(?c=)로 온 코스는 맨 앞 */
   return L; }
 function nThumb(c,W,col){ const p=c.pts; let a=1e9,b=-1e9,x=1e9,y=-1e9; p.forEach(o=>{a=Math.min(a,o.lat);b=Math.max(b,o.lat);x=Math.min(x,o.lon);y=Math.max(y,o.lon);}); const k=Math.cos(a*Math.PI/180), sx=(y-x)*k||1e-6, sy=(b-a)||1e-6, sc=Math.min((W-16)/sx,(W-16)/sy), ox=(W-sx*sc)/2, oy=(W-sy*sc)/2, st=Math.max(1,Math.floor(p.length/120)), P=o=>((o.lon-x)*k*sc+ox).toFixed(1)+','+((b-o.lat)*sc+oy).toFixed(1), s0=P(p[0]).split(',');
@@ -125,16 +126,17 @@ function renderN(){ const r=document.getElementById('root'), L=nList(), top=L.sl
   r.innerHTML=`<div class="vn"><div class="nq"><div class="nl"><span class="nloc">${pin}${where}</span><button type="button" class="nsr" data-nsr="1">${ME&&!ME.me?'내 위치로':'다른 동네 검색'}</button></div>
    ${NSRCH?`<form class="nsf" data-nsf="1"><input id="nq" type="search" placeholder="동네·역·공원 이름 (예: 부평역)" autocomplete="off" enterkeyhint="search"><button type="submit">찾기</button></form>`:''}
    <div class="nr"><span class="nk">오늘 몇 km?</span>${[3,5,10].map(k=>`<button type="button" data-nkm="${k}" class="${T===k&&!NKMIN?'on':''}">${k}</button>`).join('')}${NKMIN?`<input class="nkm" id="nkm" inputmode="decimal" value="${[3,5,10].includes(T)?'':T}" placeholder="km">`:`<button type="button" data-nkm="x" class="${[3,5,10].includes(T)?'':'on'}">${[3,5,10].includes(T)?'직접':T+'km'}</button>`}</div>
+   <div class="nr"><span class="nk">어디까지 찾을까요?</span>${[0,3,5,10].map(k=>`<button type="button" data-nrad="${k}" class="${NRAD===k&&!NRIN?'on':''}">${k?k+'km':'전체'}</button>`).join('')}${NRIN?`<input class="nkm" id="nrad" inputmode="decimal" value="${[0,3,5,10].includes(NRAD)?'':NRAD}" placeholder="km">`:`<button type="button" data-nrad="x" class="${[0,3,5,10].includes(NRAD)?'':'on'}">${[0,3,5,10].includes(NRAD)?'직접':NRAD+'km'}</button>`}</div>
    <div class="nr nt">${NFL.map(f=>`<button type="button" data-nf="${f[0]}" class="${NF.has(f[0])?'on':''}" aria-pressed="${NF.has(f[0])}">${f[1]}</button>`).join('')}</div>
    ${note?`<p class="nnote">${note}</p>`:''}</div>
-   <div class="nh">${ME?'가까운 추천':'추천'} <b>${top.length}곳</b></div>
-   ${top.length?`<div class="nmap"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div></div><div class="nrow">${top.map(nCard).join('')}</div>`:'<div class="nempty">조건에 맞는 코스가 없어요 · 조건을 하나 꺼 보세요</div>'}
-   ${rest.length?`<button type="button" class="nmore" data-nmore="1"><span>${ME?'더 먼 코스':'다른 코스'} ${rest.length}곳</span><b>${NMORE?'접기 ▴':'더 보기 ▾'}</b></button>${NMORE?`<div class="nrest">${rest.map((c,i)=>nCard(c,i+3)).join('')}</div>`:''}`:''}</div>`;
-  if(NSRCH){ const q=document.getElementById('nq'); if(q)q.focus(); } if(NKMIN){ const k=document.getElementById('nkm'); if(k)k.focus(); }
+   <div class="nh">${ME?'가까운 순':'추천'} <b>${top.length}곳</b>${ME&&NRAD>0?`<small>${NRAD}km 안</small>`:''}</div>
+   ${top.length?`<div class="nmap"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div></div><div class="nrow">${top.map(nCard).join('')}</div>`:(ME&&NRAD>0&&NREST?`<div class="nempty">${NRAD}km 안에는 조건에 맞는 코스가 없어요 · '어디까지 찾을까요?'를 넓혀 보세요</div>`:'<div class="nempty">조건에 맞는 코스가 없어요 · 조건을 하나 꺼 보세요</div>')}
+   ${ME&&NRAD>0&&NREST?`<p class="nnote" style="margin:12px 2px 0">${NRAD}km 밖에 ${NREST}곳 더 있어요 · '어디까지 찾을까요?'에서 '전체'를 누르면 보여요</p>`:''}${rest.length?`<button type="button" class="nmore" data-nmore="1"><span>${ME?'더 먼 코스':'다른 코스'} ${rest.length}곳</span><b>${NMORE?'접기 ▴':'더 보기 ▾'}</b></button>${NMORE?`<div class="nrest">${rest.map((c,i)=>nCard(c,i+3)).join('')}</div>`:''}`:''}</div>`;
+  if(NSRCH){ const q=document.getElementById('nq'); if(q)q.focus(); } if(NKMIN){ const k=document.getElementById('nkm'); if(k)k.focus(); } if(NRIN){ const k=document.getElementById('nrad'); if(k)k.focus(); }
   mapInit(); }
 function paintN(){ Object.values(lines).forEach(l=>l.setMap(null)); marks.forEach(m=>m.setMap(null)); lines={}; marks=[];
   const L=nList(), top=L.slice(0,3), b=new kakao.maps.LatLngBounds(), on=C.find(c=>c.id===sel&&!top.includes(c));
-  top.concat(on?[on]:[]).forEach((c,i)=>{ const col=i<3?NCOL[i]:'#24132F', path=c.pts.map(p=>new kakao.maps.LatLng(p.lat,p.lon)); path.forEach(p=>b.extend(p));
+  top.concat(on?[on]:[]).forEach((c,i)=>{ const col=i<3?NCOL[i]:'#24132F', path=c.pts.map(p=>new kakao.maps.LatLng(p.lat,p.lon)); if(ME){ if(c._d<=5||i===0){ const nr=c.pts.filter(p=>hv(ME,p)<=Math.max(2,c._d+0.8)); (nr.length?nr:c.pts).forEach(p=>b.extend(new kakao.maps.LatLng(p.lat,p.lon))); } } else path.forEach(p=>b.extend(p));   /* 2026-12-17: 긴 코스·먼 코스 때문에 지도가 수도권 전체로 넓어지던 것 — 내 위치와 5km 안 코스(없으면 1번)의 가까운 부분만 맞춤, 먼 코스는 선만 그림 */
     const l=new kakao.maps.Polyline({map,path,strokeWeight:sel===c.id?8:6,strokeColor:col,strokeOpacity:.95}); kakao.maps.event.addListener(l,'click',()=>nPick(c.id)); lines[c.id]=l;
     marks.push(new kakao.maps.CustomOverlay({map,position:path[0],yAnchor:.5,content:`<div style="width:22px;height:22px;border-radius:50%;background:${col};color:#fff;font:900 12px/22px sans-serif;text-align:center;border:2px solid #fff">${i<3?i+1:'·'}</div>`})); });
   if(ME){ const p=new kakao.maps.LatLng(ME.lat,ME.lon); b.extend(p); marks.push(new kakao.maps.CustomOverlay({map,position:p,yAnchor:.5,content:'<div style="width:18px;height:18px;border-radius:50%;background:#1A73E8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)" title="내 위치"></div>'})); }
@@ -147,14 +149,15 @@ function nSearch(q){ if(!q)return; const done=(lat,lon,name)=>{ ME={lat,lon,name
   if(K&&window.kakao){ kakao.maps.load(()=>{ try{ new kakao.maps.services.Places().keywordSearch(q,(r,st)=>{ if(st===kakao.maps.services.Status.OK&&r[0])done(+r[0].y,+r[0].x,r[0].place_name); else { const f=document.querySelector('.vn .nsf input'); if(f){ f.value=''; f.placeholder='찾지 못했어요 · 다른 이름으로 찾아 보세요'; } } }); }catch(e){} }); } }
 document.addEventListener('click',e=>{ if(V!=='n'||!e.target.closest('.vn'))return;
   const k=e.target.closest('[data-nkm]'); if(k){ if(k.dataset.nkm==='x'){ NKMIN=true; } else { T=+k.dataset.nkm; NKMIN=false; } renderN(); return; }
+  const rd=e.target.closest('[data-nrad]'); if(rd){ if(rd.dataset.nrad==='x'){ NRIN=true; } else { NRAD=+rd.dataset.nrad; NRIN=false; } NMORE=false; renderN(); return; }
   const f=e.target.closest('[data-nf]'); if(f){ NF.has(f.dataset.nf)?NF.delete(f.dataset.nf):NF.add(f.dataset.nf); renderN(); return; }
   if(e.target.closest('[data-nsr]')){ if(ME&&!ME.me){ ME=null; nLocate(); renderN(); } else { NSRCH=!NSRCH; renderN(); } return; }
   if(e.target.closest('[data-nmore]')){ NMORE=!NMORE; renderN(); return; }
   const sh=e.target.closest('[data-nshare]'); if(sh){ const c=C.find(x=>x.id===sh.dataset.nshare), box=sh.closest('.nc').querySelector('.cshr'); if(c&&box){ if(box.hidden){ const u=location.origin+'/course/?c='+encodeURIComponent(c.id), t=nmBy(c.name).nm+' · 가지런 코스'; box.innerHTML=GJ.shareRow(u,t); if(!box.dataset.b){ GJ.shareBind(box,u,t); box.dataset.b=1; } } box.hidden=!box.hidden; } return; }
   const c=e.target.closest('.nc[data-id]'); if(c&&!e.target.closest('a,button,input,.cshr'))nPick(c.dataset.id); },true);
 document.addEventListener('submit',e=>{ if(e.target.matches('[data-nsf]')){ e.preventDefault(); nSearch(e.target.querySelector('input').value.trim()); } });
-document.addEventListener('change',e=>{ if(e.target.id==='nkm'){ const v=parseFloat(e.target.value.replace(',','.')); if(v>0&&v<=100){ T=Math.round(v*10)/10; } NKMIN=false; renderN(); } });
-document.addEventListener('keydown',e=>{ if(e.target.id==='nkm'&&e.key==='Enter'){ e.preventDefault(); e.target.blur(); } if(e.key==='Enter'&&e.target.matches('.vn .nc'))nPick(e.target.dataset.id); });
+document.addEventListener('change',e=>{ if(e.target.id==='nrad'){ const v=parseFloat(e.target.value.replace(',','.')); if(v>0&&v<=500)NRAD=Math.round(v*10)/10; NRIN=false; NMORE=false; renderN(); return; } if(e.target.id==='nkm'){ const v=parseFloat(e.target.value.replace(',','.')); if(v>0&&v<=100){ T=Math.round(v*10)/10; } NKMIN=false; renderN(); } });
+document.addEventListener('keydown',e=>{ if((e.target.id==='nkm'||e.target.id==='nrad')&&e.key==='Enter'){ e.preventDefault(); e.target.blur(); } if(e.key==='Enter'&&e.target.matches('.vn .nc'))nPick(e.target.dataset.id); });
 let K=null; function mapInit(){ const el=document.getElementById('map'); if(!K)return; kakao.maps.load(()=>{ map=new kakao.maps.Map(el,{center:new kakao.maps.LatLng(37.5,127),level:8}); map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT); paint(); }); }
 function pick(id){ sel=id; step='detail'; render(); }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b){ sort=b.dataset.s; render(); return; } if(e.target.closest('[data-back]')){ step='list'; render(); return; } if(e.target.closest('[data-close]')){ sel=''; render(); return; } if(e.target.closest('[data-clr]')){ F.clear(); q=''; render(); return; } /* render가 검색칸도 새로 그려 비워짐 */
