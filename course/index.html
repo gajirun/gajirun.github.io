@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코스 추천 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="코스 추천 — 가지런하다"><meta property="og:description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요."><meta property="og:url" content="https://gajirun.net/course/"><meta property="og:image" content="https://gajirun.net/img/og/course.jpg">
 <meta name="description" content="가지런 회원이 실제로 뛰고 관리자가 확인한 러닝 코스. 한 바퀴 거리와 목표 거리에 맞춘 바퀴 수를 보여 드려요.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261217o"><link rel="stylesheet" href="/assets/sub.css?v=20261217o">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261217p"><link rel="stylesheet" href="/assets/sub.css?v=20261217p">
 <style>
 .cw{position:relative;height:max(620px,calc(100vh - 110px));height:max(620px,calc(100dvh - 110px));border-radius:16px;overflow:hidden;border:1px solid var(--line)}#map{position:absolute;inset:0;background:#E8F1E5}
 .cl{position:absolute;left:14px;top:14px;width:320px;max-height:calc(100% - 36px);overflow:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:18px;box-shadow:0 6px 20px #22102f22;padding:12px 14px;z-index:3}
@@ -36,11 +36,33 @@
 /* C */ .vc .cw{height:max(520px,calc(100vh - 260px))}.vc .tbl{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.vc table{width:100%;border-collapse:collapse;font-size:14px}.vc th,.vc td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}.vc th{font-size:12.5px;color:var(--ink3)}.vc tr.on td{background:#F6F0FB}.vc .tw{overflow-x:auto}.vc .lq{width:100%;max-width:260px}
 .vc .pop{position:absolute;z-index:4;left:50%;top:16px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));padding:14px}
 @media(max-width:760px){.va .pnl,.vb .pnl{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;border-radius:0;box-shadow:none}.cw{height:auto}#map{position:relative;height:62vh}.vb .strip{position:relative;left:auto;right:auto;bottom:auto;padding:10px 0}.vc .pop{position:relative;transform:none;left:auto;width:auto;margin:10px 0}}
+</style><style>
+/* 2026-12-17 사용자 선택 가안(Strava식): 내 위치 → 오늘 몇 km → 가까운 3곳을 지도에 색으로 + 카드 3장 · 나머지는 더 보기 */
+.vn .nq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.vn .nl{display:flex;justify-content:space-between;align-items:center;gap:10px}.vn .nloc{display:flex;align-items:center;gap:6px;color:var(--pur);min-width:0}.vn .nloc b{font-size:16px;color:var(--ink);white-space:nowrap}.vn .nloc small{font-size:12.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vn .nsr{flex:none;border:0;font:inherit;font-size:13px;font-weight:800;color:var(--pur);background:#F4F0F8;border-radius:999px;padding:7px 12px;cursor:pointer}
+.vn .nsf{display:flex;gap:6px;margin-top:10px}.vn .nsf input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px}.vn .nsf button{border:0;border-radius:10px;background:var(--pur);color:#fff;font:inherit;font-weight:800;padding:0 14px;cursor:pointer}
+.vn .nr{display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap}.vn .nr button{font:inherit;font-size:14px;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid #E2D8EC;color:#4A3A58;background:#fff;cursor:pointer}.vn .nr button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.vn .nk{font-size:15px;font-weight:900;color:var(--ink);margin-right:4px}.vn .nt{margin-top:8px}.vn .nt button{font-size:13px;padding:6px 12px;color:#6B5A7B}.vn .nkm{width:4.2em;min-height:36px;border:1px solid #CDBBE0;border-radius:999px;padding:0 10px;font:inherit;font-weight:800;text-align:center}
+.vn .nnote{margin:10px 0 0;font-size:12px;color:var(--ink3);line-height:1.55}
+.vn .nh{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:var(--ink);margin:18px 2px 10px}.vn .nh b{color:var(--pur)}
+.vn .nmap{position:relative;height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#E8F1E5}.vn #map{position:absolute;inset:0;height:auto!important;min-height:0!important}
+.vn .nrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.vn .nc{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;cursor:pointer}.vn .nc.on{border-color:var(--pur);box-shadow:0 0 0 2px #5B2D8633}
+.vn .nc>i{position:absolute;left:6px;top:6px;z-index:2;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:grid;place-items:center}
+.vn .nc svg{flex:none;display:block}.vn .ntx{min-width:0;flex:1}.vn .nnm{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
+.vn .nmt{font-size:13px;color:#5E4A6E;margin-top:3px;font-weight:700}.vn .npl{font-size:13.5px;color:var(--ink);margin-top:6px;background:#FFF9DB;border-radius:8px;padding:5px 8px;display:inline-block}.vn .npl b{color:#7A4E00}
+.vn .ntg{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.vn .ntg span{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}.vn .nd{background:#EFE8F5;color:#4A2370}.vn .t-g{background:#E2F3E7;color:#1E7A43}.vn .t-w{background:#FFF4BF;color:#8A6A00}
+.vn .nac{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.vn .nac a,.vn .nac button{font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:8px 14px;border:0;text-decoration:none;cursor:pointer}.vn .ngo{background:var(--pur);color:#fff}.vn .nsv{background:#EFE8F5;color:var(--pur)}
+.vn .nmore{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:#5E4A6E;cursor:pointer;width:100%;font:inherit;text-align:left}.vn .nmore b{color:var(--pur)}
+.vn .nrest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.vn .nrest .nc>i{display:none}
+.vn .nempty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;color:var(--ink2)}
+@media(max-width:760px){.vn .nmap{height:250px}.vn .nrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}.vn .nrow::-webkit-scrollbar{display:none}.vn .nrow .nc{flex:0 0 88%;scroll-snap-align:start}.vn .nrest{grid-template-columns:1fr}}
 </style><script>document.documentElement.classList.add('js')</script><style>html.js #page:not(.on){display:none}</style><link rel="canonical" href="https://gajirun.net/course/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "가지런하다", "item": "https://gajirun.net/"}, {"@type": "ListItem", "position": 2, "name": "코스 추천", "item": "https://gajirun.net/course/"}]}</script></head><body>
 <div id="page"><h1 class="sh1">코스 추천</h1><div id="root"></div></div>
-<script src="/assets/data.js?v=20261217o"></script>
+<script src="/assets/data.js?v=20261217p"></script>
 <script>
-const V='c';   /* 2026-12-14 사용자 선택 다안: 지도 위 정보창 + 지도 아래 표 */
+const V='n';   /* 2026-12-17 사용자 선택 가안(Strava식 내 주변 추천) — 이전 'c'(2026-12-14 다안: 지도 위 정보창 + 표)는 아래에 그대로 둠 */
 GJ.sub({cur:'/course/',title:'코스 추천',desc:'가지런 회원이 뛰고 관리자가 확인한 코스 · 개인 위치는 싣지 않아요',menu:GJ.MENU.course,on:0});
 const KEY='0876393486c1b7caf5cf82138479a2d4';
 const CT={S:{loop:'한 바퀴',oab:'왕복',line:'편도'},R:{track:'트랙',ded:'러닝·산책 전용길',park:'공원길',side:'일반 보도'},G:{flat:'평지',roll:'약간 언덕',hill:'언덕 많음'}};
@@ -68,7 +90,7 @@ const tgl=()=>`<div class="tg"><button type="button" data-s="like" class="${sort
 /* 목록 부분만 — 검색칸에 글자를 칠 때는 이것만 다시 그림 (2026-12-14 버그: 칠 때마다 검색칸까지 새로 그려서 한글이 'ㅂㅜㅍㅕㅇ'처럼 흩어짐) */
 const listH=L=>`<div class="hd2"><span>코스 <b>${L.length}곳</b>${L.length<C.length?` / 전체 ${C.length}곳`:''}</span>${F.size||q?'<button type="button" class="back" data-clr="1">조건 지우기</button>':''}</div>
    <div class="crl">${L.length?L.map((x,i)=>`<div class="crw${sel===x.id?' on':''}" data-id="${GJ.esc(x.id)}" tabindex="0"><em>${i+1}</em><b>${GJ.esc(nmBy(x.name).nm)}</b><span class="k">${kmT(x.km)}km</span><span class="cc">${chips(x).replace('<div class="chips">','').replace(/<\/div>$/,'')}</span><span class="l">좋아요 ${x.likes||0} · 달린 ${(+x.runs||0).toLocaleString('ko-KR')}회</span></div>`).join(''):'<p class="cn">조건에 맞는 코스가 없어요</p>'}</div>`;
-function render(){ const r=document.getElementById('root'), L=sorted(), c=C.find(x=>x.id===sel);
+function render(){ if(V==='n')return renderN(); const r=document.getElementById('root'), L=sorted(), c=C.find(x=>x.id===sel);
   if(V==='a') r.innerHTML=`<div class="va"><div class="cw"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div><div class="pnl">${step==='detail'&&c?`<button type="button" class="back" data-back="1">‹ 코스 목록</button>${detail(c)}`:`<div class="hd2"><span>코스 <b>${L.length}곳</b></span></div>${tgl()}${L.map(card).join('')}`}</div></div></div>`;
   if(V==='b') r.innerHTML=`<div class="vb"><div class="cw"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div><div class="pnl">${c?detail(c):''}</div><div class="strip">${L.map(card).join('')}</div></div></div>`;
   if(V==='c') r.innerHTML=`<div class="vc"><div class="cw"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div>${c?`<div class="pnl pop"><button type="button" class="back" data-close="1" style="float:right">닫기 ✕</button>${detail(c)}</div>`:''}</div>
@@ -76,18 +98,71 @@ function render(){ const r=document.getElementById('root'), L=sorted(), c=C.find
    <div class="cf2">${FL.map(f=>`<label><input type="checkbox" data-f="${f[0]}"${F.has(f[0])?' checked':''}>${f[1]}</label>`).join('')}</div>
    <div id="crbox">${listH(L)}</div></div></div>`;
   mapInit(); }
-function paint(){ if(!map)return; Object.values(lines).forEach(l=>l.setMap(null)); marks.forEach(m=>m.setMap(null)); lines={}; marks=[]; const b=new kakao.maps.LatLngBounds();
+function paint(){ if(!map)return; if(V==='n')return paintN(); Object.values(lines).forEach(l=>l.setMap(null)); marks.forEach(m=>m.setMap(null)); lines={}; marks=[]; const b=new kakao.maps.LatLngBounds();
   C.forEach(c=>{ const path=c.pts.map(p=>new kakao.maps.LatLng(p.lat,p.lon)); if(!sel||c.id===sel)path.forEach(p=>b.extend(p)); const on=c.id===sel; const l=new kakao.maps.Polyline({map,path,strokeWeight:on?7:4,strokeColor:on?'#5B2D86':'#8E6BB0',strokeOpacity:sel&&!on?.35:.85}); kakao.maps.event.addListener(l,'click',()=>pick(c.id)); lines[c.id]=l;
     if(on){ const st=new kakao.maps.CustomOverlay({map,position:path[0],content:'<div style="background:#5B2D86;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px">출발</div>',yAnchor:1.4}); marks.push(st); (c.tg.p||[]).forEach(p=>marks.push(new kakao.maps.CustomOverlay({map,position:new kakao.maps.LatLng(p.lat,p.lon),content:'<div style="width:14px;height:14px;border-radius:50%;background:#F5C400;border:2px solid #24132F" title="신호등"></div>'}))); } });
   const pad=window.innerWidth>760?(V==='a'?[60,60,60,400]:V==='b'?[60,400,150,60]:[V==='c'&&sel?260:60,60,60,60]):[30,30,30,30]; if(!b.isEmpty())map.setBounds(b,pad[0],pad[1],pad[2],pad[3]); }
+
+/* ══ 가안(2026-12-17): 내 위치 → 오늘 몇 km → 가까운 3곳 ══
+   위치는 이 화면에서 거리 계산에만 쓰고 어디에도 보내거나 저장하지 않음. 허용 안 하면 추천순 + 다른 동네 검색 */
+const NCOL=['#5B2D8A','#1A7FC4','#E07A12'];
+let ME=null, NPIN=new URLSearchParams(location.search).get('c')||'', NST='wait', NMORE=false, NSRCH=false, NKMIN=false; const NF=new Set();
+const NFL=[['flat','평지만',c=>c.tg.g==='flat'],['x0','신호등 없는 곳',c=>c.tg.x===0],['loop','한 바퀴 코스',c=>(c.tg.s||(c.kind==='loop'?'loop':''))==='loop']];
+const hv=(a,b)=>{ const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon); const h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const nDist=c=>c._d<1?Math.round(c._d*100)*10+'m':f1(c._d)+'km';
+function nList(){ const L=C.filter(c=>[...NF].every(k=>NFL.find(f=>f[0]===k)[2](c)));
+  if(ME){ L.forEach(c=>{ c._d=Math.min(...c.pts.map(p=>hv(ME,p))); }); L.sort((a,b)=>a._d-b._d); } else L.sort((a,b)=>(b.likes-a.likes)||a.km-b.km);
+  if(NPIN){ const i=L.findIndex(c=>c.id===NPIN); if(i>0){ const [c]=L.splice(i,1); L.unshift(c); } }   /* 퍼간 링크(?c=)로 온 코스는 맨 앞 */
+  return L; }
+function nThumb(c,W,col){ const p=c.pts; let a=1e9,b=-1e9,x=1e9,y=-1e9; p.forEach(o=>{a=Math.min(a,o.lat);b=Math.max(b,o.lat);x=Math.min(x,o.lon);y=Math.max(y,o.lon);}); const k=Math.cos(a*Math.PI/180), sx=(y-x)*k||1e-6, sy=(b-a)||1e-6, sc=Math.min((W-16)/sx,(W-16)/sy), ox=(W-sx*sc)/2, oy=(W-sy*sc)/2, st=Math.max(1,Math.floor(p.length/120)), P=o=>((o.lon-x)*k*sc+ox).toFixed(1)+','+((b-o.lat)*sc+oy).toFixed(1), s0=P(p[0]).split(',');
+  return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" aria-hidden="true"><rect width="${W}" height="${W}" rx="10" fill="#EEF3EA"/><polyline points="${p.filter((_,i)=>i%st===0).map(P).join(' ')}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${s0[0]}" cy="${s0[1]}" r="4" fill="#fff" stroke="${col}" stroke-width="2"/></svg>`; }
+function nCard(c,i){ const t=c.tg, col=i<3?NCOL[i]:'#5B2D8A', s=t.x===0?['신호등 없음','g']:t.x>0?['신호등 '+t.x+'곳','w']:null, road=t.r?CT.R[t.r].replace('러닝·산책 전용길','전용길'):'';
+  return `<div class="nc${sel===c.id?' on':''}" data-id="${GJ.esc(c.id)}" tabindex="0">${i<3?`<i style="background:${col}">${i+1}</i>`:''}${nThumb(c,window.innerWidth<=760?72:84,col)}<div class="ntx"><b class="nnm">${GJ.esc(nmBy(c.name).nm)}</b><div class="nmt">${kmT(c.km)}km · ${shape(c)}${road?' · '+road:''}</div><div class="npl">${plan(c,T)||`${kmT(c.km)}km`}</div><div class="ntg">${ME?`<span class="nd">${ME.me?'내 위치':GJ.esc(ME.name)}에서 ${nDist(c)}</span>`:''}${s?`<span class="t-${s[1]}">${s[0]}</span>`:''}</div><div class="nac"><a class="ngo" href="${go(c)}" target="_blank" rel="noopener">출발점 길찾기</a><button type="button" class="nsv" data-nshare="${GJ.esc(c.id)}">퍼가기</button></div><div class="cshr" hidden></div></div></div>`; }
+function renderN(){ const r=document.getElementById('root'), L=nList(), top=L.slice(0,3), rest=L.slice(3);
+  const pin='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>';
+  const where=ME?(ME.me?`<b>내 위치</b><small>${GJ.esc(ME.area||'')}</small>`:`<b>${GJ.esc(ME.name)}</b><small>검색한 곳</small>`):NST==='wait'?'<b>내 위치 찾는 중…</b>':'<b>위치 없음</b><small>추천순으로 보여요</small>';
+  const note=NST==='wait'?'브라우저가 위치 사용을 물으면 허용해 주세요 · 내 위치는 거리 계산에만 쓰고 저장하지 않아요':NST==='no'?'위치 사용을 허용하지 않았거나 찾지 못했어요 · 다른 동네 검색으로 찾아 보세요':ME&&ME.me?'내 위치는 거리 계산에만 쓰고 저장하지 않아요':'';
+  r.innerHTML=`<div class="vn"><div class="nq"><div class="nl"><span class="nloc">${pin}${where}</span><button type="button" class="nsr" data-nsr="1">${ME&&!ME.me?'내 위치로':'다른 동네 검색'}</button></div>
+   ${NSRCH?`<form class="nsf" data-nsf="1"><input id="nq" type="search" placeholder="동네·역·공원 이름 (예: 부평역)" autocomplete="off" enterkeyhint="search"><button type="submit">찾기</button></form>`:''}
+   <div class="nr"><span class="nk">오늘 몇 km?</span>${[3,5,10].map(k=>`<button type="button" data-nkm="${k}" class="${T===k&&!NKMIN?'on':''}">${k}</button>`).join('')}${NKMIN?`<input class="nkm" id="nkm" inputmode="decimal" value="${[3,5,10].includes(T)?'':T}" placeholder="km">`:`<button type="button" data-nkm="x" class="${[3,5,10].includes(T)?'':'on'}">${[3,5,10].includes(T)?'직접':T+'km'}</button>`}</div>
+   <div class="nr nt">${NFL.map(f=>`<button type="button" data-nf="${f[0]}" class="${NF.has(f[0])?'on':''}" aria-pressed="${NF.has(f[0])}">${f[1]}</button>`).join('')}</div>
+   ${note?`<p class="nnote">${note}</p>`:''}</div>
+   <div class="nh">${ME?'가까운 추천':'추천'} <b>${top.length}곳</b></div>
+   ${top.length?`<div class="nmap"><div id="map"><div class="nomap">지도를 불러오는 중…</div></div></div><div class="nrow">${top.map(nCard).join('')}</div>`:'<div class="nempty">조건에 맞는 코스가 없어요 · 조건을 하나 꺼 보세요</div>'}
+   ${rest.length?`<button type="button" class="nmore" data-nmore="1"><span>${ME?'더 먼 코스':'다른 코스'} ${rest.length}곳</span><b>${NMORE?'접기 ▴':'더 보기 ▾'}</b></button>${NMORE?`<div class="nrest">${rest.map((c,i)=>nCard(c,i+3)).join('')}</div>`:''}`:''}</div>`;
+  if(NSRCH){ const q=document.getElementById('nq'); if(q)q.focus(); } if(NKMIN){ const k=document.getElementById('nkm'); if(k)k.focus(); }
+  mapInit(); }
+function paintN(){ Object.values(lines).forEach(l=>l.setMap(null)); marks.forEach(m=>m.setMap(null)); lines={}; marks=[];
+  const L=nList(), top=L.slice(0,3), b=new kakao.maps.LatLngBounds(), on=C.find(c=>c.id===sel&&!top.includes(c));
+  top.concat(on?[on]:[]).forEach((c,i)=>{ const col=i<3?NCOL[i]:'#24132F', path=c.pts.map(p=>new kakao.maps.LatLng(p.lat,p.lon)); path.forEach(p=>b.extend(p));
+    const l=new kakao.maps.Polyline({map,path,strokeWeight:sel===c.id?8:6,strokeColor:col,strokeOpacity:.95}); kakao.maps.event.addListener(l,'click',()=>nPick(c.id)); lines[c.id]=l;
+    marks.push(new kakao.maps.CustomOverlay({map,position:path[0],yAnchor:.5,content:`<div style="width:22px;height:22px;border-radius:50%;background:${col};color:#fff;font:900 12px/22px sans-serif;text-align:center;border:2px solid #fff">${i<3?i+1:'·'}</div>`})); });
+  if(ME){ const p=new kakao.maps.LatLng(ME.lat,ME.lon); b.extend(p); marks.push(new kakao.maps.CustomOverlay({map,position:p,yAnchor:.5,content:'<div style="width:18px;height:18px;border-radius:50%;background:#1A73E8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)" title="내 위치"></div>'})); }
+  if(!b.isEmpty())map.setBounds(b,40,40,40,40); if(ME&&ME.me&&!ME.area&&!ME._a){ ME._a=1; nArea(); } }
+function nPick(id){ sel=sel===id?'':id; renderN(); const m=document.querySelector('.vn .nmap'); if(sel&&m&&m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth',block:'start'}); }
+function nArea(){ try{ if(!ME||!ME.me||!window.kakao||!kakao.maps.services)return; new kakao.maps.services.Geocoder().coord2RegionCode(ME.lon,ME.lat,(r,st)=>{ if(st===kakao.maps.services.Status.OK&&r[0]){ const x=r.find(o=>o.region_type==='H')||r[0]; ME.area=[x.region_2depth_name,x.region_3depth_name].filter(Boolean).join(' ')+' 근처'; renderN(); } }); }catch(e){} }
+function nLocate(){ NST='wait'; if(!navigator.geolocation){ NST='no'; return; }
+  navigator.geolocation.getCurrentPosition(p=>{ ME={lat:p.coords.latitude,lon:p.coords.longitude,me:true,area:''}; NST='ok'; renderN(); if(K)kakao.maps.load(nArea); },()=>{ NST='no'; renderN(); },{enableHighAccuracy:false,timeout:10000,maximumAge:300000}); }
+function nSearch(q){ if(!q)return; const done=(lat,lon,name)=>{ ME={lat,lon,name,me:false}; NST='ok'; NSRCH=false; sel=''; NPIN=''; renderN(); };
+  if(K&&window.kakao){ kakao.maps.load(()=>{ try{ new kakao.maps.services.Places().keywordSearch(q,(r,st)=>{ if(st===kakao.maps.services.Status.OK&&r[0])done(+r[0].y,+r[0].x,r[0].place_name); else { const f=document.querySelector('.vn .nsf input'); if(f){ f.value=''; f.placeholder='찾지 못했어요 · 다른 이름으로 찾아 보세요'; } } }); }catch(e){} }); } }
+document.addEventListener('click',e=>{ if(V!=='n'||!e.target.closest('.vn'))return;
+  const k=e.target.closest('[data-nkm]'); if(k){ if(k.dataset.nkm==='x'){ NKMIN=true; } else { T=+k.dataset.nkm; NKMIN=false; } renderN(); return; }
+  const f=e.target.closest('[data-nf]'); if(f){ NF.has(f.dataset.nf)?NF.delete(f.dataset.nf):NF.add(f.dataset.nf); renderN(); return; }
+  if(e.target.closest('[data-nsr]')){ if(ME&&!ME.me){ ME=null; nLocate(); renderN(); } else { NSRCH=!NSRCH; renderN(); } return; }
+  if(e.target.closest('[data-nmore]')){ NMORE=!NMORE; renderN(); return; }
+  const sh=e.target.closest('[data-nshare]'); if(sh){ const c=C.find(x=>x.id===sh.dataset.nshare), box=sh.closest('.nc').querySelector('.cshr'); if(c&&box){ if(box.hidden){ const u=location.origin+'/course/?c='+encodeURIComponent(c.id), t=nmBy(c.name).nm+' · 가지런 코스'; box.innerHTML=GJ.shareRow(u,t); if(!box.dataset.b){ GJ.shareBind(box,u,t); box.dataset.b=1; } } box.hidden=!box.hidden; } return; }
+  const c=e.target.closest('.nc[data-id]'); if(c&&!e.target.closest('a,button,input,.cshr'))nPick(c.dataset.id); },true);
+document.addEventListener('submit',e=>{ if(e.target.matches('[data-nsf]')){ e.preventDefault(); nSearch(e.target.querySelector('input').value.trim()); } });
+document.addEventListener('change',e=>{ if(e.target.id==='nkm'){ const v=parseFloat(e.target.value.replace(',','.')); if(v>0&&v<=100){ T=Math.round(v*10)/10; } NKMIN=false; renderN(); } });
+document.addEventListener('keydown',e=>{ if(e.target.id==='nkm'&&e.key==='Enter'){ e.preventDefault(); e.target.blur(); } if(e.key==='Enter'&&e.target.matches('.vn .nc'))nPick(e.target.dataset.id); });
 let K=null; function mapInit(){ const el=document.getElementById('map'); if(!K)return; kakao.maps.load(()=>{ map=new kakao.maps.Map(el,{center:new kakao.maps.LatLng(37.5,127),level:8}); map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT); paint(); }); }
 function pick(id){ sel=id; step='detail'; render(); }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b){ sort=b.dataset.s; render(); return; } if(e.target.closest('[data-back]')){ step='list'; render(); return; } if(e.target.closest('[data-close]')){ sel=''; render(); return; } if(e.target.closest('[data-clr]')){ F.clear(); q=''; render(); return; } /* render가 검색칸도 새로 그려 비워짐 */
   const sh=e.target.closest('[data-share]'); if(sh){ const c=C.find(x=>x.id===sh.dataset.share), box=sh.closest('.dt').querySelector('.cshr'); if(c&&box){ if(box.hidden){ const u=location.origin+'/course/?c='+encodeURIComponent(c.id), t=nmBy(c.name).nm+' · 가지런 코스'; box.innerHTML=GJ.shareRow(u,t); if(!box.dataset.b){ GJ.shareBind(box,u,t); box.dataset.b=1; } } box.hidden=!box.hidden; } return; }
-  const r=e.target.closest('[data-id]'); if(r&&!e.target.closest('a,input'))pick(r.dataset.id); });
+  const r=e.target.closest('[data-id]'); if(r&&!e.target.closest('a,input')&&!e.target.closest('.vn'))pick(r.dataset.id); });
 document.addEventListener('change',e=>{ if(e.target.matches('[data-f]')){ e.target.checked?F.add(e.target.dataset.f):F.delete(e.target.dataset.f); render(); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('.crw'))e.target.click(); });
 document.addEventListener('input',e=>{ if(e.target.matches('.tk')){ T=parseFloat(e.target.value.replace(',','.'))||0; const pl=e.target.closest('.plan'); const c=C.find(x=>x.id===sel); if(pl&&c)pl.lastChild.remove(), pl.insertAdjacentHTML('beforeend',' '+plan(c,T)); } if(e.target.id==='q'){ q=e.target.value.trim(); const bx=document.getElementById('crbox'); if(bx)bx.innerHTML=listH(sorted()); else render(); } });
-(async()=>{ try{ C=(await GJ.courses()).map(c=>Object.assign(c,{tg:dec(c.tags)})); }catch(e){ C=[]; const r=document.getElementById('root'); if(r){ r.innerHTML='<p class="cn">코스 목록을 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요</p>'; } return; }   /* 2026-12-14 자료를 못 불러오면 빈 화면으로 남던 것 */ const L=sorted(); const cq=new URLSearchParams(location.search).get('c'); if(cq&&C.some(x=>x.id===cq))sel=cq; else if(V!=='a'&&L[0])sel=L[0].id; if(V==='a'&&new URLSearchParams(location.search).get('pick')&&L[0]){ sel=L[0].id; step='detail'; }
-  const s=document.createElement('script'); s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KEY+'&autoload=false'; s.onload=()=>{ K=1; render(); }; s.onerror=render; document.head.appendChild(s); render(); })();
+(async()=>{ try{ C=(await GJ.courses()).map(c=>Object.assign(c,{tg:dec(c.tags)})); }catch(e){ C=[]; const r=document.getElementById('root'); if(r){ r.innerHTML='<p class="cn">코스 목록을 불러오지 못했어요 · 잠시 뒤 다시 열어 주세요</p>'; } return; }   /* 2026-12-14 자료를 못 불러오면 빈 화면으로 남던 것 */ const L=sorted(); const cq=new URLSearchParams(location.search).get('c'); if(cq&&C.some(x=>x.id===cq))sel=cq; else if(V!=='a'&&V!=='n'&&L[0])sel=L[0].id; if(V==='n')nLocate(); if(V==='a'&&new URLSearchParams(location.search).get('pick')&&L[0]){ sel=L[0].id; step='detail'; }
+  const s=document.createElement('script'); s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KEY+'&autoload=false&libraries=services'; s.onload=()=>{ K=1; render(); }; s.onerror=render; document.head.appendChild(s); render(); })();
 </script></body></html>
