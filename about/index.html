@@ -13,12 +13,10 @@
 .rq input,.rq textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #D8CDE4;border-radius:10px;font:inherit;font-size:15px;margin:0 0 10px}
 .rq .go{width:100%;padding:12px;border:0;border-radius:12px;background:#5B2D86;color:#fff;font:800 15px inherit;cursor:pointer}.rq .go:disabled{opacity:.5}
 .rq .note{margin:8px 0 0;font-size:12px;color:#7C7388}.rq .msg{margin:10px 0 0;font-size:14px;font-weight:700}
+
+.kq .kqb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.kq .kqb a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;background:#FEE500;color:#191919;font-weight:800;font-size:15px;text-decoration:none}.kq .kqn{font-size:12.5px;color:#7C7388;margin:4px 0 0}.kq .kqn.ok{color:#1E7A43;font-weight:700}
 </style><div class="evd"><i aria-hidden="true">✓</i><b>홈페이지 앱의 모든 기능은 근거 (학술 논문, 연구 결과, 의학정보 등)에 의해 계산됩니다.</b></div>
-<div class="bx rq"><h2>온라인 수정 요청</h2><p>틀린 정보나 고칠 곳을 보셨다면 바로 알려 주세요. 어디의 내용인지 먼저 골라 주세요.</p>
-<div class="seg" role="group" aria-label="어디의 내용인가요"><button type="button" data-k="홈페이지" aria-pressed="true">홈페이지</button><button type="button" data-k="앱" aria-pressed="false">앱</button></div>
-<label for="rqW">어느 화면·페이지인가요?</label><input id="rqW" maxlength="200" placeholder="예: 대회 일정 · 2027 초코런">
-<label for="rqT">무엇을 고쳐야 하나요?</label><textarea id="rqT" rows="3" maxlength="1000" placeholder="예: 접수 마감일이 1월 10일이 아니라 1월 5일이에요"></textarea>
-<button type="button" class="go" id="rqGo">수정 요청 보내기</button><p class="note">로그인 없이 보낼 수 있어요 · 운영자가 확인하고 고쳐요</p><p class="msg" id="rqM" hidden></p></div>
+<div class="bx kq"><h2>카톡으로 건의하기</h2><p>어디에 대한 건의인가요? 누르면 가지런 카카오톡 채널 채팅이 열려요.</p><div class="kqb"><a class="kkq" href="https://pf.kakao.com/_xhxkxixmX/chat" target="_blank" rel="noopener" data-pre="[홈페이지 건의] "><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z" fill="#191919"/></svg>홈페이지 건의</a><a class="kkq" href="https://pf.kakao.com/_xhxkxixmX/chat" target="_blank" rel="noopener" data-pre="[앱 건의] "><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z" fill="#191919"/></svg>앱 건의</a></div><p class="kqn" id="kqM">누르면 '[홈페이지 건의]'처럼 머리말이 복사돼요 · 채팅창에 붙여 넣고 내용을 적어 주세요 · 채널을 추가하면 공지도 받아요</p></div>
 <div class="bx"><h2>근거</h2><ul class="vref"><li>대회: 마라톤온라인 대회 일정</li><li>코스: 가지런 회원 추천 코스(Firestore courses) — 관리자가 확인한 것만</li><li>랭킹: 소개에 동의한 회원 기록(Firestore catalog/ranking) — 관리자가 집계</li><li>러닝 사전·건강 정보: 글마다 단 논문·학회 지침</li></ul></div><!--/VIS-->
 
 <div class="bx"><h2>누가 운영하나요</h2><p>가지런하다는 러닝 앱 <b>가지런</b>을 만든 개발자가 직접 운영해요.</p></div>
@@ -34,13 +32,9 @@
 <script>
 GJ.sub({cur:'/about/',title:'운영자 소개',desc:'누가, 어떤 자료로 운영하는지',menu:[["운영자 소개","/about/"],["개인정보처리방침","https://krudans.github.io/runcoach/privacy.html"]],on:0});
 
-/*VIS*/(()=>{ const $=i=>document.getElementById(i); let kind='홈페이지';
- document.querySelectorAll('.rq .seg button').forEach(b=>b.onclick=()=>{ kind=b.dataset.k; document.querySelectorAll('.rq .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
- $('rqGo').onclick=async()=>{ const t=$('rqT').value.trim(), w=$('rqW').value.trim(), m=$('rqM'); m.hidden=false;
-  if(!t){ m.style.color='#B4472F'; m.textContent='무엇을 고쳐야 하는지 적어 주세요'; $('rqT').focus(); return; }
-  $('rqGo').disabled=true; m.style.color='#5E4A6E'; m.textContent='보내는 중…';
-  try{ const r=await fetch(GJ.FS+'site_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{kind:{stringValue:kind},where:{stringValue:w.slice(0,200)},text:{stringValue:t.slice(0,1000)},at:{timestampValue:new Date().toISOString()}}})});
-   if(!r.ok)throw new Error(r.status); m.style.color='#1E7A43'; m.textContent='보냈어요. 고맙습니다 — 운영자가 확인하고 고칠게요'; $('rqT').value=''; $('rqW').value=''; }
-  catch(e){ m.style.color='#B4472F'; m.textContent='보내지 못했어요. 잠시 뒤 다시 눌러 주시거나 카카오톡 채널로 알려 주세요'; }
-  $('rqGo').disabled=false; }; })();/*VISEND*/
+/*VIS*/(()=>{ /* 2026-12-17 사용자 다안·1번: 단추를 누르면 '[홈페이지 건의] ' / '[앱 건의] ' 머리말을 복사하고 채널 채팅을 연다 */
+ const m=document.getElementById('kqM');
+ document.querySelectorAll('.kq .kqb a').forEach(a=>a.addEventListener('click',()=>{ const t=a.dataset.pre;
+  const done=ok=>{ m.className='kqn'+(ok?' ok':''); m.textContent=ok?`'${t.trim()}' 복사했어요 — 채팅창에 붙여 넣고 내용을 적어 주세요`:`채팅 첫 줄에 '${t.trim()}'라고 적고 내용을 써 주세요`; };
+  try{ navigator.clipboard.writeText(t).then(()=>done(1),()=>done(0)); }catch(e){ done(0); } })); })();/*VISEND*/
 </script></body></html>
