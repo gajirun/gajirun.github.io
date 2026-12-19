@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>가지런하다 — 실시간 코칭 프로그램 · 대회 일정 · 러닝 사전</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런하다 — 실시간 코칭 프로그램"><meta property="og:description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서."><meta property="og:url" content="https://gajirun.net/"><meta property="og:image" content="https://gajirun.net/img/og/home.jpg">
 <meta name="description" content="가지런하다 — 내 기록 × 검증된 훈련 이론 → 실시간 코칭 프로그램. 전국 마라톤 대회 일정(매일 자동 갱신), 러닝 사전과 계산기, 회원이 뛴 추천 코스를 한곳에서.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261218c"><link rel="stylesheet" href="/assets/main.css?v=20261218c"><link rel="stylesheet" href="/assets/rank.css?v=20261218c"><link rel="stylesheet" href="/assets/share.css?v=20261218c">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261219a"><link rel="stylesheet" href="/assets/main.css?v=20261219a"><link rel="stylesheet" href="/assets/rank.css?v=20261219a"><link rel="stylesheet" href="/assets/share.css?v=20261219a">
 <style>:root{--ink:#24132F;--ink2:#5E4A6E;--ink3:#8A7898;--line:#E4DAEE;--pur:#5B2D86;--pur2:#3A1B55}
 .mrk h2 a{float:right;font-size:13px;font-weight:700;color:#5B2D86;margin-top:6px}.mrk .rtab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mrk .rtab button{flex:none}
 .mrkf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.mrkf a{font-size:14px;font-weight:800;color:#5B2D86}.mrkf .shbtn2{border:1px solid #E4DAEE;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:#5B2D86;cursor:pointer}
@@ -94,6 +94,14 @@
 @media(max-width:720px){.mcin .mtg{flex-basis:100%}.mcin .ckm select{flex:1;width:auto}.mcin .ckm input{width:6.2em;flex:none}
  .A form.mcin{grid-template-columns:1.45fr .85fr 1.05fr}.A form.mcin .mtg{grid-column:1/3}.A form.mcin button{grid-column:3}.A form.mcin .ckm input{width:6.2em}}
 </style>
+<style>/* 2026-12-19 메인 러닝 계산기 '목표 페이스' 탭(가안) */
+.ptab{display:flex;gap:6px;margin:0 0 12px}.ptab button{padding:8px 16px;border-radius:999px;border:1px solid #E5DCEE;font-family:inherit;font-size:14px;font-weight:600;color:#5A4A68;background:#fff;cursor:pointer}.ptab button.on{background:#24132F;color:#fff;border-color:#24132F}.ptab button:focus-visible{outline:2px solid #5B2D86;outline-offset:2px}
+.pres{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-top:14px}.pres>div{min-width:0}
+.pbig{background:linear-gradient(135deg,#5B2D86,#3B1A5C);color:#fff;border-radius:14px;padding:14px 16px}.pbig small{display:block;font-size:13px;opacity:.85}.pbig b{display:block;font-size:40px;line-height:1.15;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.pbig span{font-size:13px;opacity:.85}
+.pmini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.pmini div{background:#F6F1FA;border-radius:10px;padding:8px 10px;font-size:12px;color:#6B5E78}.pmini div b{display:block;font-size:15px;color:#24132F;font-variant-numeric:tabular-nums}
+.psp{border:1px solid #EAE3F1;border-radius:14px;padding:12px 14px}.psp h4{margin:0 0 8px;font-size:15px}.psp table{width:100%;border-collapse:collapse;font-size:13px}.psp td{padding:5px 4px;border-top:1px solid #F0EBF5}.psp td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.psp td.bar{width:55%}.psp td.bar i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#8E5BC0,#5B2D86)}
+@media(max-width:720px){.pres{grid-template-columns:1fr}.pbig b{font-size:34px}.A form#pcin{grid-template-columns:1.3fr 1fr auto}.A form#pcin .mtg,.A form#pcin button{grid-column:auto}.A form#pcin .ckm input{width:4.2em}}
+</style>
 <link rel="canonical" href="https://gajirun.net/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "가지런하다", "url": "https://gajirun.net/", "inLanguage": "ko"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "가지런하다", "url": "https://gajirun.net/", "logo": "https://gajirun.net/img/brand/gaji-icon-512.png"}</script></head><body class="A"><h1 class="sr">가지런하다 — 대회 일정 · 러닝 사전 · 러닝 계산기</h1>
 <div class="hero"><div class="w"><p class="q"><button type="button" class="pill" data-k="c">10km</button> 대회를 <button type="button" class="pill" data-k="a">서울</button>에서 <button type="button" class="pill" data-k="d">언제든</button> 찾고 있어요</p>
 <div class="ans" id="ans"><b class="num">…</b> 대회 목록을 불러오는 중</div></div></div>
@@ -101,14 +109,14 @@
 <div class="tick" id="tick"></div>
 <div class="mrk" id="mrk"></div>
 <div class="mcrs" id="mcrs"></div>
-<div class="mcalw"><h2>러닝 계산기<small>내 TT·대회 기록 하나로 훈련 페이스와 대회 기록 예측</small><a href="/calc/">전체 보기</a></h2>
-<div class="mcal"><form class="mcin" id="mcin" onsubmit="return false"><label>기록 종류<select id="mck"><option value="race">대회 기록</option><option value="tt">TT · 혼자 힘껏</option></select></label><label>거리 (km)<input id="mcm" inputmode="decimal" value="10"></label><label>시간 (시:분:초)<input id="mcs" value="55:00"></label><label class="mtg">알고 싶은 거리<span class="ckm"><select id="mcg"><option value="3">풀코스</option><option value="2">하프</option><option value="1">10km</option><option value="0">5km</option><option value="c">직접 입력</option></select><input id="mcgk" inputmode="decimal" placeholder="km 입력" hidden><em hidden>km</em></span></label><button type="submit">계산<span class="pcw">하기</span></button></form><p class="mcg">지금 내 달리기 수준을 넣어 주세요 — TT가 있으면 TT, 대회 기록이 있으면 그 기록(가장 최근 것)</p>
-<div class="mcr"><a class="mcc" href="/calc/"><div class="mch"><b>내 훈련 페이스</b><em>자세히 ›</em></div><div id="mct"></div></a><a class="mcc" href="/calc/pred/"><div class="mch"><b>대회 기록 예측</b><em>자세히 ›</em></div><div id="mcp"></div></a></div></div></div>
+<div class="mcalw"><h2>러닝 계산기<small>내 기록으로 예측 · 목표 시간으로 페이스</small><a href="/calc/" id="mcAll">전체 보기</a></h2>
+<div class="mcal"><div class="ptab" role="tablist"><button type="button" role="tab" data-pt="pred">내 기록으로 예측</button><button type="button" role="tab" data-pt="pace">목표 페이스</button></div><div id="mcPred"><form class="mcin" id="mcin" onsubmit="return false"><label>기록 종류<select id="mck"><option value="race">대회 기록</option><option value="tt">TT · 혼자 힘껏</option></select></label><label>거리 (km)<input id="mcm" inputmode="decimal" value="10"></label><label>시간 (시:분:초)<input id="mcs" value="55:00"></label><label class="mtg">알고 싶은 거리<span class="ckm"><select id="mcg"><option value="3">풀코스</option><option value="2">하프</option><option value="1">10km</option><option value="0">5km</option><option value="c">직접 입력</option></select><input id="mcgk" inputmode="decimal" placeholder="km 입력" hidden><em hidden>km</em></span></label><button type="submit">계산<span class="pcw">하기</span></button></form><p class="mcg">지금 내 달리기 수준을 넣어 주세요 — TT가 있으면 TT, 대회 기록이 있으면 그 기록(가장 최근 것)</p>
+<div class="mcr"><a class="mcc" href="/calc/"><div class="mch"><b>내 훈련 페이스</b><em>자세히 ›</em></div><div id="mct"></div></a><a class="mcc" href="/calc/pred/"><div class="mch"><b>대회 기록 예측</b><em>자세히 ›</em></div><div id="mcp"></div></a></div></div><div id="mcPace" hidden><form class="mcin" id="pcin" onsubmit="return false"><label class="mtg">달리기 거리<span class="ckm"><select id="pcd"><option value="42195">풀코스</option><option value="21097.5">하프</option><option value="10000">10km</option><option value="5000">5km</option><option value="c">직접 입력</option></select><input id="pcdk" inputmode="decimal" placeholder="km 입력" hidden><em hidden>km</em></span></label><label>목표 시간 (시:분:초)<input id="pct" value="4:00:00"></label><button type="submit">계산<span class="pcw">하기</span></button></form><p class="mcg">거리와 목표 시간을 넣으면 1km 페이스와 구간마다 지나야 할 시간을 알려 드려요</p><div id="pcr"></div></div></div></div>
 <div class="disc" style="margin-top:28px" id="disc"></div>
 <div id="bns"></div>
 <div id="shm"></div>
 <div class="ft">가지런하다 · 대회 목록은 매일 자동 갱신(<span id="src">마라톤온라인</span>) · <a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영해요</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>
-<script src="/assets/data.js?v=20261218c"></script><script src="/assets/rank.js?v=20261218c"></script><script src="/assets/beta.js?v=20261218c"></script><script src="/assets/dict.js?v=20261218c"></script><script src="/assets/calc.js?v=20261218c"></script><script src="/assets/notice.js?v=20261218c"></script>
+<script src="/assets/data.js?v=20261219a"></script><script src="/assets/rank.js?v=20261219a"></script><script src="/assets/beta.js?v=20261219a"></script><script src="/assets/dict.js?v=20261219a"></script><script src="/assets/calc.js?v=20261219a"></script><script src="/assets/notice.js?v=20261219a"></script>
 <script>
 GJ.mount('/');
 const F={c:'10km',a:'서울',d:'any'}; let R=null, SITE=null, NC=null;
@@ -204,6 +212,27 @@ document.querySelector('.q').addEventListener('click',e=>{ const p=e.target.clos
   d.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b)return; ev.stopPropagation(); F[d.dataset.k]=b.dataset.v; d.remove(); draw(); }); });
 document.querySelector('.hero .w').style.position='relative';
 document.addEventListener('click',e=>{ if(!e.target.closest('.q'))document.querySelectorAll('.dd').forEach(x=>x.remove()); });
+/* 2026-12-19 목표 페이스(가안) — 거리·목표 시간 → 1km 페이스와 구간마다 지나야 할 시간.
+   1km 페이스는 초 아래를 버려 보여 준다(반올림하면 서브3이 4'16"이 되어 그 속도로는 3시간을 넘김). 구간 시간은 목표 시간을 거리로 나눈 그대로 */
+function pcalc(save){ const g=id=>document.getElementById(id), out=g('pcr'), dv=g('pcd').value, dk=g('pcdk').value, tv=g('pct').value;
+  let d; if(dv==='c'){ if(!String(dk||'').trim()){ out.innerHTML='<div class="mask" style="margin-top:14px"><b>몇 km를 달리나요?</b><br><span>위 칸에 거리를 넣고 계산하기를 누르면 페이스가 나와요</span></div>'; return; }
+    const km=parseFloat(String(dk).replace(',','.')); if(!(km>=0.4&&km<=100)){ out.innerHTML='<p style="color:#B54848;font-size:13px;margin:14px 0 0">달리기 거리를 0.4~100km 사이로 넣어 주세요 (예: 32)</p>'; return; } d=km*1000; } else d=+dv;
+  const t=GJ.tsec(tv), p=t/(d/1000); if(!(t>0)||p<150||p>1200){ out.innerHTML='<p style="color:#B54848;font-size:13px;margin:14px 0 0">목표 시간을 확인해 주세요 (예: 4:00:00 · 55:00)</p>'; return; }
+  if(save){ try{ const sv=JSON.parse(localStorage.getItem('gj_calc')||'{}'); Object.assign(sv,{pd:dv,pdk:dk,pt:tv}); localStorage.setItem('gj_calc',JSON.stringify(sv)); }catch(e){} }   /* 맞는 값만 기억 */
+  const mf=s=>{ s=Math.floor(s); return Math.floor(s/60)+"'"+String(s%60).padStart(2,'0')+'"'; };
+  const nm=d===42195?'풀코스':d===21097.5?'하프':(+(d/1000).toFixed(3))+'km', E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const marks=[[5000,'5km'],[10000,'10km'],[21097.5,'하프']].filter(m=>m[0]<d-1).slice(-3), mini=(marks.length===3?marks:[[1000,'1km'],[3000,'3km'],[5000,'5km'],[10000,'10km']].filter(m=>m[0]<d-1).slice(-3));
+  let ks=[]; if(d>=20000){ for(let k=5000;k<d-1;k+=5000)ks.push([k,(k/1000)+'km']); if(d>21097.5+1)ks.push([21097.5,'하프']); ks.sort((a,b)=>a[0]-b[0]); } else { const st=d>10000?2000:1000; for(let k=st;k<d-1;k+=st)ks.push([k,(k/1000)+'km']); }
+  ks.push([d,'완주']);
+  out.innerHTML=`<div class="pres"><div><div class="pbig"><small>${E(nm)} ${E(GJ.clock(t))} 목표</small><b>1km ${mf(p)}</b><span>시속 ${(3600/p).toFixed(1)}km · 400m 트랙 1바퀴 ${mf(p*0.4)}</span></div>${mini.length?`<div class="pmini">${mini.map(m=>`<div>${m[1]}<b>${GJ.clock(p*m[0]/1000)}</b></div>`).join('')}</div>`:''}</div>
+    <div class="psp"><h4>구간마다 지나야 할 시간</h4><table>${ks.map(k=>`<tr><td>${k[1]}</td><td class="bar"><i style="width:${(k[0]/d*100).toFixed(0)}%"></i></td><td>${GJ.clock(p*k[0]/1000)}</td></tr>`).join('')}</table></div></div>`; }
+(()=>{ const g=id=>document.getElementById(id); let sv={}; try{ sv=JSON.parse(localStorage.getItem('gj_calc')||'{}'); }catch(e){}
+  if(sv.pd&&[...g('pcd').options].some(o=>o.value===sv.pd))g('pcd').value=sv.pd; if(sv.pdk)g('pcdk').value=sv.pdk; if(sv.pt)g('pct').value=sv.pt;
+  const tg=e=>{ const on=g('pcd').value==='c', k=g('pcdk'); k.hidden=!on; k.parentNode.querySelector('em').hidden=!on; k.classList.toggle('need',on&&!k.value.trim()); if(e&&on&&!k.value)k.focus(); };
+  g('pcd').addEventListener('change',e=>{ tg(e); pcalc(0); }); g('pcdk').addEventListener('input',()=>g('pcdk').classList.toggle('need',!g('pcdk').value.trim())); tg();
+  g('pcin').addEventListener('submit',e=>{ e.preventDefault(); pcalc(1); }); pcalc(0);
+  const tabs=[...document.querySelectorAll('.ptab button')], show=k=>{ tabs.forEach(b=>{ const on=b.dataset.pt===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); }); g('mcPred').hidden=k!=='pred'; g('mcPace').hidden=k!=='pace'; try{ localStorage.setItem('gj_ptab',k); }catch(e){} };
+  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.pt))); let k0='pred'; try{ k0=localStorage.getItem('gj_ptab')||'pred'; }catch(e){} show(k0==='pace'?'pace':'pred'); })();
 /* 러닝 계산기 (메인) — 계산기 쪽과 같은 식·같은 저장 값 */
 function mcalc(save){ const g=id=>document.getElementById(id); const o={kind:g('mck').value,m:parseFloat(g('mcm').value.replace(',','.'))*1000,sec:GJ.tsec(g('mcs').value),hm:190,rhr:0}; const cg=g('mcg').value, cgk=g('mcgk').value;
   if(save){ try{ const sv=JSON.parse(localStorage.getItem('gj_calc')||'{}'); Object.assign(sv,{ck:o.kind,cm:g('mcm').value,cs:g('mcs').value,cg,cgk}); localStorage.setItem('gj_calc',JSON.stringify(sv)); }catch(e){} }
