@@ -130,3 +130,17 @@ GJ.svgFit=root=>{ try{ (root.querySelectorAll?root:document).querySelectorAll('s
 (()=>{ let t=0; const go=()=>{ cancelAnimationFrame(t); t=requestAnimationFrame(()=>GJ.svgFit(document)); };
   const run=()=>{ go(); try{ new MutationObserver(go).observe(document.body,{childList:true,subtree:true}); }catch(e){} if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go); };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run(); })();
+/* 2026-12-20 방문 수 세기(사용자 고른 가안: Firebase에 직접 +1, 관리자 화면 나안) — 쿠키·개인정보 없음.
+   site_visits/{한국 날짜}: pv 페이지 보기 · uv 그날 처음 연 브라우저 · p 페이지별 · r 들어온 곳(검색·카톡 등, 사이트 이름만) · lp/lr 이번에 센 칸 이름. 관리자 미리보기 브라우저와 공개판이 아닐 때는 안 셈 */
+GJ.vkey=p=>{ const k=String(p||'/').toLowerCase().replace(/index\.html$/,'').replace(/^\/+|\/+$/g,''); if(!k)return 'home'; return /^[a-z0-9\-\/]+$/.test(k)&&k.length<=60?k.replace(/\//g,'__').replace(/-/g,'_'):'etc'; };
+GJ.vref=()=>{ let h=''; try{ h=document.referrer?new URL(document.referrer).hostname:''; }catch(e){} if(!h)return 'direct'; if(/(^|\.)gajirun\.net$/.test(h))return ''; if(/naver\./.test(h))return 'naver'; if(/google\./.test(h))return 'google'; if(/kakao|daum\.net/.test(h))return /daum\.net$/.test(h)&&!/kakao/.test(h)?'daum':'kakao'; if(/bing\.|yahoo\.|duckduckgo\./.test(h))return 'search_etc'; if(/instagram|facebook|threads|twitter|x\.com|t\.co$|youtube|band\.us/.test(h))return 'sns'; return 'other'; };
+(()=>{ if(!GJ.PUBLIC||GJ.ADM||location.hostname!=='gajirun.net')return; if(!/\/$|\.html$/.test(location.pathname))return;
+  const day=GJ.today(); let first=false, ref='';
+  try{ if(localStorage.getItem('gj_vday')!==day){ localStorage.setItem('gj_vday',day); first=true; } }catch(e){}
+  try{ if(!sessionStorage.getItem('gj_vs')){ sessionStorage.setItem('gj_vs','1'); ref=GJ.vref(); } }catch(e){}
+  const pk=GJ.vkey(location.pathname), inc=f=>({fieldPath:f,increment:{integerValue:'1'}}), T=[inc('pv'),inc('p.`'+pk+'`')];
+  const F={lp:{stringValue:pk}}, M=['lp'];   /* lp·lr = 이번에 +1 하는 칸 이름(규칙이 그 칸만 +1인지 확인) */
+  if(first)T.push(inc('uv')); if(ref){ T.push(inc('r.`'+ref+'`')); F.lr={stringValue:ref}; M.push('lr'); }
+  const name='projects/runcoach-120ff/databases/(default)/documents/site_visits/'+day;
+  const go=()=>{ try{ fetch('https://firestore.googleapis.com/v1/projects/runcoach-120ff/databases/(default)/documents:commit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name,fields:F},updateMask:{fieldPaths:M},updateTransforms:T}]})}).catch(()=>{}); }catch(e){} };
+  if(document.readyState==='complete')setTimeout(go,300); else addEventListener('load',()=>setTimeout(go,300)); })();
