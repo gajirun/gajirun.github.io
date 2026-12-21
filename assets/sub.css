@@ -341,3 +341,9 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .zt td{border:0;padding:2px 0}.zt td.zn{display:flex;align-items:center;gap:8px}.zt td.zn i{display:inline;margin:0}
 .zt td.zb{display:inline-block;width:auto;margin-right:8px}.zt td.zp{display:inline-block;width:auto}
 .zt td.zf::before{content:'느낌 · ';color:#8A7FA0;font-size:12.5px}.zt td.ze::before{content:'바뀌는 것 · ';color:#8A7FA0;font-size:12.5px}}
+
+/* 12-21 색인 '지금 보는 글' 줄바꿈 막음 */
+.now{white-space:nowrap}
+
+/* 12-21 롱런 쪽(나안) */
+.lsum{margin:6px 0 0;padding-left:1.3em;line-height:1.9;font-size:15px}.lsum b{color:#5B2D86}.lcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.lcard{background:#fff;border:1px solid #E4D8F0;border-radius:14px;padding:12px 14px}.lcard b{display:block;color:#5B2D86;font-size:15px;margin-bottom:6px}.lcard p{margin:4px 0;font-size:14px;line-height:1.55;color:#3B2A48}.lcard p::before{content:"✓ ";color:#5B2D86;font-weight:800}@media (max-width:720px){.lcards{grid-template-columns:1fr}}.lmist td.zf{font-weight:700;width:38%}.lmist td.zf::before{content:"✕ ";color:#E0473C}.lmist td.ze::before{content:"→ ";color:#5B2D86;font-weight:800}@media (max-width:560px){.lmist td.zf{width:auto}}
