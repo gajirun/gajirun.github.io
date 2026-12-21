@@ -326,3 +326,18 @@ button.burger{background:none;border-left:0;border-right:0;padding:0;cursor:poin
 .pcw-note{font-size:13px;color:#8A7FA0;margin:10px 0 0}
 @media (max-width:520px){.pcw-res b{font-size:20px}.pcw-res span{font-size:11.5px}}
 .pcw [hidden]{display:none!important}
+
+/* 12-21 여유 심박 존 계산법 다섯 존 표(다안) */
+.zt{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.zt th{background:#F3ECFA;color:#5E4A6E;font-size:12.5px;text-align:left;padding:8px 10px;white-space:nowrap}
+.zt td{padding:10px;border-bottom:1px solid #EFE9F5;vertical-align:top;line-height:1.5}
+.zt td.zn b{display:inline-block;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.zt td.zn i{display:block;white-space:nowrap;font-style:normal;font-size:12.5px;color:#5E4A6E;margin-top:3px}
+.zt td.zb{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zt td.zp{white-space:nowrap;color:#5E4A6E;font-variant-numeric:tabular-nums}
+.zt-cap{font-size:12.5px;color:#8A7FA0;margin:8px 0 0}
+@media (max-width:560px){.zt thead{display:none}.zt,.zt tbody,.zt tr,.zt td{display:block;width:100%;box-sizing:border-box}
+.zt tr{border:1px solid #E4D8F0;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.zt td{border:0;padding:2px 0}.zt td.zn{display:flex;align-items:center;gap:8px}.zt td.zn i{display:inline;margin:0}
+.zt td.zb{display:inline-block;width:auto;margin-right:8px}.zt td.zp{display:inline-block;width:auto}
+.zt td.zf::before{content:'느낌 · ';color:#8A7FA0;font-size:12.5px}.zt td.ze::before{content:'바뀌는 것 · ';color:#8A7FA0;font-size:12.5px}}
