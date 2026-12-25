@@ -27,7 +27,7 @@ const GM={a:[['나는 어떤 경우인가요','#'],['기능별 '+GJ.GUIDE.length
 GJ.sub({cur:'/guide/',title:'가지런 사용법',desc:'내 경우에 맞는 글부터 · 기능별 '+GJ.GUIDE.length+'가지',menu:GJ.MENU.guide,on:tab==='case'?0:1});
  document.getElementById('featB').textContent='기능별 '+GJ.GUIDE.length+'가지';
 const T=id=>(GJ.GUIDE.find(g=>g[0]===id)||[])[1];
-const IMG=(id,k)=>`/img/shot/${GJ.GSHOT[id]||'c1_home'}_${k}.jpg`;
+const IMG=(id,k)=>`/img/shot/${GJ.GSHOT[id]||'c1_home'}_${k}.jpg?v=20261225a`;
 const DS=id=>GJ.GDESC[id]||'';
 function cardA(g){ return `<a href="/guide/${g[0]}/"><img src="${IMG(g[0],'t')}" alt="" loading="lazy"><div><em>${g[2]}</em><b>${g[1]}</b><span>${DS(g[0])}</span></div></a>`; }
 function draw(){ const q=document.getElementById('gq').value.trim(); const b=document.getElementById('gbody');
