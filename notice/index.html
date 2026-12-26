@@ -29,7 +29,7 @@ const NEX=[{c:'gen',pin:1,t:'홈페이지 대회 일정과 러닝 사전을 먼�
 {c:'evt',t:'베타 테스터 후기 이벤트',s:'앱을 써 보고 의견을 보내 주신 분께 작은 선물을 드려요.',d:'2026.12.08',img:'/img/og/review.jpg'},
 {c:'feat',t:'땅따먹기 — 한 바퀴 돌면 내 땅',s:'시작한 곳으로 돌아오게 한 바퀴 달리면 그 안이 내 땅이 돼요.',d:'2026.12.05',img:'/img/shot/h_mile_land_l.jpg'},
 {c:'gen',t:'대회 목록은 매일 한 번 자동으로 바뀌어요',s:'마라톤온라인 자료를 매일 받아 와요. 3일 넘게 안 바뀌면 화면에 표시해요.',d:'2026.12.02',img:'/img/shot/h_t_race_l.jpg'},
-{c:'gen',t:'러닝 사전 계산기 3개를 열었어요',s:'페이스 · 여유 심박 존 · 대회 기록 예측을 바로 계산해요.',d:'2026.11.25',img:'/img/og/dict.jpg'},{c:'feat',t:'음성 안내 — 구간마다 할 일을 말로',s:'걷기+달리기는 바뀌기 10초 전에 말해 줘요.',d:'2026.11.20',img:'/img/shot/h_confirm_l.jpg'},{c:'feat',t:'코스 추천 — 회원이 뛴 길 보기',s:'회원이 뛰고 관리자가 확인한 길을 지도와 목록으로 봐요.',d:'2026.11.28',img:'/img/shot/h_course_l.jpg'}];
+{c:'gen',t:'러닝 사전 계산기 3개를 열었어요',s:'페이스 · 여유 심박 존 · 대회 기록 예측을 바로 계산해요.',d:'2026.11.25',img:'/img/og/dict.jpg'},{c:'feat',t:'음성 안내 — 구간마다 할 일을 말로',s:'걷기+달리기는 바뀌기 10초 전에 말해 줘요.',d:'2026.11.20',img:'/img/shot/h_confirm_l.jpg'},{c:'feat',t:'코스 추천 — 회원이 뛴 길 보기',s:'회원이 뛰고 관리자가 확인한 길을 지도와 목록으로 봐요.',d:'2026.11.28',img:'/img/shot/h_course_l.jpg?v=20261226a'}];
 let N=EX?NEX:[];
 N.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.d.localeCompare(a.d));
 let cat=new URLSearchParams(location.search).get('c')||'',q='',pg=1; const per=+(new URLSearchParams(location.search).get('per'))||20;

@@ -99,7 +99,7 @@ GJ.MENU={
 GJ.MENU.start=[['초보자 8주 과정','/start/'],['내 훈련 스케줄 만들기','/start/plan/'],['처음 달리는 사람의 기본','/start/basics/'],['시작 전 건강 확인','/start/health/'],['존 2 러닝과 최대 심박','/start/hr/'],['달리기 훈련 종류','/start/train/']];
 GJ.MENU.dict=[['사전 첫 화면','/dict/'],['용어집','/dict/terms/'],['계산법','/dict/calc/'],['훈련법','/dict/train/'],['운동법','/dict/ex/'],['용품 고르는 법','/dict/gear/']];
 GJ.MENU.course=[['코스 지도','/course/'],['코스 목록','/course/list/'],['코스 올리는 법','/course/how/']];
-GJ.MENU.guide=[['나는 어떤 경우인가요','/guide/'],['기능별 '+(GJ.GUIDE?GJ.GUIDE.length:68)+'가지','/guide/?tab=feat'],['앱 설치','/guide/install/']];
+GJ.MENU.guide=[['나는 어떤 경우인가요','/guide/'],['기능별 '+(GJ.GUIDE?GJ.GUIDE.length:67)+'가지','/guide/?tab=feat'],['앱 설치','/guide/install/']];
 /* ══ 퍼가기 — 카카오톡 · 네이버 블로그 · 밴드 · 페이스북 · X · 링크 복사 · (휴대폰) 다른 앱 ══ */
 GJ.SHARE=[['k','카카오톡','K'],['n','네이버 블로그','N'],['b','밴드','B'],['f','페이스북','f'],['x','X','X'],['l','링크 복사','⧉'],['m','다른 앱','⋯']];
 GJ.shareHref=(k,u,t)=>{ const U=encodeURIComponent(u), T=encodeURIComponent(t);
