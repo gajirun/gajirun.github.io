@@ -54,12 +54,8 @@ function play(app,film,{loop,onEnd}){ const T=[], at=(ms,f)=>T.push(setTimeout(f
   scene(); return { stop(){ stopped=true; clr(); try{v.pause()}catch(e){} }, start(){ if(!stopped)return; stopped=false; scene(); }, end(){ clr(); i=S.length; stopped=false; scene(); } }; }
 const bubH=()=>`<div class="abub"><i>${spk}</i><span>${esc(COACH)}</span></div>`;
 GJ.betaBanner=function(box){ if(!box||box.dataset.b)return; box.dataset.b=1; box.classList.add('ad');
-  const ph=box.querySelector('.bnph');   /* 동작 줄이기(윈도우 애니메이션 끔) PC에서도 다른 PC와 똑같이 자동 재생 — 예전엔 여기서 끝나 폰·누르기가 빠졌고, 멈춘 채 두면 사용자가 원치 않음(2026-12-15). 멈춤 단추는 그대로 */
-  ph.outerHTML=`<div class="astage"><div class="aglow"></div>${rigH()}</div>${bubH()}<div class="atag"></div><div class="apts"></div>${cryH(false)}<button type="button" class="actl" aria-label="멈춤">❚❚ 멈춤</button>`;
-  let ss=play(box,false,{loop:true}), p=false; const ctl=box.querySelector('.actl');
-  ctl.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); p=!p; if(p)ss.stop(); else ss.start(); ctl.textContent=p?'▶ 재생':'❚❚ 멈춤'; ctl.setAttribute('aria-label',p?'재생':'멈춤'); });
-  if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(p)return; if(en.isIntersecting)ss.start(); else ss.stop(); })).observe(box); }
-  box.addEventListener('click',e=>{ if(e.target.closest('.actl'))return; e.preventDefault(); ss.stop(); film(()=>{ if(!p)ss.start(); }); });
+  /* 2026-12-26 가안: 배너는 멈춘 휴대폰 4대, 누르면 소개 영상 */
+  box.addEventListener('click',e=>{ e.preventDefault(); film(()=>box.focus()); });
   box.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); box.click(); } }); };
 function film(after){ const ov=document.createElement('div'); ov.className='aov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','가지런 앱 소개 영상');
   ov.innerHTML=`<div class="afilm"><div class="aprog">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="at"><div class="abr"><img src="/img/brand/gaji-icon-192.png" alt="" width="40" height="40"><span>가지런<em>하다</em></span></div><div class="asct"><small></small><h3></h3></div><div class="apts"></div></div><div class="astage"><div class="aglow"></div>${rigH()}</div>${bubH()}${cryH(true)}<button type="button" class="ax" aria-label="닫기">✕</button><button type="button" class="askip">건너뛰기 ›</button></div>`;
