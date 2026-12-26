@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이·연속 달리기 5개 분야 순위를 매주 월요일 아침 5시에 바꿔요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이·연속 달리기 5개 분야 순위를 매주 월요일 아침 5시에 바꿔요.">
-<link rel="stylesheet" href="/assets/tokens.css?v=20261221e"><link rel="stylesheet" href="/assets/sub.css?v=20261221e">
-<link rel="stylesheet" href="/assets/rank.css?v=20261221e"><style>
+<title>가지런 랭킹 — 가지런하다</title><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/gaji-icon-192.png"><link rel="apple-touch-icon" href="/img/brand/gaji-icon-180.png"><meta property="og:type" content="website"><meta property="og:site_name" content="가지런하다"><meta property="og:title" content="가지런 랭킹 — 가지런하다"><meta property="og:description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이·연속 달리기 5개 분야 순위가 달리기를 저장하면 바로 바뀌어요."><meta property="og:url" content="https://gajirun.net/runners/"><meta property="og:image" content="https://gajirun.net/img/og/runners.jpg"><meta name="description" content="가지런 회원 랭킹. 러닝 마일리지·등급·코스·땅 넓이·연속 달리기 5개 분야 순위가 달리기를 저장하면 바로 바뀌어요.">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261226a"><link rel="stylesheet" href="/assets/sub.css?v=20261226a">
+<link rel="stylesheet" href="/assets/rank.css?v=20261226a"><style>
 .rgp{background:#fff;border:1px solid var(--line,#E4DAEE);border-radius:16px;padding:14px 16px 10px;margin:0 0 14px;scroll-margin-top:80px}
 .rgh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.rgh h3{margin:0;font-size:18px;color:#3E1E5E}.rgh small{font-size:12.5px;color:#8A7898}
 .rgp .rper{margin:4px 0 6px}.rgp .rkl{border:0;padding:0 2px;border-radius:0}
@@ -30,10 +30,10 @@
 /* 2026-12-15 폰 360px: 이름 칸이 70px로 좁아 코스 이름이 4~5줄로 끊기던 것 */@media(max-width:440px){.rgp .rkr.rkr5{grid-template-columns:28px minmax(0,1fr) auto}.rgp .rkr.rkr5 .mid{grid-column:2/3}.rgp .rkr.rkr5 .mv{grid-column:3;grid-row:2;align-self:start}}
 </style><script>document.documentElement.classList.add('js')</script><style>html.js #page:not(.on){display:none}</style><link rel="canonical" href="https://gajirun.net/runners/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "가지런하다", "item": "https://gajirun.net/"}, {"@type": "ListItem", "position": 2, "name": "가지런 랭킹", "item": "https://gajirun.net/runners/"}]}</script></head><body>
 <div id="page"><h1 class="sh1">가지런 랭킹</h1><div id="rkcr"></div><div id="rk"></div><div id="rx" class="rxw"></div></div>
-<script src="/assets/data.js?v=20261221e"></script><script src="/assets/rank.js?v=20261221e"></script>
+<script src="/assets/data.js?v=20261226a"></script><script src="/assets/rank.js?v=20261226a"></script>
 <script>
 const V=new URLSearchParams(location.search).get('v')||'D';   /* 2026-12-14 사용자 지정: 분야별 목록 양식 · 1·2·3위 카드 없앰 · 자세히 보기 + 페이징 */
-GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'순위는 매주 월요일 05:00 기준 · 분야별 순위와 순위 변동 · 지난주 순위도 넘겨 볼 수 있어요',menu:[['러닝 마일리지','#g-mile'],['등급','#g-lv'],['코스 달린 횟수','#g-crsr'],['코스 좋아요','#g-crs'],['땅 넓이(영역)','#g-land'],['연속 달리기','#g-streak']],on:0});
+GJ.sub({cur:'/runners/',title:'가지런 랭킹',desc:'달리기를 저장하면 바로 바뀌는 지금 순위 · 분야별 순위와 순위 변동 · 지난주 순위도 넘겨 볼 수 있어요',menu:[['러닝 마일리지','#g-mile'],['등급','#g-lv'],['코스 달린 횟수','#g-crsr'],['코스 좋아요','#g-crs'],['땅 넓이(영역)','#g-land'],['연속 달리기','#g-streak']],on:0});
 
 /* ── 랭킹 세부: 회원별 거리 비교 표 — 회원별 거리·최근 8주·다음 레벨까지 (catalog/ranking.members) ── */
 const RV='c';   /* 2026-12-14 사용자 선택 다안: 회원별 거리 비교 표 */
@@ -62,7 +62,7 @@ const f1=x=>(Math.round(x*10)/10).toLocaleString('ko-KR');
 const wkOf=(cat,p,n)=>{ const W=(GJ.RK&&GJ.RK.weeks)||[]; return W.slice(wk,wk+8).map(w=>{ const L=(w.cats&&w.cats[cat]&&w.cats[cat][p])||[]; const e=L.find(x=>x.n===n); return e?+e.v||0:0; }).reverse(); };
 const allKm=n=>{ const L=(rkCats().mile||{}).all||[]; const e=L.find(x=>x.n===n); return e?+e.v||0:0; };
 function midH(c,e){ if(!e)return ''; const n=e.n;
-  if(c[0]==='mile'){ const a=wkOf('mile','wk',n), mx=Math.max(1,...a); return `<div class="mspk" title="최근 ${a.length}주 거리">${a.map((v,j)=>`<span class="${j===a.length-1?'l':''}" style="height:${Math.max(2,v/mx*30).toFixed(0)}px" title="${f1(v)}km"></span>`).join('')}</div><small class="mcap">최근 ${a.length}주 · 노랑=이 주</small>`; }
+  if(c[0]==='mile'){ const a=wkOf('mile','wk',n), mx=Math.max(1,...a); return `<div class="mspk" title="최근 ${a.length}주 거리">${a.map((v,j)=>`<span class="${j===a.length-1?'l':''}" style="height:${Math.max(2,v/mx*30).toFixed(0)}px" title="${f1(v)}km"></span>`).join('')}</div><small class="mcap">최근 ${a.length}주 · 노랑=${rkLive()?'이번 주':'이 주'}</small>`; }
   if(c[0]==='lv'){ const km=allKm(n), m=wk===0&&(GJ.RK.members||[]).find(x=>x.n===n); if(m&&m.next){ const need=m.all+m.next.left, pc=Math.max(3,Math.min(100,m.all/need*100)); return `<div class="mlv"><i style="width:${pc.toFixed(0)}%"></i></div><small class="mtx">다음 등급 <b>${GJ.esc(m.next.n)}</b>까지 <b>${f1(m.next.left)}km</b> 남음</small>`; } return `<small class="mtx">그때까지 전체 <b>${f1(km)}km</b></small>`; }
   if(c[0]==='crs'||c[0]==='crsr'){ const x=CRS.find(k=>k.name===n&&(k.likes||0)>0)||CRS.find(k=>k.name===n); if(!x)return ''; return `<span class="mch">${f1(+x.km||0)}km</span><span class="mch">${x.kind==='loop'?'한 바퀴':'한 줄 길'}</span>`; }
   if(c[0]==='land'){ const fl=(+e.v||0)*1e6/FIELD, k=Math.max(1,Math.min(50,Math.round(fl))); return `<div class="mfl">${'<i></i>'.repeat(k)}</div><small class="mtx">축구장 약 <b>${f1(fl)}개</b> 크기</small>`; }
@@ -83,5 +83,5 @@ function drawD(){ document.getElementById('rk').innerHTML=rkHead()+RCAT.map(grp)
 if(V==='D'){ const d0=draw; draw=()=>drawD(); }
 document.getElementById('rk').addEventListener('click',e=>{ const m=e.target.closest('[data-more]'); if(m){ OP[m.dataset.more]=0; draw(); return; } const l=e.target.closest('[data-less]'); if(l){ delete OP[l.dataset.less]; draw(); document.getElementById('g-'+l.dataset.less)?.scrollIntoView({block:'start'}); return; } const g=e.target.closest('[data-gp]'); if(g&&!g.disabled){ const [k,v]=g.dataset.gp.split(':'); OP[k]=+v; draw(); return; }
   const p=e.target.closest('[data-p]'); if(p){ per=+p.dataset.p; draw(); return; } const b=e.target.closest('[data-i]'); if(b){ cur=+b.dataset.i; draw(); } });
-document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; Promise.all([GJ.rankLoad(),GJ.courses().then(x=>{ CRS=x||[]; }).catch(()=>{})]).then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(()=>draw()); draw(); rvDraw(); });
+document.getElementById('rk').innerHTML='<div class="rkempty">순위를 불러오는 중…</div>'; Promise.all([GJ.rankLoad(),GJ.courses().then(x=>{ CRS=x||[]; }).catch(()=>{})]).then(()=>{ document.getElementById('rkcr').innerHTML=rkCrit(); GJ.rkHooks.push(x=>{ draw(); if(x)rvDraw(); }); draw(); rvDraw(); });
 </script></body></html>
