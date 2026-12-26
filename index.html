@@ -194,7 +194,7 @@ function mcrs(L){ if(!document.getElementById('mcrs'))return; const el=document.
   if(!el._so){ el._so=1; el.addEventListener('click',e=>{ const b=e.target.closest('[data-so]'); if(b){ mcrs.so=b.dataset.so; mcrs(L); } }); } }
 /* 배너 휴대폰 속 앱 화면 — 한 대씩 차례로 다음 화면으로 바뀜(사용자 2026-12-26). 보이는 휴대폰만, 화면 밖·다른 탭이면 쉼 */
 const SHOTS=[['h_home','오늘 훈련'],['h_mygoal','목표'],['h_rv0','달린 기록'],['h_lvl','레벨'],['h_plan_full','전체 일정'],['h_run','달리는 중'],['h_t_week','이번 주'],['h_warm_core','운동법'],['h_today','오늘 계획'],['h_log_m','러닝 일지'],['h_mile_medal','메달함'],['h_t_race','대회 찾기']];
-const shotU=k=>'/img/shot/'+k+'_p.jpg?v=20261225a';
+const shotU=k=>'/img/shot/'+k+'_p.jpg?v=20261227a';
 function turn(){ clearTimeout(turn.t); const F=[...document.querySelectorAll('.shw figure')], on=[0,1,2,3]; let slot=0, nx=4;
   const go=()=>{ const vis=F.filter(f=>f.offsetWidth), n=vis.length||1, box=document.querySelector('.bnapp'), r=box.getBoundingClientRect(); turn.t=setTimeout(go,n>2?1700:n>1?2000:2800);
     if(!vis.length||document.hidden||r.bottom<0||r.top>innerHeight||document.querySelector('.aov'))return;
@@ -260,7 +260,7 @@ banners();
   const CKL=[['대회 일정','/races/',1,'전국 대회 · 매일 갱신',GJ.MENU.races],['러닝 사전','/dict/',1,'낱말·계산법·훈련법·운동법',GJ.MENU.dict],['러닝 계산기','/calc/',1,'훈련 페이스 · 대회 기록 예측',[['내 훈련 페이스','/calc/'],['대회 기록 예측','/calc/pred/']]],['공지사항','/notice/',1,'일반 공지 · 기능 추가 · 이벤트',[]],['러닝 시작하기','/start/',1,'초보자 8주 과정 · 내 훈련 스케줄',GJ.MENU.start],['코스 추천','/course/',1,'회원이 뛴 추천 코스',GJ.MENU.course],['가지런 랭킹','/runners/',1,'마일리지·등급·코스·땅·연속 달리기',[]],['가지런 사용법','/guide/',0,'기능별 67가지 · 앱 설치',GJ.MENU.guide],['묻고 답하기','/qa/',0,'자주 묻는 질문 126개',GJ.MENU.qa],['후기·제안','/review/',0,'후기 · 제안 처리 상태',GJ.MENU.review]];
 const CKO=CKL.filter(x=>x[2]).length;
 const ckHTML=()=>`<div class="ckA"><div><h4>지금 열림 <b>${CKO}</b></h4>${CKL.filter(x=>x[2]).map(x=>`<a href="${x[1]}" class="ck on"><i>✓</i><span><b>${x[0]}</b><small>${x[3]}</small></span></a>`).join('')}</div><div><h4>앱과 함께 열려요 <b>${CKL.length-CKO}</b></h4>${CKL.filter(x=>!x[2]).map(x=>`<div class="ck"><i></i><span><b>${x[0]}</b><small>${x[3]}</small></span></div>`).join('')}</div></div>`;
-const soon=`<div class="soonapp"><div><span class="cs">COMING SOON</span><h3>가지런 앱과 함께<br>나머지도 오픈 준비 중이에요</h3><p>가지런 앱은 지금 출시 전 베타 테스트 중이에요. 앱이 나오는 날 나머지 메뉴도 함께 열어요.</p>${ckHTML()}<a class="kk2" href="${GJ.KAKAO}">● 카톡으로 오픈 소식 받기</a></div><div class="ph"><img src="/img/shot/h_home_l.jpg?v=20261225a" alt="가지런 앱 홈 화면"></div></div>`;
+const soon=`<div class="soonapp"><div><span class="cs">COMING SOON</span><h3>가지런 앱과 함께<br>나머지도 오픈 준비 중이에요</h3><p>가지런 앱은 지금 출시 전 베타 테스트 중이에요. 앱이 나오는 날 나머지 메뉴도 함께 열어요.</p>${ckHTML()}<a class="kk2" href="${GJ.KAKAO}">● 카톡으로 오픈 소식 받기</a></div><div class="ph"><img src="/img/shot/h_home_l.jpg?v=20261227a" alt="가지런 앱 홈 화면"></div></div>`;
   const obs=new MutationObserver(()=>{ const t=$('tick'); if(t&&t.children.length===4&&!t.dataset.p){ t.dataset.p=1; t.children[2].innerHTML='<b class="num" style="margin-top:22px">22<small>개</small></b><span>러닝 사전 글</span>'; t.children[3].innerHTML='<b class="num" style="margin-top:22px">2<small>개</small></b><span>러닝 계산기</span>'; }
     const b=$('bns'); if(b&&b.querySelector('.bng')&&!b.dataset.p){ b.dataset.p=1; b.innerHTML=soon; } });
   obs.observe(document.body,{childList:true,subtree:true});
