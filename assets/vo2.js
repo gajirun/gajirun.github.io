@@ -1,15 +1,15 @@
 /* VO₂max — 앱(훈련 기준)과 같은 식·같은 표 (2026-12-29)
    쓴 산소 = Daniels 식, 쓴 힘 = (심박 ÷ 최대 심박 × 100 − 37) ÷ 64 (Swain 1994)
-   단계 = Cooper Institute 백분위 40·60·80·95 (가민 설명서 표) · 평균 = 한국 성인 2,006명(박세정 외 2016) */
+   평균·단계 = 건강한 한국 성인 2,646명의 평균·표준편차 (Jang 외 2019, J Clin Med 8(12):2191 표 2). 단계 경계는 40·60·80·95번째 */
 (function(){
-const T={m:[[41.7,45.4,51.1,55.4],[40.5,44,48.3,54],[38.5,42.4,46.4,52.5],[35.6,39.2,43.4,48.9],[32.3,35.5,39.5,45.7],[29.4,32.3,36.7,42.1]],
-  f:[[36.1,39.5,43.9,49.6],[34.4,37.8,42.4,47.4],[33,36.3,39.7,45.3],[30.1,33,36.7,41.1],[27.5,30,33,37.8],[25.9,28.1,30.9,36.7]]};
-const K={m:[42.3,41.8,41.2,37.6,33.6],f:[34.0,31.8,30.3,28.0,26.4]}, KN=['19~29세','30대','40대','50대','60~64세'];
+const R={m:[[42.3,6.3],[42,5],[41.4,5.6],[38,5.7],[32.4,6.2],[27.2,5.6]],f:[[34.3,4.3],[32.2,4.5],[30.8,4.6],[28.3,4.6],[26,5.7],[23.9,4.4]]}, KN=['19~29세','30대','40대','50대','60대','70대'];
+const cut=r=>[-.2533,.2533,.8416,1.6449].map(z=>Math.round((r[0]+z*r[1])*10)/10), T={m:R.m.map(cut),f:R.f.map(cut)}, K={m:R.m.map(r=>r[0]),f:R.f.map(r=>r[0])};
+const npct=z=>{ const t=1/(1+.2316419*Math.abs(z)),p=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429)))); return (z>0?1-p:p)*100; };
 const NM=['낮음','보통','좋음','아주 좋음','최고'], BG=['#E5A3A0','#EBC480','#A9D3A6','#9CC4E8','#C3ABE0'], FG=['#B3402E','#7A5200','#16794A','#1F5FA0','#5B2D86'];
 const f1=n=>n.toFixed(1), sx=s=>s==='f'?'여성':'남성';
-const lev=(s,a)=>a>=20&&a<80?T[s][Math.floor(a/10)-2]:null, avg=(s,a)=>{ if(a<19||a>64)return null; const k=a<30?0:a<40?1:a<50?2:a<60?3:4; return {v:K[s][k],n:KN[k]+' '+sx(s)}; };
+const ix=a=>a<19||a>79||!(a>0)?-1:a<30?0:Math.floor(a/10)-2, lev=(s,a)=>ix(a)<0?null:T[s][ix(a)], avg=(s,a)=>ix(a)<0?null:{v:K[s][ix(a)],n:KN[ix(a)]+' '+sx(s)};
 const step=(t,x)=>{ let i=0; while(i<4&&x>=t[i])i++; return i; };
-const rank=(t,x)=>{ if(x<t[0])return '하위 40%'; const G=[40,60,80,95]; let p=95; for(let i=0;i<3;i++)if(x>=t[i]&&x<t[i+1])p=G[i]+(x-t[i])/(t[i+1]-t[i])*(G[i+1]-G[i]); return '상위 '+Math.max(5,Math.round(100-p))+'%'; };
+const rank=(s,a,x)=>{ const r=R[s][ix(a)]; return x<cut(r)[0]?'하위 40%':'상위 '+Math.min(60,Math.max(5,Math.round(100-npct((x-r[0])/r[1]))))+'%'; };
 const hrmax=a=>Math.round(208-.7*a);
 /* o={km,sec,hr,max} → {o,f,v} 또는 {err} */
 const calc=q=>{ const p=q.sec/q.km; if(!(q.km>0&&q.sec>0&&q.hr>0&&q.max>0))return {err:'숫자를 모두 넣어 주세요.'};
@@ -26,9 +26,9 @@ const bar=(s,a,x)=>{ const t=lev(s,a), m=avg(s,a); if(!t)return ''; const lo=Mat
   return `<svg viewBox="0 0 400 80" class="svw" role="img" aria-label="VO₂max ${f1(x)}, ${NM[i]}" font-family="inherit">${g}</svg>`; };
 /* 예시 기록 1년 — 40대 남성, 지어낸 기록이지만 계산은 진짜 식 */
 const demo=()=>{ let r=11,c=null; const R=()=>(r=r*16807%2147483647)/2147483647-.5,P=[],M=179,KM=[5,6,8,12,7]; for(let i=0;i<150;i++){ const z=i/149,t=36.4+7*z+.9*Math.sin(z*11)+R()*2.6,p=Math.round(402-44*z+R()*26),w=60000/p,o=-4.6+.182258*w+.000104*w*w,hr=Math.round(M*(64*o/t+37)/100); if(hr<M*.7||hr>M*.95)continue; const q=calc({km:1,sec:p,hr,max:M}),f=(hr/M*100-37)/64,v=o/f; c=c==null?v:c*.7+v*.3; P.push({d:new Date(Date.UTC(2026,11,27)-Math.round((149-i)*2.43)*864e5),km:KM[i%5],p,hr,o,f,raw:v,v:c}); } return P; };
-const graph=(el,opt)=>{ opt=opt||{}; const P=demo(), t=lev('m',45), A=41.2, W=opt.w||400, H=opt.h||240, x0=66, x1=W-34, y0=30, y1=H-24, D=864e5, T1=Date.UTC(2026,11,27); let wk=opt.wk||8, sel=P.length-1, X, Q; const lo=33.5, hi=49, Y=v=>y1-(v-lo)/(hi-lo)*(y1-y0), ar=n=>{ const r=Math.round(n*10)/10; return `<i style="color:${r>0?'#16794A':r<0?'#B3402E':'#5E4A6E'}">${r>0?'▲ ':r<0?'▼ ':''}${f1(Math.abs(r))}</i>`; };
+const graph=(el,opt)=>{ opt=opt||{}; const P=demo(), t=lev('m',45), A=avg('m',45).v, W=opt.w||400, H=opt.h||240, x0=66, x1=W-34, y0=30, y1=H-24, D=864e5, T1=Date.UTC(2026,11,27); let wk=opt.wk||8, sel=P.length-1, X, Q; const lo=33.5, hi=49, Y=v=>y1-(v-lo)/(hi-lo)*(y1-y0), ar=n=>{ const r=Math.round(n*10)/10; return `<i style="color:${r>0?'#16794A':r<0?'#B3402E':'#5E4A6E'}">${r>0?'▲ ':r<0?'▼ ':''}${f1(Math.abs(r))}</i>`; };
   const cur=()=>{ const q=P[sel], b=P[sel-1], i=step(t,q.v), x=X(+q.d), tx=Math.min(x1-21,Math.max(x0+21,x)), m=P.filter(k=>+k.d<=+q.d-28*D).pop();
-    el.querySelector('.v2t').innerHTML=`<b>${f1(q.v)}</b><em style="color:${FG[i]}">${rank(t,q.v)}</em>${m?`<span>${ar(+f1(q.v)-+f1(m.v))} 4주</span>`:''}`;
+    el.querySelector('.v2t').innerHTML=`<b>${f1(q.v)}</b><em style="color:${FG[i]}">${rank('m',45,q.v)}</em>${m?`<span>${ar(+f1(q.v)-+f1(m.v))} 4주</span>`:''}`;
     el.querySelectorAll('[data-k]').forEach(e=>{ const on=+e.dataset.k===i; e.setAttribute('font-weight',on?800:600); e.setAttribute('fill',on?'#24132F':'#5E4A6E'); });
     el.querySelector('.v2c').innerHTML=`<line x1="${x}" x2="${x}" y1="${y0-4}" y2="${y1}" stroke="#5B2D86" stroke-width="1.8"/><circle cx="${x}" cy="${Y(q.raw)}" r="4" fill="#fff" stroke="#5B2D86" stroke-width="2"/><circle cx="${x}" cy="${Y(q.v)}" r="7" fill="#5B2D86" stroke="#fff" stroke-width="2.5"/><rect x="${tx-21}" y="3" width="42" height="22" rx="8" fill="#3A1B55"/><text x="${tx}" y="19" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${f1(q.v)}</text>`;
     const d=el.querySelector('.v2d'); if(d)d.innerHTML=`<div class="h"><b>${q.d.getUTCMonth()+1}월 ${q.d.getUTCDate()}일 달리기</b><b>${f1(q.raw)}</b></div><div class="g"><span>거리<b>${f1(q.km)}km</b></span><span>1km<b>${GJ.mmss(q.p)}</b></span><span>평균 심박<b>${q.hr}</b></span></div><div><span>쓴 산소 ${f1(q.o)} ÷ 쓴 힘 ${Math.round(q.f*100)}%</span><span>= ${f1(q.raw)}</span></div>${b?`<div><span>그래프 ${f1(b.v)} → ${f1(q.v)}</span>${ar(+f1(q.v)-+f1(b.v))}</div>`:''}`; };

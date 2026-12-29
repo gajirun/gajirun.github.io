@@ -124,7 +124,7 @@
 }
 @media(max-width:389px){.fr6 div{padding:9px 3px 8px}.fr6 b{font-size:11.8px;letter-spacing:-.4px}}
 @media(max-width:359px){.fr6 b{font-size:11px;letter-spacing:-.6px}}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="/assets/home.css?v=20261229b"><link rel="stylesheet" href="/assets/vo2.css?v=20261229a"><link rel="canonical" href="https://gajirun.net/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "가지런하다", "url": "https://gajirun.net/", "inLanguage": "ko"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "가지런하다", "url": "https://gajirun.net/", "logo": "https://gajirun.net/img/brand/gaji-icon-512.png"}</script></head><body class="A"><h1 class="sr">가지런하다 — 모든 기능 무료 러닝 코칭 앱 · 대회 일정 · 러닝 사전 · 러닝 계산기</h1>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="/assets/home.css?v=20261229b"><link rel="stylesheet" href="/assets/vo2.css?v=20261229b"><link rel="canonical" href="https://gajirun.net/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "가지런하다", "url": "https://gajirun.net/", "inLanguage": "ko"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "가지런하다", "url": "https://gajirun.net/", "logo": "https://gajirun.net/img/brand/gaji-icon-512.png"}</script></head><body class="A"><h1 class="sr">가지런하다 — 모든 기능 무료 러닝 코칭 앱 · 대회 일정 · 러닝 사전 · 러닝 계산기</h1>
 <div class="hero aft"><img id="pho" src="/img/home/track.jpg" width="1100" height="1467" fetchpriority="high" alt="해 질 녘 트랙을 달리는 사람"><div class="w"><h2>실시간 대회 찾기<small>매일 새로 모은 대회 일정 · 거리·지역·날짜로 바로 찾기</small></h2><p class="q"><button type="button" class="pill" data-k="c">10km</button> 대회를 <button type="button" class="pill" data-k="a">서울</button>에서 <button type="button" class="pill" data-k="d">언제든</button> 찾고 있어요</p>
 <div class="ans" id="ans"><b class="num">…</b> 대회 목록을 불러오는 중</div></div></div>
 <div class="w"><div class="res" id="res"></div>
@@ -141,7 +141,7 @@
 <div id="bns"></div>
 <div id="shm"></div>
 <div class="ft">가지런하다 · 대회 목록은 매일 자동 갱신(<span id="src">마라톤온라인</span>) · <a href="/notice/">공지사항</a> · <a href="/about/">이 사이트는 가지런 앱 개발자가 운영해요</a> · <a href="https://krudans.github.io/runcoach/privacy.html">개인정보처리방침</a></div></div>
-<script src="/assets/data.js?v=20261227b"></script><script src="/assets/rank.js?v=20261226a"></script><script src="/assets/beta.js?v=20261226b"></script><script src="/assets/dict.js?v=20261229a"></script><script src="/assets/calc.js?v=20261226a"></script><script src="/assets/vo2.js?v=20261229a"></script><script src="/assets/notice.js?v=20261226a"></script>
+<script src="/assets/data.js?v=20261227b"></script><script src="/assets/rank.js?v=20261226a"></script><script src="/assets/beta.js?v=20261226b"></script><script src="/assets/dict.js?v=20261229a"></script><script src="/assets/calc.js?v=20261226a"></script><script src="/assets/vo2.js?v=20261229b"></script><script src="/assets/notice.js?v=20261226a"></script>
 <script>
 GJ.mount('/');
 const F={c:'10km',a:'서울',d:'any'}; let R=null, SITE=null, NC=null;
@@ -311,6 +311,6 @@ const soon=`<div class="soonapp"><div><span class="cs">COMING SOON</span><h3>가
 (function(){ const V=GJ.VO2,$=i=>document.getElementById(i); V.graph($('mvG'),{wk:52,short:1,h:210});
   const f=()=>{ const s=$('mvS').value,a=+$('mvA').value,q=V.calc({km:+$('mvK').value,sec:GJ.tsec($('mvT').value),hr:+$('mvH').value,max:+$('mvM').value||(a>=10&&a<=100?V.hrmax(a):0)});
     if(q.err){ $('mvO').innerHTML='<p>'+q.err+'</p>'; return; } const t=V.lev(s,a),m=V.avg(s,a);
-    $('mvO').innerHTML=`<div class="v2r"><b>${V.f1(q.v)}</b>${t?`<em style="color:${V.FG[V.step(t,q.v)]}">${V.rank(t,q.v)}</em>`:''}${m?`<span>${m.n} 평균 ${V.f1(m.v)}</span>`:''}</div>`+V.bar(s,a,q.v); };
+    $('mvO').innerHTML=`<div class="v2r"><b>${V.f1(q.v)}</b>${t?`<em style="color:${V.FG[V.step(t,q.v)]}">${V.rank(s,a,q.v)}</em>`:''}${m?`<span>${m.n} 평균 ${V.f1(m.v)}</span>`:''}</div>`+V.bar(s,a,q.v); };
   $('mvo2').addEventListener('input',f); $('mvo2').addEventListener('change',f); f(); })();
 </script></body></html>
