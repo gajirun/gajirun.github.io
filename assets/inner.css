@@ -27,3 +27,4 @@ body{background:#fff;color:#1E0F2B;font-family:'Pretendard Variable','Noto Sans 
 #ct .tc .src{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 #page p.src{white-space:normal}
 @media(max-width:389px){.logo{font-size:17px!important;gap:6px}.logo .frT{padding-left:5px;padding-right:5px}.hd .kk{font-size:13px;padding:7px 8px;margin-right:4px}.hd .w{gap:6px;padding:0 16px}}
+@media(max-width:480px){#page .ptab th{white-space:normal;word-break:keep-all;vertical-align:bottom}}
