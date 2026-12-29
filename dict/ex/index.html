@@ -6,7 +6,7 @@
 <div class="lhd"><span>전체 <b>3개</b> · 1/1쪽</span><input class="lq" id="lq" type="search" placeholder="운동법에서 찾기" aria-label="운동법에서 찾기"></div><div id="gl"><a class="gi gi2" href="/dict/warm-ex/"><em class="lno">1</em><div><b class="gb">준비운동</b><span class="gs">달리기 전 몸을 데우는 동작</span></div></a><a class="gi gi2" href="/dict/cool-ex/"><em class="lno">2</em><div><b class="gb">마무리 운동</b><span class="gs">달린 뒤 천천히 몸을 식히기</span></div></a><a class="gi gi2" href="/dict/core/"><em class="lno">3</em><div><b class="gb">코어 운동</b><span class="gs">몸통을 버티는 힘 기르기</span></div></a></div>
 </div>
 <script src="/assets/data.js?v=20261227b"></script>
-<script src="/assets/dict.js?v=20261221e"></script>
+<script src="/assets/dict.js?v=20261229a"></script>
 <script>
 GJ.sub({cur:'/dict/',title:'운동법',desc:'준비운동 · 마무리 · 보강',menu:GJ.MENU.dict,on:4});
 document.getElementById('lq').addEventListener('input',e=>{ const q=e.target.value.trim(); let n=0; document.querySelectorAll('#gl .gi').forEach(a=>{ const s=!q||a.textContent.includes(q); a.style.display=s?'':'none'; if(s)n++; }); document.querySelector('.lhd span').innerHTML='전체 <b>'+n+'개</b> · 1/1쪽'; });

@@ -6,7 +6,7 @@
 <div class="lhd"><span>전체 <b>5개</b> · 1/1쪽</span><input class="lq" id="lq" type="search" placeholder="훈련법에서 찾기" aria-label="훈련법에서 찾기"></div><div id="gl"><a class="gi gi2" href="/dict/easy/"><em class="lno">1</em><div><b class="gb">쉬운 달리기</b><span class="gs">말하면서 뛸 수 있는 편한 속도</span></div></a><a class="gi gi2" href="/dict/long/"><em class="lno">2</em><div><b class="gb">롱런</b><span class="gs">한 주에 한 번 길게 천천히</span></div></a><a class="gi gi2" href="/dict/tempo/"><em class="lno">3</em><div><b class="gb">템포런</b><span class="gs">조금 힘든 속도로 20분 안팎</span></div></a><a class="gi gi2" href="/dict/interval/"><em class="lno">4</em><div><b class="gb">인터벌</b><span class="gs">빠르게 뛰고 쉬기를 되풀이</span></div></a><a class="gi gi2" href="/dict/runwalk/"><em class="lno">5</em><div><b class="gb">걷기+달리기</b><span class="gs">걷기와 뛰기를 번갈아 하는 입문 방법</span></div></a></div>
 </div>
 <script src="/assets/data.js?v=20261227b"></script>
-<script src="/assets/dict.js?v=20261221e"></script>
+<script src="/assets/dict.js?v=20261229a"></script>
 <script>
 GJ.sub({cur:'/dict/',title:'훈련법',desc:'훈련 종류와 하는 법',menu:GJ.MENU.dict,on:3});
 document.getElementById('lq').addEventListener('input',e=>{ const q=e.target.value.trim(); let n=0; document.querySelectorAll('#gl .gi').forEach(a=>{ const s=!q||a.textContent.includes(q); a.style.display=s?'':'none'; if(s)n++; }); document.querySelector('.lhd span').innerHTML='전체 <b>'+n+'개</b> · 1/1쪽'; });

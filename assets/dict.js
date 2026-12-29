@@ -2,6 +2,7 @@
 GJ.DICT=[
  ['pace','페이스','용어','페이스','1km를 몇 분 몇 초에 뛰는지','Pace'],
  ['cadence','케이던스','용어','케이던스','1분 동안 발이 땅에 닿는 횟수','Cadence'],
+ ['vo2max','VO₂max','용어','VO2MAX','몸이 산소를 쓰는 힘, 달리기 체력을 보는 숫자','Maximal Oxygen Uptake'],
  ['vdot','VDOT','용어','VDOT','대회 기록으로 매긴 달리기 실력 점수',''],
  ['hrmax','최대 심박','용어','최대 심박','1분에 심장이 가장 많이 뛸 수 있는 횟수','Maximum Heart Rate'],
  ['hrrest','안정 심박','용어','안정 심박','아침에 일어나 누운 채 잰 심박','Resting Heart Rate'],

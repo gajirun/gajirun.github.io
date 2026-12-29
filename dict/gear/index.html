@@ -6,7 +6,7 @@
 <div class="lhd"><span>전체 <b>2개</b> · 1/1쪽</span><input class="lq" id="lq" type="search" placeholder="용품 고르는 법에서 찾기" aria-label="용품 고르는 법에서 찾기"></div><div id="gl"><a class="gi gi2" href="/dict/shoes/"><em class="lno">1</em><div><b class="gb">러닝화 고르는 법</b><span class="gs">발에 편한 신발이 먼저</span></div></a><a class="gi gi2" href="/dict/hrm/"><em class="lno">2</em><div><b class="gb">심박계 고르는 법</b><span class="gs">가슴 띠와 손목형의 차이</span></div></a></div>
 </div>
 <script src="/assets/data.js?v=20261227b"></script>
-<script src="/assets/dict.js?v=20261221e"></script>
+<script src="/assets/dict.js?v=20261229a"></script>
 <script>
 GJ.sub({cur:'/dict/',title:'용품 고르는 법',desc:'신발 · 심박계 고르는 기준',menu:GJ.MENU.dict,on:5});
 document.getElementById('lq').addEventListener('input',e=>{ const q=e.target.value.trim(); let n=0; document.querySelectorAll('#gl .gi').forEach(a=>{ const s=!q||a.textContent.includes(q); a.style.display=s?'':'none'; if(s)n++; }); document.querySelector('.lhd span').innerHTML='전체 <b>'+n+'개</b> · 1/1쪽'; });

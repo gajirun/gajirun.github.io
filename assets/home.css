@@ -55,3 +55,8 @@ body.A,.A h2 small,.A h2 a,.A .rr .d small,.A button,.A input,.A select{font-fam
 .A h2 a{letter-spacing:-.01em}
 @media(min-width:721px) and (max-width:1180px){.A .hero .w>h2{width:52%}.A .hero .w>h2 small{display:block;margin:6px 0 0}}
 @media(max-width:389px){.A .mcin label:first-child{flex:1 1 100%}}
+
+/* 내 VO₂max (2026-12-29 나안) */
+.vtwo{clear:both;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.vtwo .v2{max-width:none}.vcap{margin:8px 0 0;font-size:14px;color:#5E4A6E}.vbox{background:#F3ECFA;border-radius:18px;padding:18px}.vbox h3{margin:0 0 10px;font-size:18px}.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf label{font-size:14px;font-weight:700;color:#5E4A6E}.vf input,.vf select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#24132F;min-height:46px;margin-top:4px;padding:8px 10px;border:1px solid #CDBBE0;border-radius:10px;background:#fff}.vf input:focus-visible,.vf select:focus-visible{outline:3px solid #5B2D86;outline-offset:1px}.vf input::placeholder{color:#6B5A7A;font-size:15px}#mvO{margin-top:16px;min-height:116px}#mvO p{margin:0;font-size:15.5px}#mvO svg{display:block;width:100%}
+@media(max-width:800px){.vtwo{grid-template-columns:minmax(0,1fr)}.vf input::placeholder{font-size:13px}}
+@media(max-width:360px){.vf input::placeholder{font-size:12px;letter-spacing:-.04em}#mvM{padding:8px 6px}}
