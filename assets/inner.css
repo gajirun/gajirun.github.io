@@ -1,0 +1,29 @@
+/* 안쪽 쪽 새 모양 — 안1 왼쪽 차례 (2026-12-29 사용자 선택). sub.css 뒤에 불러옴 */
+body{background:#fff;color:#1E0F2B;font-family:'Pretendard Variable','Noto Sans KR',sans-serif}button,input,select{font-family:inherit!important}
+.w{max-width:1296px;padding:0 48px}
+.hd{background:#2A1240;color:#fff;border:0}.hd .w{height:76px;gap:34px}.hd .logo{font-size:23px;color:#fff}.nav{font-size:16px!important;gap:24px;color:#fff}.nav a{font-size:inherit!important;color:#fff}.nav a.soon{opacity:.5}.nav a.cur{color:#F2C94C;font-weight:700}.hd .kk{font-size:15px;border-radius:8px;padding:10px 15px}.hd .burger{border-color:#fff}.hd .burger:after{border-color:#fff}.mnav{color:#1E0F2B}
+.bnr{background:#2A1240}.bnr svg{display:none!important}.bnr h1{font-size:68px!important;font-weight:800;letter-spacing:-.045em;line-height:1.15}.bnr h1 small{font-size:22px!important;letter-spacing:-.01em;font-weight:500;color:#CDBBDD;margin-left:14px}.bnr p{font-size:20px!important;color:#DCCDEB;margin-top:10px}
+#page .dxm,#page .dxsub,#page .bx,.fbx,.lbw .ix{background:none;border:0;border-radius:0;box-shadow:none;padding-left:0;padding-right:0}
+#page .dxm{padding-top:0}#page .dxs{padding:44px 0;border-top:1px solid #D9CDE4}#page .dxs:first-child{border-top:0;padding-top:8px}
+#page .dxh{font-size:30px!important;font-weight:800;letter-spacing:-.035em;line-height:1.3;margin-bottom:14px}#page .dxn{display:none}
+#page .bx h2,#page .bx h3{font-size:28px!important;font-weight:800;letter-spacing:-.03em}
+#page p,#page li{line-height:1.7}#page .vfig{background:#F5F0F9;border:0;border-radius:6px;padding:20px}#page .vex{border:0;border-radius:6px;padding:20px 22px}#page .lcard{border:0;border-radius:0;border-top:3px solid #3A1B55;padding:14px 0 0;background:none}
+#page table{border:0;border-radius:0;background:none}#page th{background:none!important;color:#5E4A6E}#page thead th{border-bottom:2px solid #1E0F2B}#page tbody th{border-bottom:1px solid #EFE9F5}#page td{padding-top:13px;padding-bottom:13px}
+.it{border:0!important;border-top:1px solid #D9CDE4!important;border-radius:0!important;margin:0!important;padding:17px 0!important;background:none!important;box-shadow:none}.it .d{font-size:26px!important;font-weight:800;letter-spacing:-.03em;color:#1E0F2B;width:112px}.it .m b{font-size:20px!important;letter-spacing:-.015em}
+.wkc a{border:0!important;border-radius:6px!important;background:#F5F0F9!important}.c{border-radius:6px!important}
+#page>.dxm{background:none!important}#page .dxh+.b8flow>div{background:#F5F0F9!important;border-radius:6px!important}#page .dxm+.dxm{border-top:1px solid #D9CDE4;margin-top:34px;padding-top:26px}
+#page .dxh+.b8flow>div{background:#F5F0F9!important;border-radius:6px!important}
+#page .dxsub{border-top:1px solid #D9CDE4;padding-top:28px}
+.ftA{background:#2A1240}
+@media(max-width:1080px){#page .dxh+.b8flow{grid-template-columns:1fr 1fr!important}.w{padding:0 20px}.hd .w{height:62px;gap:10px}.hd .logo{font-size:20px}.hd .kk{font-size:14px;padding:8px 11px}.bnr h1{font-size:44px!important}.bnr h1 small{font-size:17px!important;margin:0;display:block}.bnr p{font-size:17px!important}#page .dxh{font-size:25px!important}#page .dxs{padding:34px 0}.it .d{width:84px;font-size:22px!important}.it .m b{font-size:17px!important}}
+.bnr .w{height:230px;align-items:center}
+.lay3{grid-template-columns:210px minmax(0,1fr);gap:72px;margin-top:52px}.sb{background:none;border:0;border-radius:0;padding:0;overflow:visible;position:sticky;top:28px}.sb h3{display:none}.sb a,.sb a.on{padding:9px 0;border-radius:0;font-size:18px!important;background:none;color:#5E4A6E}.sb a.on{color:#5B2D86;font-weight:800}
+@media(max-width:1080px){.bnr .w{height:180px}.lay3{display:block;margin-top:0}.sb{position:static;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 26px;padding:0 20px;border-bottom:1px solid #D9CDE4}.sb a,.sb a.on{white-space:nowrap;flex:none;font-size:16.5px!important;padding:16px 0 13px}.sb a.on{box-shadow:inset 0 -4px #5B2D86}}
+/* 그림에 없던 쪽(계산기·랭킹·사전 목록·코스·훈련 종류)도 같은 규칙: 흰 상자를 걷고 가는 줄로 나눔 */
+#ct .dbx,#ct .dls,#ct .chero,#ct .cin,#ct .ccard,#ct .ctype,#ct .pgw,#ct .pgtl,#ct .nq,#ct .rgp,#ct .rxt,#ct .rkpg,#ct .mvi,#ct .pq,#ct .tc{border-left:0;border-right:0;border-bottom:0;border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
+#ct .dls,#ct .ctype,#ct .pgtl,#ct .dbx,#ct .chero,#ct .nq,#ct .mvi,#ct .pq{border-top:0}
+#ct .cin,#ct .ccard,#ct .pgw,#ct .rgp,#ct .rxt,#ct .rkpg{border-top:1px solid #D9CDE4;padding-top:26px}
+#ct .lbl>.gi,#ct #cl .lcard{border:0!important;border-top:1px solid #D9CDE4!important;border-radius:0!important;box-shadow:none!important}
+#ct .tc .src{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+#page p.src{white-space:normal}
+@media(max-width:389px){.logo{font-size:17px!important;gap:6px}.logo .frT{padding-left:5px;padding-right:5px}.hd .kk{font-size:13px;padding:7px 8px;margin-right:4px}.hd .w{gap:6px;padding:0 16px}}
