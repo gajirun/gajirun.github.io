@@ -211,7 +211,7 @@ function mcrs(L){ if(!document.getElementById('mcrs'))return; const el=document.
   if(!el._so){ el._so=1; el.addEventListener('click',e=>{ const b=e.target.closest('[data-so]'); if(b){ mcrs.so=b.dataset.so; mcrs(L); } }); } }
 /* 배너 휴대폰 속 앱 화면 — 한 대씩 차례로 다음 화면으로 바뀜(사용자 2026-12-26). 보이는 휴대폰만, 화면 밖·다른 탭이면 쉼 */
 const SHOTS=[['h_home','오늘 훈련'],['h_mygoal','목표'],['h_rv0','달린 기록'],['h_lvl','레벨'],['h_plan_full','전체 일정'],['h_run','달리는 중'],['h_t_week','이번 주'],['h_warm_core','운동법'],['h_today','오늘 계획'],['h_log_m','러닝 일지'],['h_mile_medal','메달함'],['h_t_race','대회 찾기']];
-const shotU=k=>'/img/shot/'+k+'_p.jpg?v=20261230a';
+const shotU=k=>'/img/shot/'+k+'_p.jpg?v=20261230b';
 function turn(){ clearTimeout(turn.t); const F=[...document.querySelectorAll('.shw figure')], on=[0,1,2,3]; let slot=0, nx=4;
   const go=()=>{ const vis=F.filter(f=>f.offsetWidth), n=vis.length||1, box=document.querySelector('.bnapp'), r=box.getBoundingClientRect(); turn.t=setTimeout(go,n>2?1700:n>1?2000:2800);
     if(!vis.length||document.hidden||r.bottom<0||r.top>innerHeight||document.querySelector('.aov'))return;
