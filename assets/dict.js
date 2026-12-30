@@ -25,7 +25,7 @@ GJ.DICT=[
  ['shoes','러닝화 고르는 법','용품','러닝화 고르는 법','발에 편한 신발이 먼저','Choosing Running Shoes'],
  ['hrm','심박계 고르는 법','용품','심박계 고르는 법','가슴 띠와 손목형의 차이','Choosing a Heart Rate Monitor']
 ];
-GJ.DICT_G=[['용어','용어집','달리기에서 쓰는 낱말','#9FC8A8'],['계산법','계산법','숫자로 내 기준 구하기','#8FB7E0'],['훈련법','훈련법','훈련 종류와 하는 법','#E7A285'],['운동법','운동법','준비운동·마무리·보강','#C9A2F0'],['용품','용품 고르는 법','신발·심박계 고르는 기준','#F2C94C']];
+GJ.DICT_G=[['용어','기본 용어','달리기에서 쓰는 낱말','#9FC8A8'],['계산법','계산법','숫자로 내 기준 구하기','#8FB7E0'],['훈련법','훈련법','훈련 종류와 하는 법','#E7A285'],['운동법','운동법','준비운동·마무리·보강','#C9A2F0'],['용품','용품','신발·심박계 고르는 기준','#F2C94C']];
 /* 첫소리 */
 GJ.cho=w=>{ const c=w.charCodeAt(0); if(c>=0xAC00&&c<=0xD7A3)return 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c-0xAC00)/588)].replace('ㄲ','ㄱ').replace('ㄸ','ㄷ').replace('ㅃ','ㅂ').replace('ㅆ','ㅅ').replace('ㅉ','ㅈ'); return /[A-Za-z]/.test(w[0])?'A–Z':'기타'; };
 /* 앱과 같은 VDOT 식(Daniels·Gilbert) */
@@ -36,18 +36,21 @@ GJ.clock=s=>{ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/6
 GJ.tsec=t=>{ const m=String(t).trim().split(':').map(Number); if(m.some(isNaN))return NaN; return m.length===3?m[0]*3600+m[1]*60+m[2]:m.length===2?m[0]*60+m[1]:m[0]*60; };
 
 /* 가나다 색인 — 러닝 사전 모든 쪽 아래에 같은 것 (2026-12-14 사용자 지정: 탭 줄 오른쪽에 찾기) */
-GJ.dictIndex=(box,cur)=>{ let ig='', il='', q=''; const CH=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','A–Z'];
-  box.classList.add('ix'); box.innerHTML='<div class="ixt"><div class="ixg"></div><input class="lq ixq" type="search" placeholder="낱말 찾기" aria-label="러닝 사전에서 낱말 찾기"></div><div class="ixl"></div><div class="ixn"></div><div class="ixr"></div>';
+GJ.dictIndex=(box,cur)=>{ let ig='', il='', q='', pg=1; const st={k:'3',d:1}; const CH=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','A–Z'];
+  box.classList.add('ix'); box.innerHTML='<div class="ixt"><div class="ixg"></div><input class="lq ixq" type="search" placeholder="낱말 찾기" aria-label="러닝 사전에서 낱말 찾기"></div><div class="ixl"></div><div class="ixn"></div><div class="ixh"></div><div class="ixr"></div><div class="lpg ixp"></div>';
   const $=c=>box.querySelector(c);
   const draw=()=>{ const L=GJ.DICT.filter(d=>(!ig||d[2]===ig)&&(!q||(d[1]+d[3]+d[4]+' '+(d[5]||'')).toLowerCase().includes(q.toLowerCase())||(q.length===1&&GJ.cho(d[3])===q)));
     $('.ixg').innerHTML=[['','전체']].concat(GJ.DICT_G.map(g=>[g[0],g[1]])).map(([v,n])=>`<button type="button" data-g="${v}" class="${ig===v?'on':''}">${n}</button>`).join('');
     $('.ixl').innerHTML=CH.map(c=>L.some(d=>GJ.cho(d[3])===c)?`<button type="button" data-l="${c}" class="${il===c?'on':''}">${c}</button>`:`<span>${c}</span>`).join('');
-    const R=L.filter(d=>!il||GJ.cho(d[3])===il).sort((a,b)=>a[3].localeCompare(b[3],'ko'));
-    $('.ixn').innerHTML=`전체 <b>${R.length}개</b>${q?` · '${GJ.esc(q)}' 찾음`:''}`;
-    $('.ixr').innerHTML=R.length?R.map(d=>`<a href="/dict/${d[0]}/"${d[0]===cur?' class="on" aria-current="page"':''}><b style="font-weight:600">${GJ.esc(d[1])}${d[5]?`<small class="ixen" style="font-weight:600;color:#8A7A98;font-size:.82em;margin-left:6px">${GJ.esc(d[5])}</small>`:''}${d[0]===cur?'<small class="now">지금 보는 글</small>':''}</b><span>${d[2]}</span></a>`).join(''):'<div class="note" style="grid-column:1/-1">찾는 낱말이 없어요 · 다른 낱말로 찾아보세요</div>'; };
-  $('.ixg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ ig=b.dataset.g; il=''; draw(); } });
-  $('.ixl').addEventListener('click',e=>{ const a=e.target.closest('button'); if(a){ il=il===a.dataset.l?'':a.dataset.l; draw(); } });
-  $('.ixq').addEventListener('input',e=>{ q=e.target.value.trim(); il=''; draw(); });
+    const R=L.filter(d=>!il||GJ.cho(d[3])===il).sort((a,b)=>st.d*GJ.cmp(a[+st.k],b[+st.k])||GJ.cmp(a[3],b[3])), P=Math.max(1,Math.ceil(R.length/20)); if(pg>P)pg=P;
+    $('.ixh').innerHTML=GJ.sortHead([['3','이름'],['2','분류']],st); $('.ixp').innerHTML=GJ.pager(R.length,pg);
+    $('.ixn').innerHTML=`전체 <b>${R.length}개</b> · ${pg}/${P}쪽${q?` · '${GJ.esc(q)}' 찾음`:''}`;
+    $('.ixr').innerHTML=R.length?R.slice((pg-1)*20,pg*20).map(d=>`<a href="/dict/${d[0]}/"${d[0]===cur?' class="on" aria-current="page"':''}><b style="font-weight:600">${GJ.esc(d[1])}${d[5]?`<small class="ixen" style="font-weight:600;color:#8A7A98;font-size:.82em;margin-left:6px">${GJ.esc(d[5])}</small>`:''}${d[0]===cur?'<small class="now">지금 보는 글</small>':''}</b><span>${d[2]}</span></a>`).join(''):'<div class="note" style="grid-column:1/-1">찾는 낱말이 없어요 · 다른 낱말로 찾아보세요</div>'; };
+  $('.ixg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ ig=b.dataset.g; il=''; pg=1; draw(); } });
+  $('.ixl').addEventListener('click',e=>{ const a=e.target.closest('button'); if(a){ il=il===a.dataset.l?'':a.dataset.l; pg=1; draw(); } });
+  $('.ixq').addEventListener('input',e=>{ q=e.target.value.trim(); il=''; pg=1; draw(); });
+  $('.ixh').addEventListener('click',e=>{ const b=e.target.closest('[data-sk]'); if(b){ GJ.sortTo(st,b.dataset.sk); pg=1; draw(); } });
+  $('.ixp').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ pg=+b.dataset.pg; draw(); } });
   draw(); };
 /* 개인 훈련 페이스 — 가지런 앱과 같은 식 (Daniels 4판 표 5.2): E = VO₂max 59~74% 속도, M = 풀코스 예측 속도, T = 88%, I = 97.5%, R = I − 15초/km.
    리커버리런 = E 범위의 느린 절반, LSD = 목표가 없을 때 앱처럼 E 범위 그대로, 템포·인터벌 ±3초 */
