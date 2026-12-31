@@ -1,0 +1,50 @@
+name: 블로그 대회 그림
+# 네이버 블로그 공지 글이 불러오는 그림(img/blog/races-open.png)을 대회 자료로 새로 그린다.
+# 그리다 실패하면 커밋하지 않으므로 앞의 그림이 그대로 남는다. 주소는 글에 박혀 있으니 바꾸지 말 것.
+on:
+  schedule:
+    - cron: '20 15 * * *'   # 한국 00:20 (지난 대회 빼기)
+    - cron: '40 1 * * *'    # 한국 10:40 (아침에 바뀐 자료)
+    - cron: '40 5 * * *'    # 한국 14:40
+    - cron: '40 11 * * *'   # 한국 20:40
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: race-image
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 한글 글꼴 · 브라우저
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm i --silent playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 그리기
+        run: |
+          curl -fsS --retry 3 "https://krudans.github.io/runcoach/races.json?t=$(date +%s)" -o "$RUNNER_TEMP/races.json"
+          mkdir -p img/blog
+          PW="$RUNNER_TEMP/pw/node_modules/playwright" node .github/scripts/race-image.js "$RUNNER_TEMP/races.json" "$RUNNER_TEMP/new.png"
+          mv "$RUNNER_TEMP/new.png" img/blog/races-open.png
+      - name: 바뀌었으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add img/blog/races-open.png
+          if git diff --cached --quiet; then echo "그대로"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "블로그 대회 그림 새로 그림"
+          git pull -q --rebase && git push -q
+          # 봇 커밋은 사이트 배포를 저절로 안 돌릴 수 있어 직접 부른다
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::사이트 배포를 직접 부르지 못함"
