@@ -8,11 +8,28 @@ GJ.launchState=(L,today)=>{ const n=L.date?Math.round((Date.parse(L.date)-Date.p
   const k={go:'카톡으로 출시 알림 받기',u:GJ.KAKAO};
   if(n!==null&&n>0)return {n:n<=7?'D-'+n:'곧 출시',t:`가지런 앱, ${md} 출시`,d:free,...k};
   return {n:'곧 출시',t:'가지런 앱이 곧 나와요',d:'출시 소식을 카카오톡으로 가장 먼저 알려 드려요',...k}; };
-/* 관리자 '띠 광고'(catalog/banner의 site)에서 오늘 보일 것 하나. 있으면 출시 안내 대신 보인다 */
-GJ.launchAd=(L,t)=>(Array.isArray(L)?L:[]).find(a=>a&&a.on&&a.n&&a.t&&/^https:\/\//.test(a.u||'')&&a.f<=t&&(!a.e||a.e>=t))||null;
-GJ.launchBar=()=>{ const t=GJ.today(), KEY='gj_launch_x', s=GJ.launchState(GJ.LAUNCH,t), E=GJ.esc; let x='', b=null; try{ x=localStorage.getItem(KEY)||''; }catch(e){} if(x===t)return;
-  const put=(cls,label,html,wait)=>{ if(b)b.remove(); document.body.insertAdjacentHTML('afterbegin',`<aside class="lbar${cls}${wait?' wt':''}" aria-label="${label}"><div>${html}<button type="button" class="x" aria-label="오늘은 그만 보기" title="오늘은 그만 보기">✕</button></div></aside>`); b=document.querySelector('.lbar'); const me=b; me.querySelector('.x').addEventListener('click',()=>{ try{ localStorage.setItem(KEY,t); }catch(e){} x=t; me.remove(); }); };
-  if(s)put('','가지런 앱 출시 소식',`<b class="n">${s.n}</b><span class="t">${s.t}</span><span class="d">${s.d}</span><a class="go" href="${s.u}" target="_blank" rel="noopener">${s.go}</a>`,true);
-  /* 광고가 있는지 알 때까지(길어도 1.2초) 노란 자리만 두어 글이 바뀌며 깜빡이지 않게 한다 */
-  const show=()=>{ if(b)b.classList.remove('wt'); }; setTimeout(show,1200);
-  GJ.doc('catalog/banner').then(d=>{ const a=GJ.launchAd(d.site,t); if(a&&x!==t)put(' ad','광고',`<i>광고</i><span class="t"><small>${E(a.n)}</small>${E(a.t)}</span><a class="go" href="${E(a.u)}" target="_blank" rel="noopener sponsored nofollow">${E(a.go||'자세히 보기')}</a>`); }).catch(()=>{}).finally(show); };
+/* 관리자 '띠 광고'(catalog/banner)의 글을 고른다. site 배열 {o 순위 1~3, h1·h2 보일 시각}, siteSet {how 'turn' 번갈아|'time' 시간 나누기, sec 초, launch {o 순위, on}}.
+   순위가 높은 글 먼저. 순위가 같으면 번갈아, 또는 시각대로(비는 시각은 출시 안내, 시각이 겹치면 번갈아). 관리자 admin.html의 sadPick과 같은 식 — 고칠 때 둘 다 고칠 것 */
+GJ.launchPick=(L,set,day,h)=>{ const S=set||{}, la=S.launch||{}, A=(Array.isArray(L)?L:[]).filter(a=>a&&a.on&&a.f<=day&&(!a.e||a.e>=day)), o=a=>+a.o||1, l={id:'_launch',o:la.o||1}, X=la.on===false?A:[l,...A];
+  if(!X.length)return []; if(S.how!=='time'){ const m=Math.min(...X.map(o)); return X.filter(a=>o(a)===m); }
+  const has=a=>{ const x=a.h1==null?0:+a.h1, y=a.h2==null?24:+a.h2; return x<y?h>=x&&h<y:h>=x||h<y; };
+  for(const k of [1,2,3]){ const T=X.filter(a=>o(a)===k&&a!==l&&has(a)); if(T.length)return T; if(la.on!==false&&l.o===k)return [l]; } return []; };
+GJ.launchBar=()=>{ const KEY='gj_launch_x', HK='gj_launch_h', E=GJ.esc, get=k=>{ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }, set=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+  if(get(KEY)===GJ.today())return; let D={}, b=null, key='', at=0, tm=0, off=false;
+  const slide=(a,s,n,i)=>`<div class="${a.id==='_launch'?'':'ad'}">`+(a.id==='_launch'?`<b class="n">${s.n}</b><span class="t">${s.t}</span><span class="d">${s.d}</span><a class="go" href="${s.u}" target="_blank" rel="noopener">${s.go}</a>`
+    :`<i>광고</i><span class="t"><small>${E(a.n)}</small>${E(a.t)}</span><a class="go" href="${E(a.u)}" target="_blank" rel="noopener sponsored nofollow">${E(a.go||'자세히 보기')}</a>`)
+    +(n>1?`<span class="pg">${Array.from({length:n},(_,j)=>`<button type="button" data-lb="${j}" class="${j===i?'o':''}" aria-label="${n}개 중 ${j+1}번째 글 보기"></button>`).join('')}</span>`:'')+'<button type="button" class="x" aria-label="오늘은 그만 보기" title="오늘은 그만 보기">✕</button></div>';
+  const turn=i=>{ const L=[...b.children]; at=(i+L.length)%L.length; L.forEach((e,j)=>e.classList.toggle('o',j===at)); };
+  const draw=wait=>{ const t=GJ.today(), h=new Date(Date.now()+9*36e5).getUTCHours(), s=GJ.launchState(GJ.LAUNCH,t);
+    const ok=(D.site||[]).filter(a=>a&&a.n&&a.t&&/^https:\/\//.test(a.u||'')), L=GJ.launchPick(ok,Object.assign({},D.siteSet,s?{}:{launch:{on:false}}),t,h), k=JSON.stringify([L,s,L.length>1]);
+    if(k===key)return L.length; key=k; if(!L.length){ if(b){ b.remove(); b=null; } return 0; }
+    if(!b){ document.body.insertAdjacentHTML('afterbegin','<aside class="lbar" aria-label="가지런 소식과 광고"></aside>'); b=document.querySelector('.lbar');
+      b.addEventListener('click',e=>{ if(e.target.closest('.x')){ set(KEY,GJ.today()); off=true; clearTimeout(tm); b.remove(); return; } const d=e.target.closest('[data-lb]'); if(d){ turn(+d.dataset.lb); b.children[at].querySelector('.pg .o').focus(); go(); } }); }
+    b.className='lbar'+(L.length>1?' rot':'')+(wait?' wt':''); b.innerHTML=L.map((a,i)=>slide(a,s,L.length,i)).join(''); turn(0); return L.length; };
+  /* 여러 글이면 정한 초마다 다음 글. 마우스를 올렸거나 단추를 고르는 중, 다른 창을 볼 때는 멈춘다. 날짜·시각이 바뀌면 글도 다시 고른다 */
+  const go=()=>{ clearTimeout(tm); if(off)return; const n=b?b.children.length:0, sec=[3,5,10].includes((D.siteSet||{}).sec)?D.siteSet.sec:5;
+    tm=setTimeout(()=>{ if(!(b&&(b.matches(':hover')||b.contains(document.activeElement)))&&!document.hidden){ const k=key; draw(); if(k===key&&b&&b.children.length>1)turn(at+1); } go(); },n>1?sec*1000:30000); };
+  /* 글을 받을 때까지(길어도 1.2초) 노란 자리만 둔다. 지난번 높이를 기억해 화면이 밀리지 않게 한다 */
+  draw(true); const [w0,h0]=get(HK).split(':'); if(b&&+w0===innerWidth&&+h0>50&&+h0<260)b.style.minHeight=h0+'px';
+  const show=()=>{ if(b&&!off){ b.classList.remove('wt'); b.style.minHeight=''; set(HK,innerWidth+':'+b.offsetHeight); } }; const lim=setTimeout(show,1200);
+  GJ.doc('catalog/banner').then(d=>{ if(!off){ D=d||{}; draw(b&&b.classList.contains('wt')); } }).catch(()=>{}).finally(()=>{ clearTimeout(lim); show(); go(); }); };
