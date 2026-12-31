@@ -1,0 +1,24 @@
+// 블로그 공지 글에 넣는 '지금 접수 중인 대회' 그림(사용자가 고른 다안, 2026-12-31). 대회 자료가 바뀔 때마다 새로 그린다.
+// node race-image.js <races.json> <나올 그림.png> [오늘 yyyy-mm-dd]   playwright 위치는 PW, 크롬 위치는 CHROME으로 바꿀 수 있음
+const fs=require('fs'),{chromium}=require(process.env.PW||'playwright');
+const [src,out,day]=process.argv.slice(2),T=day||new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),U=d=>new Date(d+'T00:00:00Z'),W=d=>'일월화수목금토'[U(d).getUTCDay()],md=d=>d.slice(5).split('-').map(Number);
+const dead=r=>{const s=[r.name,r.place,r.host].join(' ');return /취소/.test(s)||/대회\s*연기|\(\s*연기\s*\)|\[\s*연기\s*\]|연기\s*됨/.test(s)};// 앱·관리자와 같은 규칙
+const J=JSON.parse(fs.readFileSync(src,'utf8')),S=new Date(Date.parse(J.updated)+9*36e5).toISOString().slice(0,10);// S = 자료를 받은 날(한국 날짜). 자료가 멈추면 그림의 날짜도 멈춘다
+const C=J.races.filter(r=>r&&r.open&&r.date>=T&&!dead(r)).sort((a,b)=>a.date.localeCompare(b.date));
+if(!C.length){console.error('접수 중인 대회가 없어 그리지 않음');process.exit(1)}
+const cs=r=>(r.courses||[]).map(c=>c.replace(/\s/g,'').replace(/(\d)k$/,'$1km').replace(/^팀마라톤/,'팀 ')).join(' · '),nm=r=>E(r.name.replace(/^20\d\d(년)?\s+/,''));
+// 접수 중인 대회가 있는 첫 달부터 달력으로 세 달치를 모두 보여 준다(사용자 지시 2026-12-31)
+const M0=C[0].date.slice(0,7),M3=[0,1,2].map(k=>{const d=new Date(M0+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+k);return d.toISOString().slice(0,7)}),V=M3.map(m=>[+m.slice(5)+'월',C.filter(r=>r.date.startsWith(m))]).filter(x=>x[1].length),N=V.reduce((a,x)=>a+x[1].length,0),ms=[...new Set(C.map(r=>r.date.slice(0,7)))].slice(0,6).map(m=>[+m.slice(5)+'월',C.filter(r=>r.date.startsWith(m)).length]),mx=Math.max(...ms.map(x=>x[1])),[tm,td]=md(S);
+const html=`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>*{box-sizing:border-box;margin:0}body{width:1080px;background:#fff;color:#1E0F2B;font-family:'Pretendard Variable','Noto Sans CJK KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:#2A1240;color:#fff;padding:52px 60px;display:flex;justify-content:space-between;align-items:center}h1{font-size:60px;letter-spacing:-.03em}header p{font-size:32px;color:#CDBBDD;margin-top:12px}header strong{font-size:120px;color:#F2C94C;letter-spacing:-.05em;line-height:1;white-space:nowrap}main{padding:20px 60px}
+h2{font-size:44px;margin:44px 0 14px}h2.k{font-size:52px;color:#5B2D86;margin-bottom:0;padding-bottom:14px;border-bottom:4px solid #5B2D86}h2 small{font-size:34px;color:#6B5A7A}.r{display:grid;grid-template-columns:200px 1fr;padding:16px 0;border-bottom:2px solid #EFE9F5;align-items:center}.r b{font-size:46px;color:#1E7A43;white-space:nowrap}.r i{font-style:normal;font-size:32px;margin-left:10px}.r h3{font-size:39px;line-height:1.25}.r p{font-size:31px;color:#4A3A58;margin-top:2px;line-height:1.35}
+.g{display:grid;grid-template-columns:110px 1fr 100px;align-items:center;padding:9px 0;font-size:34px}.g u{display:block;height:40px;background:#5B2D86;border-radius:0 6px 6px 0}.g span{text-align:right;font-weight:700}
+.m{margin:40px 60px 0;background:#5B2D86;color:#fff;border-radius:16px;padding:32px;text-align:center;font-size:44px;font-weight:800}footer{display:flex;justify-content:space-between;padding:28px 60px 40px;font-size:28px;color:#6B5A7A}footer b{color:#3A1B55}</style>
+<header><div><h1>지금 접수 중인 대회</h1><p>${tm}월 ${td}일 ${W(S)}요일 기준 · 매일 새로 바뀌어요</p></div><strong>${C.length}개</strong></header>
+<main>${V.map(([m,L])=>`<h2 class="k">${m} <small>${L.length}개</small></h2>${L.map(r=>{const[a,d]=md(r.date);return `<div class="r"><b>${a}/${d}<i>${W(r.date)}</i></b><div><h3>${nm(r)}</h3><p>${[r.area==='기타'?'':r.area,cs(r)].filter(Boolean).map(E).join(' · ')}</p></div></div>`}).join('')}`).join('')}
+<h2>달마다 접수 중인 대회</h2>${ms.map(x=>`<div class="g"><b>${x[0]}</b><div><u style="width:${x[1]/mx*100}%"></u></div><span>${x[1]}개</span></div>`).join('')}</main>
+<div class="m">${C.length>N?`${C.length-N}개 더보기`:'자세히 보기'} ›</div><footer><span>자료 마라톤온라인</span><b>가지런</b></footer>`;
+(async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{}),p=await b.newPage({viewport:{width:1080,height:900}});await p.setContent(html,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+if(!process.env.NOFONT&&!await p.evaluate(()=>[...document.fonts].some(f=>/Pretendard/.test(f.family)&&f.status==='loaded')))throw Error('글꼴을 못 받아 그리지 않음');
+const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>1080)throw Error('옆으로 넘침 '+w);await p.screenshot({path:out,fullPage:true});await b.close();console.log(`${T} 접수 중 ${C.length}개 → ${out}`)})().catch(e=>{console.error(e.message);process.exit(1)});
